@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GD Performance Countdown</title>
+<link rel="stylesheet" href="countdown.css?v=release-2">
+<script defer src="../shared/collections.js?v=1"></script>
+<script defer src="countdown.js?v=release-2"></script>
+</head>
+<body>
+<header>
+<div><h1 id="heading">GD Performance Countdown</h1><p id="subtitle">Most Popular Performances · 587 selected performances ranked by HeadyVersion fan votes · Playback powered by Relisten</p></div>
+<div class="header-actions"><label class="sr-only" for="collection">Collection</label><select id="collection"></select><a id="explore-link" href="../explore/">Explore performances ›</a></div>
+</header>
+<section class="controls" aria-label="Countdown controls">
+<button id="reset" type="button" title="Jump to the first performance">#587</button>
+<button id="prev" type="button" aria-label="Previous reveal">‹</button>
+<label for="frame" class="sr-only">Countdown progress</label>
+<input id="frame" type="range" min="1" max="587" value="587" aria-label="Countdown progress">
+<button id="next" type="button" aria-label="Next reveal">›</button>
+<button id="finish" type="button" title="Jump to number one">#1</button>
+<div class="progress"><output id="position" for="frame">#1</output><span id="revealed">587 of 587 revealed</span></div>
+<button id="replay" type="button">Replay</button>
+</section>
+<div id="error" hidden role="alert"></div>
+<main class="dashboard">
+<section class="panel current">
+<div class="panel-heading current-heading">
+<h2>Current performance</h2>
+</div>
+<div class="current-body">
+<div class="performance-title">
+<div id="current-rank" class="rank">#1</div>
+<h3 id="current-song">Loading…</h3>
+</div>
+<p id="current-date" class="date"></p>
+<p id="current-venue" class="venue"></p>
+<p id="selection-info" class="selection-info" hidden></p>
+<div class="metrics" id="metrics"><div id="votes-metric"><strong id="current-votes">—</strong><span>fan votes</span></div><div id="version-metric"><strong id="current-song-rank">—</strong><span>version rank</span></div></div>
+<div class="current-links"><a id="song-link" href="../explore/">Explore song</a><a id="show-link" href="../explore/">Explore concert</a></div>
+<div id="playback" class="playback" hidden>
+<div class="playback-controls">
+<button id="listen" type="button">▶ Listen</button>
+<label class="sr-only" for="source-select">Recording source</label>
+<select id="source-select" hidden aria-label="Recording source"></select>
+<button id="close-player" type="button" hidden aria-label="Close player" title="Close player">×</button>
+</div>
+<audio id="audio" controls preload="none" hidden aria-label="Performance audio"></audio>
+<p id="playback-status" role="status" hidden></p>
+</div>
+</div>
+</section>
+<section class="panel recent">
+<div class="panel-heading"><h2 id="recent-title">Last 10 performances</h2><button id="clear-filter" type="button" hidden>Clear</button></div>
+<div class="table-scroll"><table><thead><tr><th id="order-heading">Rank</th><th>Song / Concert</th><th id="votes-heading">Votes</th></tr></thead><tbody id="recent"></tbody></table></div>
+</section>
+<section class="panel"><h2>Performances by song</h2><div class="chart-scroll" id="songs"></div></section>
+<section class="panel"><h2>Performances by year</h2><div class="year-scroll"><div id="years" class="year-chart"></div></div><p class="chart-note">Selected performances only</p></section>
+<section class="panel"><h2>Performances by concert</h2><div class="chart-scroll" id="concerts"></div></section>
+<section class="panel"><h2>Performances by venue</h2><div class="chart-scroll" id="venues"></div></section>
+</main>
+</body>
+</html>
