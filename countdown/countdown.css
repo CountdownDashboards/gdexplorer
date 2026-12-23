@@ -162,3 +162,30 @@ td:last-child{color:var(--gold)}
 .selection-info{font-size:.75rem;color:var(--muted)}
 .no-votes td:last-child{text-align:left;color:inherit;white-space:normal}
 @media(max-width:580px){header{flex-wrap:wrap}.header-actions{justify-content:flex-start}}
+/* Chronological collection controls, compact enough for laptop screens. */
+.episode-controls{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.35rem .65rem;font-size:.78rem;color:var(--muted)}
+.episode-controls select{font:inherit;background:#142030;border:1px solid #45607a;color:inherit;border-radius:5px;padding:.25rem .4rem;min-height:29px}
+.episode-controls button{font-size:.75rem;min-height:30px}
+#episode{max-width:24rem;min-width:10rem}
+#episode-position{flex:1;min-width:9rem}
+.artist{font-size:.8rem;font-weight:650;color:var(--gold)}
+.source-context{font-size:.72rem;color:var(--muted);line-height:1.2;max-width:100%}
+@media(max-width:580px){#episode{flex:1;min-width:8rem;max-width:100%}.speed-label{margin-left:auto}}
+
+/* Episode scope and full chronological year range. */
+.scope-note{font-size:.74rem;color:var(--muted);margin:-.3rem .25rem 0}
+.recent-actions{display:flex;gap:.25rem;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+#play-episode{background:#254854;font-weight:650}
+#episode-note{padding:0 0 .4rem;margin:0;line-height:1.2}
+.episode-current{background:#25404d}
+.episode-current .jump{color:var(--accent)}
+.episode-track-status{font-size:.65rem;color:var(--muted)}
+.episode-track-status.matched{color:#a3d5b9}
+.chronological .year-scroll{overflow-x:hidden}
+.chronological .year-chart{width:100%;min-width:0;grid-template-columns:repeat(var(--year-count,61),minmax(0,1fr));gap:1px;padding-inline:1px}
+.chronological .year-label{font-size:.62rem;line-height:1}
+.chronological .year-value{font-size:.65rem}
+.chronological .year-bar:focus-visible{outline-offset:-1px}
+.chronological #episode-position{min-width:8rem;flex:1}
+.chronological #collection{max-width:22rem}
+@media(max-width:1100px){.chronological .year-value{display:block}}

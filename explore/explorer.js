@@ -1,9 +1,16 @@
 'use strict';
 const $ = id => document.getElementById(id);
-const facets = ['song','year','venue','date'];
-const defaultLabels = {song:'All songs',year:'All years',venue:'All venues',date:'All concerts'};
+const facets = ['song','year','venue','date','artist','broadcast_year'];
+const defaultLabels = {song:'All songs',year:'All years',venue:'All venues',date:'All concerts',artist:'All artists',broadcast_year:'All broadcast years'};
 let sortNames = ['rank','date','newest','song','song_rank'];
-let model,collection;
+let model,collection,metadataGeneration=0;
+let browseMode='episodes',episodeId='',episodeReturn=null,episodeQueue=null,metadataReady=false,autoplayNext=true;
+const episodeBrowser=()=>chronological()&&browseMode==='episodes'&&!episodeId;
+const episodeDetail=()=>chronological()&&browseMode==='episodes'&&!!episodeId;
+const primaryFacet=()=>browseMode==='episodes'?'broadcast_year':browseMode==='songs'?'song':'artist';
+const episodeRows=()=>catalog.filter(r=>r.event_id===episodeId);
+const scopedRows=()=>catalog.filter(r=>(!episodeDetail()||r.event_id===episodeId)&&matches(r,state));
+const chronological=()=>collection?.kind==='chronological';
 const defaultSort=()=>collection?.kind==='ranked'?'rank':'sequence';
 const entryKey=r=>r?.entry_id||r?.id;
 let catalog = [], ready = false;
@@ -12,10 +19,10 @@ let resultRows=[],visibleCount=0,resultObserver=null;
 let metadata = {}, current = null, choices = [], recording = null, trackIndex = 0, playbackGeneration = 0, playerObserver = null;
 let state = {query:'',song:'',year:'',venue:'',date:'',sort:'rank'};
 const compareText = (a,b) => String(a).localeCompare(String(b),'en',{sensitivity:'base',numeric:true});
-const value = (r,k) => String(r[k]);
+const value = (r,k) => String(r[k]??'Unknown');
 function matches(r, filters, omit='') {
   const q = filters.query.trim().toLowerCase();
-  if (q && !q.split(/\s+/).every(word => (r.song+' '+r.date+' '+r.venue+' '+r.year).toLowerCase().includes(word))) return false;
+  if (q && !q.split(/\s+/).every(word => ([r.song,r.artist,r.date,r.venue,r.year,r.selection_date,r.event_title,r.source_context].filter(Boolean).join(' ')).toLowerCase().includes(word))) return false;
   return facets.every(k => k===omit || !filters[k] || value(r,k)===filters[k]);
 }
 function counts(rows,key) {
@@ -28,10 +35,11 @@ function sortRows(rows,sort) {
   const order=(a,b)=>(a.sequence??a.rank)-(b.sequence??b.rank);
   const version=(a,b)=>(a.song_rank??Infinity)-(b.song_rank??Infinity)||0;
   return [...rows].sort((a,b)=>{
-    if(sort==='date') return compareText(a.date,b.date)||order(a,b);
-    if(sort==='newest') return compareText(b.date,a.date)||order(a,b);
+    if(sort==='date') return compareText(a.date||'9999',b.date||'9999')||order(a,b);
+    if(sort==='newest') return compareText(b.date||'0000',a.date||'0000')||order(a,b);
     if(sort==='song') return compareText(a.song,b.song)||version(a,b)||order(a,b);
     if(sort==='song_rank') return version(a,b)||order(a,b);
+    if(sort==='broadcast_newest') return compareText(b.selection_date||'0000',a.selection_date||'0000')||order(a,b);
     if(sort==='selection_date') return compareText(a.selection_date||'9999',b.selection_date||'9999')||order(a,b);
     return order(a,b);
   });
@@ -40,29 +48,48 @@ function selectCollection(id){
   collection=GDCollections.select(model,id);
   catalog=GDCollections.rows(model,collection);
   GDCollections.populate($('collection'),model,collection);
-  $('collection-subtitle').textContent='Grateful Dead · '+catalog.length+' selected performances';
+  $('collection-subtitle').textContent=chronological()?'David Gans · '+catalog.length+' broadcast selections':'Grateful Dead · '+catalog.length+' selected performances';
+ $('artist-filter').hidden=!chronological();$('broadcast-year-filter').hidden=!chronological();
+ $('browse-tabs').hidden=!chronological();
+ const n=chronological()?'Selections':'Performances';$('years-heading').textContent=n+' by '+(chronological()?'performance ':'')+'year';$('songs-heading').textContent=n+' by song';$('concerts-heading').textContent=n+' by concert';$('venues-heading').textContent=n+' by venue';
+ $('year-label').textContent=chronological()?'Performance year':'Year';$('result-heading').textContent=chronological()?'Selections':'Performances';
+ $('query').placeholder=chronological()?'Song, artist, date or venue':'Song, date or venue';
+ document.documentElement.classList.toggle('chronological',chronological());
+  updateSortOptions();
+  $('collection-note').textContent=collection.id==='fan-favorites'?'Most Popular Performances · HeadyVersion fan votes · Playback powered by Relisten.':'Published Grateful Dead Hour program logs · Playback via Relisten recordings.';
+}
+function updateSortOptions(){
   const options=[[defaultSort(),collection.id==='fan-favorites'?'Fan votes':collection.kind==='ranked'?'Rank':collection.order_label],['date','Oldest performance'],['newest','Newest performance'],['song','Song A–Z']];
   if(catalog.some(r=>r.song_rank!==null))options.push(['song_rank','Version rank']);
-  if(catalog.some(r=>r.selection_date))options.push(['selection_date','Selection date']);
+  if(chronological())options.push(['broadcast_newest','Newest broadcast']);
+  if(episodeBrowser())options.splice(0,options.length,['broadcast_newest','Newest broadcast'],['sequence','Oldest broadcast']);
   sortNames=options.map(x=>x[0]);
+  if(episodeDetail())options.splice(0,options.length,['sequence','Broadcast order']);
   $('sort').replaceChildren(...options.map(([key,label])=>new Option(label,key)));
-  $('collection-note').textContent=collection.id==='fan-favorites'?'Most Popular Performances · HeadyVersion fan votes · Playback powered by Relisten.':collection.description||'';
 }
 function loadState() {
   const p=new URLSearchParams(location.search);
   for (const k of [...facets,'query']) state[k]=p.get(k)||'';
-  state.sort=sortNames.includes(p.get('sort'))?p.get('sort'):defaultSort();
+  if(chronological()){
+    episodeId=catalog.some(r=>r.event_id===p.get('episode'))?p.get('episode'):'';
+    browseMode=episodeId?'episodes':['episodes','songs','artists'].includes(p.get('browse'))?p.get('browse'):state.song?'songs':state.artist?'artists':(state.date||state.venue||state.year||state.query)?'songs':'episodes';
+  }
+  updateSortOptions();
+  state.sort=sortNames.includes(p.get('sort'))?p.get('sort'):episodeBrowser()?'broadcast_newest':defaultSort();
+  if(!chronological()){state.artist='';state.broadcast_year=''}
   for(const k of facets) if(state[k]&&!catalog.some(r=>value(r,k)===state[k])) state[k]='';
 }
 function syncURL() {
   const p=new URLSearchParams();
   if(collection.id!==model.defaultId)p.set('collection',collection.id);
+  if(chronological()){p.set('browse',browseMode);if(episodeDetail())p.set('episode',episodeId)}
   for(const k of [...facets,'query','sort']) if(state[k]&&(k!=='sort'||state.sort!==defaultSort())) p.set(k,state[k]);
   const qs=p.toString(); history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash);
 }
 function refreshOptions() {
   for (const k of facets) {
-    const control=$(k), options=counts(catalog.filter(r=>matches(r,state,k)),k);
+    if(!chronological()&&['artist','broadcast_year'].includes(k))continue;
+    const control=$(k), options=counts(catalog.filter(r=>(!episodeDetail()||r.event_id===episodeId)&&matches(r,state,k)),k);
     options.sort((a,b)=>compareText(a.label,b.label));
     if(state[k]&&!options.some(x=>x.label===state[k])) options.push({label:state[k],count:0});
     control.replaceChildren(new Option(defaultLabels[k],''));
@@ -71,8 +98,39 @@ function refreshOptions() {
   }
   $('query').value=state.query; $('sort').value=state.sort;
 }
+function clearFacets(){for(const k of facets)state[k]='';state.query=''}
+function setBrowse(mode){
+  browseMode=mode;episodeId='';episodeReturn=null;clearFacets();updateSortOptions();state.sort=episodeBrowser()?'broadcast_newest':defaultSort();render();
+}
+function openEpisode(id){
+  episodeReturn=episodeBrowser()?{...state}:null;
+  browseMode='episodes';episodeId=id;clearFacets();updateSortOptions();state.sort='sequence';render();$('episode-bar').scrollIntoView({block:'start'});
+}
+function backEpisodes(){
+ const saved=episodeReturn;setBrowse('episodes');if(saved){state=saved;render()}$('browse-tabs').scrollIntoView({block:'start'})
+}
+function renderBrowse(){
+  $('browse-picker').hidden=!chronological()||episodeDetail();
+  $('episode-bar').hidden=!episodeDetail();
+  document.documentElement.classList.toggle('browse-songs',chronological()&&browseMode==='songs');
+  document.documentElement.classList.toggle('browse-artists',chronological()&&browseMode==='artists');
+  for(const b of document.querySelectorAll('#browse-tabs button'))b.setAttribute('aria-pressed',String(b.dataset.mode===browseMode));
+  document.documentElement.classList.toggle('browse-episodes',episodeBrowser());
+  if(chronological()&&!episodeDetail()){
+    const k=primaryFacet(), select=$('browse-value');$('browse-label').textContent=k==='song'?'Song':k==='artist'?'Artist':'Broadcast year';
+    select.replaceChildren(...Array.from($(k).options).map(o=>new Option(o.textContent,o.value)));
+    select.value=state[k];
+  }
+  if(!episodeDetail())return;
+  const all=episodeRows(), rows=scopedRows();
+  $('episode-title').textContent='Broadcast #'+all[0].program_number;
+  $('episode-meta').textContent=all[0].selection_date+' · '+all.length+' selections';
+  const playing=episodeQueue?.event_id===episodeId;
+  $('play-episode').textContent=playing?'■ Stop':rows.length===all.length?'▶ Play episode':'▶ Play matches';
+  $('play-episode').disabled=!playing&&(!metadataReady||!rows.some(recordingFor));
+}
 function setFacet(k,v,pivot=false) {
-  if(pivot){for(const facet of facets)state[facet]='';state.query=''}
+  if(pivot){clearFacets();if(chronological()){episodeId='';browseMode=k==='artist'?'artists':'songs';updateSortOptions();state.sort=defaultSort()}}
   state[k]=v; render();
 }
 function renderChips(){
@@ -158,7 +216,41 @@ function unloadAudio(){
   audio.hidden=true;$('player-listen').hidden=!recording;
   playerStatus('');updatePlayButtons();
 }
+function cancelEpisodeQueue(){episodeQueue=null;$('queue-status').hidden=true; if(episodeDetail())renderBrowse();updateDockOffset()}
+function queueMessage(){if(current)queueMessageFor(current)}
+function nextEpisodeTrack(){
+ if(!episodeQueue)return;
+ const next=episodeQueue.remaining.shift();
+ if(!next){const message=episodeQueue.event_id?'Episode playback complete.':'Results playback complete.';cancelEpisodeQueue();playerStatus(message);updatePlayButtons();return}
+ episodeQueue.index++;startResult(next);queueMessage();
+}
+// Snapshot the sorted, filtered result list when playback begins. Batches of
+// ten only affect the DOM, not the queue. Browsing does not replace a live queue.
+function queueFromResult(r){
+ cancelEpisodeQueue();
+ if(!autoplayNext||episodeBrowser())return;
+ const rows=resultRows.filter(recordingFor);
+ const index=rows.findIndex(x=>entryKey(x)===entryKey(r));
+ if(index<0)return;
+ episodeQueue={event_id:episodeDetail()?episodeId:null,remaining:rows.slice(index+1),total:rows.length-index,index:1};
+ queueMessageFor(r);if(episodeDetail())renderBrowse();
+}
+function queueMessageFor(r){
+ const q=episodeQueue;
+ $('queue-status').hidden=!q;
+ if(q)$('queue-status').textContent=(q.event_id?'Episode #'+r.program_number:'Results')+' · '+q.index+' of '+q.total+' matched selections';
+ updateDockOffset();
+}
+function playEpisode(){
+ if(episodeQueue?.event_id===episodeId){closePlayer();return}
+ const rows=sortRows(scopedRows().filter(recordingFor),'sequence');
+ if(!rows.length)return;
+ autoplayNext=true;$('autoplay-next').checked=true;
+ episodeQueue={event_id:episodeId,remaining:rows,total:rows.length,index:0};
+ nextEpisodeTrack();renderBrowse();
+}
 function closePlayer(){
+  cancelEpisodeQueue();
   current=null;recording=null;choices=[];unloadAudio();
   $('player').hidden=true;updateDockOffset();
 }
@@ -183,23 +275,35 @@ function playTrack(index){
 }
 function playResult(r){
   if(!recordingFor(r))return;
+  if(entryKey(current)!==entryKey(r))queueFromResult(r);
   if(entryKey(current)===entryKey(r)){
     const audio=$('player-audio');
-    if(!audio.hasAttribute('src'))playTrack(0);
-    else if(audio.ended){playTrack(0)}
+    if(!audio.hasAttribute('src')){if(!episodeQueue)queueFromResult(r);playTrack(0)}
+    else if(audio.ended){queueFromResult(r);playTrack(0)}
     else if(audio.paused)requestPlay();
     else {playbackGeneration++;audio.pause();playerStatus(trackMessage())}
     return;
   }
+  startResult(r);queueMessage();
+}
+function startResult(r){
   unloadAudio();current=r;fillSources(r);
   $('player-song').textContent=GDCollections.label(r,collection)+' · '+r.song;
-  $('player-show').textContent=r.date+' · '+r.venue;
+  $('player-show').textContent=[chronological()?r.artist:null,GDCollections.displayDate(r),GDCollections.displayVenue(r)].filter(Boolean).join(' · ');
   $('player').hidden=false;playTrack(0);updatePlayButtons();
 }
 function setupPlayer(){
   const audio=$('player-audio');
   $('player-close').onclick=closePlayer;
-  $('player-listen').onclick=()=>playTrack(0);
+  $('play-episode').onclick=playEpisode;
+  $('player-listen').onclick=()=>{if(!episodeQueue&&current)queueFromResult(current);playTrack(0)};
+  $('autoplay-next').checked=autoplayNext;
+  $('autoplay-next').onchange=e=>{
+    autoplayNext=e.target.checked;
+    if(!autoplayNext)cancelEpisodeQueue();
+    else if(current)queueFromResult(current);
+    updateDockOffset();
+  };
   $('player-source').onchange=e=>{
     const next=choices.find(r=>r.source_id===e.target.value);
     if(!next||next.source_id===recording?.source_id)return;
@@ -209,6 +313,7 @@ function setupPlayer(){
   audio.addEventListener('ended',()=>{
     if(!current||!recording)return;
     if(trackIndex+1<recording.tracks.length)playTrack(trackIndex+1);
+    else if(episodeQueue)nextEpisodeTrack();
     else {playerStatus('Playback complete.');updatePlayButtons()}
   });
   audio.addEventListener('error',()=>{if(current&&audio.hasAttribute('src'))playerStatus('Audio could not load. Try another source.');updatePlayButtons()});
@@ -219,31 +324,41 @@ function setupPlayer(){
   window.addEventListener('resize',updateDockOffset);
 }
 async function loadPlayback(){
+  const generation=++metadataGeneration,chosen=collection;
   try{
-    const response=await fetch('../relisten-metadata.json');if(!response.ok)return;
-    const data=await response.json();if(!data||typeof data!=='object'||Array.isArray(data))return;
-    metadata=data;render({preserveCount:true});
+    const data=await GDCollections.playback(chosen);
+    if(generation!==metadataGeneration||chosen!==collection)return;
+    if(!data||typeof data!=='object'||Array.isArray(data))return;
+    metadata=data;metadataReady=true;render({preserveCount:true});
   }catch(err){console.warn('Optional playback metadata unavailable:',err)}
 }
 function resultRow(r){
   const card=el('article','result');
   const details=el('details');
   const summary=el('summary');
-  const main=el('div');main.append(el('div','result-title',r.song),el('div','result-date',r.date),el('div','result-venue',r.venue));
-  if(r.selection_date||r.event_title)main.append(el('div','result-date',[r.selection_date?'Selected '+r.selection_date:null,r.event_title].filter(Boolean).join(' · ')));
+  const main=el('div');main.append(el('div','result-title',r.song));if(chronological())main.append(el('div','result-date',r.artist));
+  const source=chronological()?GDCollections.sourceInfo(r):null;
+  if(source){
+    main.append(el('div','result-venue',source.credit),el('div','result-date',source.kind));
+    if(r.venue)main.append(el('div','result-venue',r.venue));
+  }else main.append(el('div','result-date',GDCollections.displayDate(r)),el('div','result-venue',GDCollections.displayVenue(r)));
+  if(episodeDetail())main.append(el('div','result-date','Part '+r.part));
+  else if(r.selection_date||r.event_title)main.append(el('div','result-date',[r.selection_date?'Broadcast '+r.selection_date:null,r.program_number?'#'+r.program_number:r.event_title].filter(Boolean).join(' · ')));
   const metrics=el('div','result-metrics');
   if(r.votes!==null)metrics.append(el('div','votes',r.votes.toLocaleString()+' votes'));
   if(r.song_rank!==null)metrics.append(el('div','song-rank','Version #'+r.song_rank));
-  summary.append(el('div','rank',GDCollections.label(r,collection)+' ›'),main);
+  if(chronological()&&metadataReady&&!recordingFor(r))main.append(el('div','match-note',GDCollections.recordingNote(r)));
+  summary.append(el('div','rank',(episodeDetail()?String(r.sequence_in_program):GDCollections.label(r,collection))+' ›'),main);
   if(r.votes!==null||r.song_rank!==null)summary.append(metrics);
   details.append(summary);
   const actions=el('div','detail');
-  for(const [key,label] of [['song','Explore song'],['date','Explore concert'],['year','Explore year'],['venue','Explore venue']]){
-    const button=el('button','',label);button.type='button';button.onclick=()=>{setFacet(key,value(r,key),true); $('status').scrollIntoView({block:'nearest'});};actions.append(button);
+  for(const [key,label] of [['song','Explore song'],['date','Explore concert'],['year','Explore year'],['venue','Explore venue'],...(chronological()?[['artist','Explore artist'],['broadcast_year','Explore broadcast year']]:[])]){
+    if(r[key]===null)continue;const button=el('button','',label);button.type='button';button.onclick=()=>{setFacet(key,value(r,key),true); $('status').scrollIntoView({block:'nearest'});};actions.append(button);
   }
   if(metadata[r.id]&&!recordingFor(r)){
-    actions.append(el('span','match-note','Recording match needs review.'));
+    actions.append(el('span','match-note',GDCollections.recordingNote(r,metadata[r.id].status)));
   }
+  if(chronological()&&!episodeDetail()){const b=el('button','','Explore episode');b.type='button';b.onclick=()=>openEpisode(r.event_id);actions.append(b)}
   details.append(actions);card.append(details);
   if(recordingFor(r)){
     card.classList.add('has-audio');
@@ -254,6 +369,20 @@ function resultRow(r){
     card.append(play);
   }
   return card;
+}
+function groupEpisodes(rows){
+ const groups=new Map();
+ for(const r of rows){if(!groups.has(r.event_id))groups.set(r.event_id,{id:r.event_id,date:r.selection_date,number:r.program_number,rows:[]});groups.get(r.event_id).rows.push(r)}
+ return [...groups.values()].sort((a,b)=>state.sort==='sequence'?a.number-b.number:b.number-a.number);
+}
+function episodeCard(g){
+ const b=el('button','episode-card');b.type='button';b.onclick=()=>openEpisode(g.id);
+ const top=el('div','episode-card-top');top.append(el('strong','','#'+g.number+' · '+g.date),el('span','episode-chevron','›'));
+ const full=catalog.filter(r=>r.event_id===g.id), artists=[...new Set(full.map(r=>r.artist))];
+ b.append(top,el('div','episode-artists',artists.join(' · ')));
+ const n=full.length,matched=full.filter(recordingFor).length;
+ b.append(el('div','episode-count',n+' selections'+(metadataReady?' · '+matched+' matched':'')+(g.rows.length!==n?' · '+g.rows.length+' match filters':'')));
+ return b;
 }
 function updateMoreControl(){
   const remaining=resultRows.length-visibleCount,host=$('more-results');
@@ -267,7 +396,7 @@ function updateMoreControl(){
 function appendResults(count=resultBatchSize){
   const end=Math.min(resultRows.length,visibleCount+count);
   const fragment=document.createDocumentFragment();
-  for(let i=visibleCount;i<end;i++)fragment.append(resultRow(resultRows[i]));
+  for(let i=visibleCount;i<end;i++)fragment.append(episodeBrowser()?episodeCard(resultRows[i]):resultRow(resultRows[i]));
   $('results').append(fragment);
   visibleCount=end;
   updatePlayButtons();updateMoreControl();
@@ -282,19 +411,19 @@ function setupMoreResults(){
 }
 function render({preserveCount=false}={}){
   if(!ready)return;
-  refreshOptions();renderChips();
-  const rows=catalog.filter(r=>matches(r,state));
-  const songCount=new Set(rows.map(r=>r.song)).size,concertCount=new Set(rows.map(r=>r.date)).size;
+  refreshOptions();renderChips();renderBrowse();$('result-heading').textContent=episodeBrowser()?'Broadcasts':chronological()?'Selections':'Performances';
+  const rows=scopedRows();
+  const songCount=new Set(rows.map(r=>r.song)).size,concertCount=new Set(rows.filter(r=>r.date).map(r=>r.artist+'|'+r.date)).size;
   $('status').replaceChildren(
-    el('span','status-count',rows.length.toLocaleString()+' performances'),
+    el('span','status-count',episodeBrowser()?groupEpisodes(rows).length+' broadcasts':rows.length.toLocaleString()+(chronological()?' selections':' performances')),
     el('span','status-context',' · '+songCount+' songs · '+concertCount+' concerts')
   );
-  if(Object.keys(metadata).length)$('status').append(el('span','status-playable',' · '+rows.filter(recordingFor).length+' playable'));
+  if(metadataReady&&!episodeBrowser())$('status').append(el('span','status-playable',' · '+rows.filter(recordingFor).length+' playable'));
   bars('years','year',rows,100,true);bars('songs','song',rows,8);bars('concerts','date',rows,8);bars('venues','venue',rows,8);
   const count=preserveCount?Math.max(resultBatchSize,visibleCount):resultBatchSize;
-  resultRows=sortRows(rows,state.sort);visibleCount=0;
+  resultRows=episodeBrowser()?groupEpisodes(rows):sortRows(rows,state.sort);visibleCount=0;
   $('results').replaceChildren();
-  if(!resultRows.length)$('results').append(el('div','empty','No matching performances. Clear or adjust filters.'));
+  if(!resultRows.length)$('results').append(el('div','empty','No matching '+(episodeBrowser()?'broadcasts':chronological()?'selections':'performances')+'. Clear or adjust filters.'));
   appendResults(count);
   syncURL();
 }
@@ -304,10 +433,13 @@ async function init(){
     selectCollection(new URLSearchParams(location.search).get('collection'));
     ready=true;loadState();
     $('collection').onchange=e=>{
-      closePlayer();selectCollection(e.target.value);
-      state={query:'',song:'',year:'',venue:'',date:'',sort:defaultSort()};
-      render();
+      closePlayer();metadata={};metadataReady=false;browseMode='episodes';episodeId='';episodeReturn=null;selectCollection(e.target.value);
+      state={query:'',song:'',year:'',venue:'',date:'',artist:'',broadcast_year:'',sort:episodeBrowser()?'broadcast_newest':defaultSort()};
+      render();loadPlayback();
     };
+    for(const b of document.querySelectorAll('#browse-tabs button'))b.onclick=()=>setBrowse(b.dataset.mode);
+    $('browse-value').onchange=e=>setFacet(primaryFacet(),e.target.value);
+    $('back-episodes').onclick=backEpisodes;
     $('query').addEventListener('input',e=>{state.query=e.target.value;render()});
     for(const k of facets)$(k).addEventListener('change',e=>setFacet(k,e.target.value));
     $('sort').onchange=e=>{state.sort=e.target.value;render()};

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GD Performance Countdown</title>
-<link rel="stylesheet" href="countdown.css?v=release-2">
-<script defer src="../shared/collections.js?v=1"></script>
-<script defer src="countdown.js?v=release-2"></script>
+<link rel="stylesheet" href="countdown.css?v=20261222b">
+<script defer src="../shared/collections.js?v=20261222b"></script>
+<script defer src="countdown.js?v=20261222b"></script>
 </head>
 <body>
 <header>
@@ -23,20 +23,31 @@
 <div class="progress"><output id="position" for="frame">#1</output><span id="revealed">587 of 587 revealed</span></div>
 <button id="replay" type="button">Replay</button>
 </section>
+<section id="episode-controls" class="episode-controls" hidden aria-label="Broadcast navigation">
+<button id="previous-episode" type="button" aria-label="Previous broadcast">‹ Episode</button>
+<label for="episode">Broadcast</label><select id="episode"></select>
+<button id="next-episode" type="button" aria-label="Next broadcast">Episode ›</button>
+<span id="episode-position"></span>
+<label for="chart-scope">Charts</label><select id="chart-scope"><option value="cumulative">Cumulative</option><option value="year">Broadcast year</option><option value="episode">Episode</option></select>
+<label for="replay-speed" class="speed-label">Replay speed</label><select id="replay-speed"><option value="1">1×</option><option value="5">5×</option><option value="20">20×</option></select>
+</section>
+<p id="scope-note" class="scope-note" hidden></p>
 <div id="error" hidden role="alert"></div>
 <main class="dashboard">
 <section class="panel current">
 <div class="panel-heading current-heading">
-<h2>Current performance</h2>
+<h2 id="current-heading">Current performance</h2>
 </div>
 <div class="current-body">
 <div class="performance-title">
 <div id="current-rank" class="rank">#1</div>
 <h3 id="current-song">Loading…</h3>
 </div>
+<p id="current-artist" class="artist" hidden></p>
 <p id="current-date" class="date"></p>
 <p id="current-venue" class="venue"></p>
 <p id="selection-info" class="selection-info" hidden></p>
+<p id="source-context" class="source-context" hidden></p>
 <div class="metrics" id="metrics"><div id="votes-metric"><strong id="current-votes">—</strong><span>fan votes</span></div><div id="version-metric"><strong id="current-song-rank">—</strong><span>version rank</span></div></div>
 <div class="current-links"><a id="song-link" href="../explore/">Explore song</a><a id="show-link" href="../explore/">Explore concert</a></div>
 <div id="playback" class="playback" hidden>
@@ -52,13 +63,14 @@
 </div>
 </section>
 <section class="panel recent">
-<div class="panel-heading"><h2 id="recent-title">Last 10 performances</h2><button id="clear-filter" type="button" hidden>Clear</button></div>
-<div class="table-scroll"><table><thead><tr><th id="order-heading">Rank</th><th>Song / Concert</th><th id="votes-heading">Votes</th></tr></thead><tbody id="recent"></tbody></table></div>
+<div class="panel-heading"><h2 id="recent-title">Last 10 performances</h2><div class="recent-actions"><button id="play-episode" type="button" hidden>▶ Play episode</button><button id="clear-filter" type="button" hidden>Clear</button></div></div>
+<p id="episode-note" class="chart-note" hidden></p>
+<div class="table-scroll"><table><thead><tr><th id="order-heading">Rank</th><th id="track-heading">Song / Concert</th><th id="votes-heading">Votes</th></tr></thead><tbody id="recent"></tbody></table></div>
 </section>
-<section class="panel"><h2>Performances by song</h2><div class="chart-scroll" id="songs"></div></section>
-<section class="panel"><h2>Performances by year</h2><div class="year-scroll"><div id="years" class="year-chart"></div></div><p class="chart-note">Selected performances only</p></section>
-<section class="panel"><h2>Performances by concert</h2><div class="chart-scroll" id="concerts"></div></section>
-<section class="panel"><h2>Performances by venue</h2><div class="chart-scroll" id="venues"></div></section>
+<section class="panel"><h2 id="songs-heading">Performances by song</h2><div class="chart-scroll" id="songs"></div></section>
+<section class="panel"><h2 id="years-heading">Performances by year</h2><div class="year-scroll"><div id="years" class="year-chart"></div></div><p class="chart-note" id="years-note">Selected performances only</p></section>
+<section class="panel"><h2 id="concerts-heading">Performances by concert</h2><div class="chart-scroll" id="concerts"></div></section>
+<section class="panel"><h2 id="venues-heading">Performances by venue</h2><div class="chart-scroll" id="venues"></div></section>
 </main>
 </body>
 </html>

@@ -147,3 +147,30 @@ body{padding-bottom:calc(clamp(.85rem,3vw,2rem) + var(--player-space))}
 .collection-picker{min-width:0;max-width:48%;width:15rem;flex-shrink:0}
 .collection-picker select{font-size:.85rem;text-overflow:ellipsis}
 @media(max-width:54.999rem){.collection-picker select{min-height:44px;font-size:.9rem}.sort-label{width:8.5rem}}
+@media(min-width:55rem){.chronological .filters{grid-template-columns:repeat(4,minmax(0,1fr))}.chronological .search{grid-column:span 2}}
+
+/* Grateful Dead Hour: three compact entry points, shared results and audio dock. */
+.browse-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem;margin-bottom:.65rem}
+.browse-tabs button{font-size:.9rem;font-weight:650;background:var(--panel);min-height:44px}
+.browse-tabs button[aria-pressed=true]{background:#254854;border-color:var(--accent);color:#e6fafb}
+.browse-picker{display:flex;align-items:center;gap:.55rem;margin-bottom:.55rem}
+.browse-picker label{flex:none}
+.browse-picker select{font-size:1rem;min-height:44px}
+.browse-songs label:has(> #song),.browse-artists #artist-filter{display:none}
+.episode-bar{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;padding:.55rem;border:1px solid var(--line);border-radius:9px;background:var(--panel);margin-bottom:.6rem}
+.episode-bar button{font-size:.78rem;min-height:42px;padding:.3rem .45rem}
+.episode-ident{display:flex;flex:1;flex-direction:column;min-width:6rem;font-size:.85rem}
+.episode-ident span{font-size:.73rem;color:var(--muted)}
+#play-episode{background:#254854;font-weight:650}
+.episode-card{display:grid;gap:.24rem;text-align:left;background:#142030;padding:.72rem .8rem;border:1px solid var(--line);border-radius:9px;white-space:normal;min-width:0;overflow-wrap:anywhere}
+.episode-card-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.episode-card-top strong{font-size:1rem;color:var(--accent)}
+.episode-chevron{color:var(--accent);font-size:1.2rem;line-height:1}
+.episode-artists{font-size:.83rem;line-height:1.3}
+.episode-count{color:var(--muted);font-size:.76rem}
+.queue-status{font-size:.75rem;color:var(--accent)}
+@media(max-width:54.999rem){.chronological .masthead{gap:.4rem}.chronological .collection-picker{max-width:56%}.chronological .result summary{grid-template-columns:3rem minmax(0,1fr)}.chronological .sort-label{width:9rem}.episode-bar{gap:.35rem}.episode-bar button{min-height:44px}}
+.browse-episodes #broadcast-year-filter{display:none}
+.queue-row{display:flex;align-items:center;gap:.65rem;justify-content:space-between;flex-wrap:wrap}
+.autoplay-control{display:flex;flex-direction:row;align-items:center;gap:.35rem;font-size:.78rem;white-space:nowrap;cursor:pointer}
+.autoplay-control input{width:1rem;min-height:1rem;height:1rem;margin:0;accent-color:var(--accent)}

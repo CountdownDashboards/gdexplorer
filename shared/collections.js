@@ -3,7 +3,7 @@
   function validate(data){
     if(data?.schema_version!==1||!Array.isArray(data.performances)||!Array.isArray(data.collections))throw Error('Unexpected collection catalog format');
     const performances=new Map(data.performances.map(p=>[p.id,p]));
-    if(performances.size!==data.performances.length||data.performances.some(p=>!p.id||!p.song||!p.date||!p.venue))throw Error('Invalid performances');
+    if(performances.size!==data.performances.length||data.performances.some(p=>!p.id||!p.song||!p.artist||(p.date!==null&&!/^\d{4}-\d{2}-\d{2}$/.test(p.date))||(p.venue!==null&&typeof p.venue!=='string')))throw Error('Invalid performances');
     const collections=new Map();
     for(const c of data.collections){
       if(!c.id||collections.has(c.id)||!c.title||!['ranked','ordered','chronological'].includes(c.kind)||!['forward','reverse'].includes(c.reveal_direction)||!Array.isArray(c.entries)||!c.entries.length)throw Error('Invalid collection');
@@ -24,7 +24,7 @@
     return c.entries.map(e=>{
       const p=model.performances.get(e.performance_id), event=events.get(e.event_id);
       return {...p,entry_id:e.id,sequence:e.sequence,rank:e.rank??null,votes:e.votes??null,song_rank:e.version_rank??null,
-        selection_date:e.selection_date||event?.date||null,event_title:event?.title||null};
+        selection_date:e.selection_date||event?.date||null,event_title:event?.title||null,event_id:e.event_id||null,program_number:event?.program_number||null,part:e.part??null,sequence_in_program:e.sequence_in_program??null,source_context:e.source_context||p.source_context||null,availability:e.availability||null,broadcast_year:(e.selection_date||event?.date||'').slice(0,4)||null};
     }).sort((a,b)=>a.sequence-b.sequence);
   }
   function number(r,c){return c.kind==='ranked'?r.rank:r.sequence}
@@ -34,12 +34,38 @@
     for(const item of model.collections.values())selectElement.add(new Option(item.title,item.id));
     selectElement.value=c.id;
   }
+  const playbackCache=new Map();
+  function playback(c){
+    const file=c.playback_file||'relisten-metadata.json';
+    if(!playbackCache.has(file))playbackCache.set(file,fetch('../'+file).then(r=>{if(!r.ok)throw Error('Playback metadata unavailable');return r.json()}).catch(e=>{playbackCache.delete(file);throw e}));
+    return playbackCache.get(file);
+  }
+  const displayDate=r=>r.date||'Performance date unknown';
+  const displayVenue=r=>r.venue||'Venue unknown';
+  const statusLabel=s=>({ambiguous:'Recording match needs review.',unmatched:'Track not matched.',not_found:'Concert not found in Relisten.',date_unresolved:'Performance date unresolved.',artist_unmapped:'Artist not mapped to Relisten.',nonconcert:'Non-concert recording.',not_eligible:'No confirmed recording.'})[s]||'No confirmed recording.';
+  // Preserve the program-log credit without inferring a concert or a studio date.
+  function sourceInfo(r){
+    if(r.date||!r.source_context||!r.metadata_status)return null;
+    const source=r.source_context.trim();
+    const credit=source.startsWith(r.artist+', ')?source.slice(r.artist.length+2):source;
+    const kind=r.metadata_status==='nonconcert'?'Non-concert recording':
+      r.metadata_status==='incomplete_concert_metadata'?'Concert release · date unresolved':
+      /\bunreleased\b/i.test(source)?'Unreleased recording':
+      /\brehearsal\b/i.test(source)?'Rehearsal':
+      'Release / label credit';
+    return {credit,kind};
+  }
+  function recordingNote(r,status){
+    if(sourceInfo(r))return 'No Relisten playback match';
+    if(status)return statusLabel(status);
+    return r.availability==='Non-concert recording'?'Non-concert recording':'No recording matched';
+  }
   async function load(){
     const r=await fetch('../collection-catalog.json');
     if(!r.ok)throw Error('HTTP '+r.status+' loading collection catalog');
     return validate(await r.json());
   }
-  const api={validate,select,rows,number,label,populate,load};
+  const api={validate,select,rows,number,label,populate,load,playback,displayDate,displayVenue,statusLabel,sourceInfo,recordingNote};
   if(typeof module!=='undefined')module.exports=api;
   else root.GDCollections=api;
 })(globalThis);

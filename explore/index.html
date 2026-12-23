@@ -4,21 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GD Explorer</title>
-<link rel="stylesheet" href="explorer.css?v=release-2">
-<script defer src="../shared/collections.js?v=1"></script>
-<script defer src="explorer.js?v=release-2"></script>
+<link rel="stylesheet" href="explorer.css?v=20261222b">
+<script defer src="../shared/collections.js?v=20261222b"></script>
+<script defer src="explorer.js?v=20261222b"></script>
 </head>
 <body>
 <header class="masthead"><div><h1>GD Explorer</h1><p id="collection-subtitle">Grateful Dead · Performance countdown</p></div><label class="collection-picker"><span class="sr-only">Collection</span><select id="collection" aria-label="Collection"></select></label></header>
 <main>
+<nav id="browse-tabs" class="browse-tabs" aria-label="Browse collection" hidden>
+<button type="button" data-mode="episodes" aria-pressed="true">Episodes</button><button type="button" data-mode="songs" aria-pressed="false">Songs</button><button type="button" data-mode="artists" aria-pressed="false">Artists</button>
+</nav>
+<div id="browse-picker" class="browse-picker" hidden><label id="browse-label" for="browse-value">Song</label><select id="browse-value"></select></div>
+<div id="episode-bar" class="episode-bar" hidden><button id="back-episodes" type="button">‹ Episodes</button><div class="episode-ident"><strong id="episode-title"></strong><span id="episode-meta"></span></div><button id="play-episode" type="button">▶ Play episode</button></div>
 <section class="filter-section" aria-label="Performance filters">
 <div class="filters">
 <label class="search"><span class="search-label">Search</span><input type="search" id="query" placeholder="Song, date or venue"></label>
 <button id="filters-toggle" class="mobile-toggle" type="button" aria-controls="facet-pickers" aria-expanded="false">Filters</button>
 <button id="charts-toggle" class="mobile-toggle" type="button" aria-controls="insights" aria-expanded="false">Charts</button>
 <div id="facet-pickers" class="facet-pickers">
+<label id="artist-filter" hidden>Artist<select id="artist"><option value="">All artists</option></select></label>
+<label id="broadcast-year-filter" hidden>Broadcast year<select id="broadcast_year"><option value="">All broadcast years</option></select></label>
 <label>Song<select id="song"><option value="">All songs</option></select></label>
-<label>Year<select id="year"><option value="">All years</option></select></label>
+<label><span id="year-label">Year</span><select id="year"><option value="">All years</option></select></label>
 <label>Venue<select id="venue"><option value="">All venues</option></select></label>
 <label>Concert<select id="date"><option value="">All concerts</option></select></label>
 </div>
@@ -30,14 +37,14 @@
 <details class="insights" id="insights">
 <summary>Explore the data</summary>
 <div class="chart-panels">
-<section class="panel"><h2>Performances by year</h2><div id="years" class="bars"></div></section>
-<section class="panel"><h2>Performances by song</h2><div id="songs" class="bars"></div></section>
-<section class="panel"><h2>Performances by concert</h2><div id="concerts" class="bars"></div></section>
-<section class="panel"><h2>Performances by venue</h2><div id="venues" class="bars"></div></section>
+<section class="panel"><h2 id="years-heading">Performances by year</h2><div id="years" class="bars"></div></section>
+<section class="panel"><h2 id="songs-heading">Performances by song</h2><div id="songs" class="bars"></div></section>
+<section class="panel"><h2 id="concerts-heading">Performances by concert</h2><div id="concerts" class="bars"></div></section>
+<section class="panel"><h2 id="venues-heading">Performances by venue</h2><div id="venues" class="bars"></div></section>
 </div>
 </details>
 <section class="results-panel" aria-label="Performance results">
-<div class="result-header"><div><h2>Performances</h2><div id="status" role="status">Loading catalog…</div></div><label class="sort-label"><span class="sort-caption">Sort by</span><select id="sort"><option value="rank">Rank</option><option value="date">Oldest first</option><option value="newest">Newest first</option><option value="song">Song A–Z</option><option value="song_rank">Version rank</option></select></label></div>
+<div class="result-header"><div><h2 id="result-heading">Performances</h2><div id="status" role="status">Loading catalog…</div></div><label class="sort-label"><span class="sort-caption">Sort by</span><select id="sort"><option value="rank">Rank</option><option value="date">Oldest first</option><option value="newest">Newest first</option><option value="song">Song A–Z</option><option value="song_rank">Version rank</option></select></label></div>
 <div class="countdown-note" id="collection-note">Most Popular Performances · HeadyVersion fan votes · Playback powered by Relisten.</div>
 <div id="results" class="results"></div>
 <div id="more-results" class="more-results" hidden>
@@ -60,6 +67,7 @@
     <button id="player-listen" type="button" hidden>▶ Listen</button>
   </div>
   <audio id="player-audio" controls preload="none" aria-label="Performance audio"></audio>
+  <div class="queue-row"><label class="autoplay-control"><input id="autoplay-next" type="checkbox" checked> Autoplay next</label><div id="queue-status" class="queue-status" hidden></div></div>
   <p id="player-status" role="status" hidden></p>
 </section>
 </body>
