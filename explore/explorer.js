@@ -146,7 +146,7 @@ function renderBrowse(){
   $('episode-title').textContent=episodeLabel()+' #'+all[0].program_number;
   $('episode-meta').textContent=[all[0].selection_date,all[0].host,all.length+' selections'].filter(Boolean).join(' · ');
   const playing=episodeQueue?.event_id===episodeId;
-  $('play-episode').textContent=playing?'■ Stop':rows.length===all.length?'▶ Play episode':'▶ Play matches';
+  $('play-episode').textContent=playing?'■ Stop':rows.length===all.length?'▶ Play tracks':'▶ Play matches';
   $('play-episode').disabled=!playing&&(!metadataReady||!rows.some(recordingFor));
 }
 function setFacet(k,v,pivot=false) {

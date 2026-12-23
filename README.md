@@ -128,7 +128,7 @@ Do not deploy automatically.
 Inside an episode, use **Prev** and **Next** to move through original episodes in
 chronological order. **All episodes** returns to the episode list, restoring its
 previous filters. Moving between episodes does not start or interrupt playback;
-use **Play episode** to listen to the selected episode.
+use **Play tracks** to listen to the selected episode.
 
 ### Selection numbering
 

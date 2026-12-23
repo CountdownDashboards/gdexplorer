@@ -63,7 +63,7 @@ function recent(rows){
  const playable=episodeRows.filter(x=>playableRecording(pilot[x.id])).length;
  $('play-episode').hidden=!isEpisode;
  $('play-episode').disabled=!episodeQueue&&(!metadataReady||!playable);
- $('play-episode').textContent=episodeQueue?'■ Stop episode':'▶ Play episode';
+ $('play-episode').textContent=episodeQueue?'■ Stop':'▶ Play tracks';
  $('episode-note').hidden=!isEpisode;
  $('episode-note').textContent=(metadataReady?playable+' of '+episodeRows.length+' matched':metadataFailed?'Recording metadata unavailable':'Loading recording metadata…')+' · Relisten recordings, not broadcast audio';
  if(!displayed.length){const tr=node('tr'),td=node('td','empty','No selections for this filter.');td.colSpan=hasVotes()?3:2;tr.append(td);body.append(tr);return}
@@ -139,7 +139,7 @@ function updatePlayback(row){
 }
 function stopEpisode(){
  episodeQueue=null;
- $('play-episode').textContent='▶ Play episode';
+ $('play-episode').textContent='▶ Play tracks';
 }
 function finishEpisode(message){
  stopEpisode();closePlayer();render();playerStatus(message);
