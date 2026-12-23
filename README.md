@@ -76,7 +76,7 @@ The release archive excludes the raw API cache, acquisition scripts, historical
 ZIPs and the Cornell experiment. The shared collection model supports both ranked and chronological collections.
 
 
-## Listening Party (2026)
+## John Mayer Listening Party
 
 29 reconstructed original episodes, 330 candidate selections, 288 matched
 recordings (87.3%). Based on supplied episode lists and community playlist metadata, not official
@@ -137,6 +137,4 @@ broadcast.selection labels (e.g. `7.8` and `1633.1`). Within an episode, the
 track number alone is shown. Internal IDs and sequence values are unchanged.
 Fan Favorites retains its popularity ranks.
 
-The existing `tools/run.py` weekly GD Hour pipeline still targets the prior
-two-collection site. It intentionally refuses to drop a third collection.
-Extend that pipeline before using it to publish weekly updates to this candidate.
+Weekly GD Hour builds preserve the other published collections and their playback data.

@@ -29,10 +29,22 @@
   }
   function number(r,c){return c.kind==='ranked'?r.rank:r.sequence}
   function label(r,c){return (c.kind==='ranked'?'#':'')+number(r,c)}
+  const pickerBindings=new WeakMap();
   function populate(selectElement,model,c){
+    const previous=pickerBindings.get(selectElement);
+    if(previous)previous.media.removeEventListener('change',previous.update);
+    const media=typeof root.matchMedia==='function'?root.matchMedia('(max-width:40rem)'):null;
+    const items=[...model.collections.values()];
+    const labelFor=item=>media?.matches&&item.short_title?item.short_title:item.title;
+    const options=items.map(item=>new Option(labelFor(item),item.id));
     selectElement.replaceChildren();
-    for(const item of model.collections.values())selectElement.add(new Option(item.title,item.id));
+    for(const option of options)selectElement.add(option);
     selectElement.value=c.id;
+    if(media){
+      const update=()=>items.forEach((item,i)=>{options[i].textContent=labelFor(item)});
+      media.addEventListener('change',update);
+      pickerBindings.set(selectElement,{media,update});
+    }
   }
   const playbackCache=new Map();
   function playback(c){
