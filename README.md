@@ -1,4 +1,4 @@
-# GD Explorer
+# GD Explorer — three-collection release candidate
 
 An independent fan project for exploring curated collections of Grateful Dead and related music.
 
@@ -74,3 +74,69 @@ branch → main → / (root).
 
 The release archive excludes the raw API cache, acquisition scripts, historical
 ZIPs and the Cornell experiment. The shared collection model supports both ranked and chronological collections.
+
+
+## Listening Party (2026)
+
+29 reconstructed original episodes, 330 candidate selections, 288 matched
+recordings (87.3%). Based on supplied episode lists and community playlist metadata, not official
+broadcast logs. Reruns excluded; host and guest-host credits are provisional,
+not an assertion of who curated each selection. Concert recordings are not the
+original radio broadcast audio. Five conflicting dates are withheld from
+playback and performance-year charts; all 330 selections remain visible.
+Unassigned Spotify evidence is not promoted to the collection.
+
+Open the local preview from the relisten project root:
+```sh
+python3 -m http.server 8000
+```
+
+- http://localhost:8000/gdexplorer-preview/
+- http://localhost:8000/gdexplorer-preview/countdown/?collection=mayer-2026
+- http://localhost:8000/gdexplorer-preview/explore/?collection=mayer-2026
+
+The dashboard uses chronological chart scopes, episode navigation, and episode
+autoplay when the Episode scope is selected (the Listening Party default).
+Episode scope expands the playlist across both middle-column panels, hides the
+redundant song-frequency chart, and shows only recording exceptions. In the
+Listening Party, the remaining charts count selections cumulatively through the
+current position; selecting a chart opens the cumulative matching view. Explorer has the usual Songs and
+Artists views, and the Episodes view has a Host picker (counts are episodes).
+The additional Host filter in Songs and Artists counts selections. Credits are
+visible in episode cards and details. The Fan Favorites and GD Hour collections
+remain available in the collection selector.
+
+To regenerate **preview data** after changes to the reconciled candidate:
+```sh
+python3 tools/mayer/reconcile.py
+python3 scripts/build_mayer_preview.py
+```
+
+Local UI regression tests (macOS JavaScriptCore; mock DOM/audio, no network):
+```sh
+JSC=/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Helpers/jsc
+"$JSC" tests/mayer-preview.test.js
+"$JSC" tests/mayer-explore.test.js
+```
+
+The published `gdexplorer/` working tree is not modified. This is the consolidated
+release candidate; the earlier preview directories remain historical snapshots.
+Do not deploy automatically.
+
+### Episode navigation in Explorer
+
+Inside an episode, use **Prev** and **Next** to move through original episodes in
+chronological order. **All episodes** returns to the episode list, restoring its
+previous filters. Moving between episodes does not start or interrupt playback;
+use **Play episode** to listen to the selected episode.
+
+### Selection numbering
+
+Explorer song and artist results and the player use episode.selection or
+broadcast.selection labels (e.g. `7.8` and `1633.1`). Within an episode, the
+track number alone is shown. Internal IDs and sequence values are unchanged.
+Fan Favorites retains its popularity ranks.
+
+The existing `tools/run.py` weekly GD Hour pipeline still targets the prior
+two-collection site. It intentionally refuses to drop a third collection.
+Extend that pipeline before using it to publish weekly updates to this candidate.

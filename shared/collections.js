@@ -24,7 +24,7 @@
     return c.entries.map(e=>{
       const p=model.performances.get(e.performance_id), event=events.get(e.event_id);
       return {...p,entry_id:e.id,sequence:e.sequence,rank:e.rank??null,votes:e.votes??null,song_rank:e.version_rank??null,
-        selection_date:e.selection_date||event?.date||null,event_title:event?.title||null,event_id:e.event_id||null,program_number:event?.program_number||null,part:e.part??null,sequence_in_program:e.sequence_in_program??null,source_context:e.source_context||p.source_context||null,availability:e.availability||null,broadcast_year:(e.selection_date||event?.date||'').slice(0,4)||null};
+        selection_date:e.selection_date||event?.date||null,event_title:event?.title||null,event_id:e.event_id||null,program_number:event?.program_number||null,host:event?.host||null,part:e.part??null,sequence_in_program:e.sequence_in_program??null,source_context:e.source_context||p.source_context||null,availability:e.availability||null,broadcast_year:(e.selection_date||event?.date||'').slice(0,4)||null};
     }).sort((a,b)=>a.sequence-b.sequence);
   }
   function number(r,c){return c.kind==='ranked'?r.rank:r.sequence}
@@ -42,13 +42,14 @@
   }
   const displayDate=r=>r.date||'Performance date unknown';
   const displayVenue=r=>r.venue||'Venue unknown';
-  const statusLabel=s=>({ambiguous:'Recording match needs review.',unmatched:'Track not matched.',not_found:'Concert not found in Relisten.',date_unresolved:'Performance date unresolved.',artist_unmapped:'Artist not mapped to Relisten.',nonconcert:'Non-concert recording.',not_eligible:'No confirmed recording.'})[s]||'No confirmed recording.';
+  const statusLabel=s=>({date_conflict:'Conflicting concert dates — playback withheld.',ambiguous:'Recording match needs review.',unmatched:'Track not matched.',not_found:'Concert not found in Relisten.',date_unresolved:'Performance date unresolved.',artist_unmapped:'Artist not mapped to Relisten.',nonconcert:'Non-concert recording.',not_eligible:'No confirmed recording.'})[s]||'No confirmed recording.';
   // Preserve the program-log credit without inferring a concert or a studio date.
   function sourceInfo(r){
     if(r.date||!r.source_context||!r.metadata_status)return null;
     const source=r.source_context.trim();
     const credit=source.startsWith(r.artist+', ')?source.slice(r.artist.length+2):source;
-    const kind=r.metadata_status==='nonconcert'?'Non-concert recording':
+    const kind=r.metadata_status==='date_conflict'?'Date conflict · playback withheld':
+      r.metadata_status==='nonconcert'?'Non-concert recording':
       r.metadata_status==='incomplete_concert_metadata'?'Concert release · date unresolved':
       /\bunreleased\b/i.test(source)?'Unreleased recording':
       /\brehearsal\b/i.test(source)?'Rehearsal':
@@ -56,12 +57,13 @@
     return {credit,kind};
   }
   function recordingNote(r,status){
+    if(status==='date_conflict')return statusLabel(status);
     if(sourceInfo(r))return 'No Relisten playback match';
     if(status)return statusLabel(status);
     return r.availability==='Non-concert recording'?'Non-concert recording':'No recording matched';
   }
   async function load(){
-    const r=await fetch('../collection-catalog.json');
+    const r=await fetch('../collection-catalog.json',{cache:'no-cache'});
     if(!r.ok)throw Error('HTTP '+r.status+' loading collection catalog');
     return validate(await r.json());
   }

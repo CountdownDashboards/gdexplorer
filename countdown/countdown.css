@@ -189,3 +189,27 @@ td:last-child{color:var(--gold)}
 .chronological #episode-position{min-width:8rem;flex:1}
 .chronological #collection{max-width:22rem}
 @media(max-width:1100px){.chronological .year-value{display:block}}
+
+/* Episode scope: the full middle column is a playable episode playlist.
+   The song-frequency chart is redundant when looking at a single episode. */
+.episode-layout .song-panel{display:none}
+@media(min-width:900px){
+ .episode-layout .dashboard{grid-template-areas:"current playlist artists" "years playlist availability"}
+ .episode-layout .current{grid-area:current}
+ .episode-layout .recent{grid-area:playlist}
+ .episode-layout .artist-panel{grid-area:artists}
+ .episode-layout .year-panel{grid-area:years}
+ .episode-layout .availability-panel{grid-area:availability}
+}
+@media(min-width:581px) and (max-width:899px){
+ .episode-layout .dashboard{grid-template-areas:"current playlist" "years playlist" "artists availability"}
+ .episode-layout .current{grid-area:current}
+ .episode-layout .recent{grid-area:playlist}
+ .episode-layout .artist-panel{grid-area:artists}
+ .episode-layout .year-panel{grid-area:years}
+ .episode-layout .availability-panel{grid-area:availability}
+}
+@media(max-width:580px){
+ .episode-layout .dashboard{grid-template-rows:320px minmax(320px,auto) 320px 320px 320px}
+ .episode-layout .recent{max-height:740px}
+}

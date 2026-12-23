@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GD Performance Countdown</title>
-<link rel="stylesheet" href="countdown.css?v=20261222b">
-<script defer src="../shared/collections.js?v=20261222b"></script>
-<script defer src="countdown.js?v=20261222b"></script>
+<title>GD Explorer</title>
+<link rel="stylesheet" href="countdown.css?v=20261223p">
+<script defer src="../shared/collections.js?v=20261223p"></script>
+<script defer src="countdown.js?v=20261223r"></script>
 </head>
 <body>
 <header>
-<div><h1 id="heading">GD Performance Countdown</h1><p id="subtitle">Most Popular Performances · 587 selected performances ranked by HeadyVersion fan votes · Playback powered by Relisten</p></div>
+<div><h1 id="heading">GD Explorer</h1><p id="subtitle">Most Popular Performances · 587 selected performances ranked by HeadyVersion fan votes · Playback powered by Relisten</p></div>
 <div class="header-actions"><label class="sr-only" for="collection">Collection</label><select id="collection"></select><a id="explore-link" href="../explore/">Explore performances ›</a></div>
 </header>
 <section class="controls" aria-label="Countdown controls">
@@ -25,10 +25,10 @@
 </section>
 <section id="episode-controls" class="episode-controls" hidden aria-label="Broadcast navigation">
 <button id="previous-episode" type="button" aria-label="Previous broadcast">‹ Episode</button>
-<label for="episode">Broadcast</label><select id="episode"></select>
+<label id="episode-label" for="episode">Broadcast</label><select id="episode"></select>
 <button id="next-episode" type="button" aria-label="Next broadcast">Episode ›</button>
 <span id="episode-position"></span>
-<label for="chart-scope">Charts</label><select id="chart-scope"><option value="cumulative">Cumulative</option><option value="year">Broadcast year</option><option value="episode">Episode</option></select>
+<label for="chart-scope">View</label><select id="chart-scope"><option value="cumulative">Cumulative</option><option value="year">Broadcast year</option><option value="episode">Episode</option></select>
 <label for="replay-speed" class="speed-label">Replay speed</label><select id="replay-speed"><option value="1">1×</option><option value="5">5×</option><option value="20">20×</option></select>
 </section>
 <p id="scope-note" class="scope-note" hidden></p>
@@ -67,10 +67,10 @@
 <p id="episode-note" class="chart-note" hidden></p>
 <div class="table-scroll"><table><thead><tr><th id="order-heading">Rank</th><th id="track-heading">Song / Concert</th><th id="votes-heading">Votes</th></tr></thead><tbody id="recent"></tbody></table></div>
 </section>
-<section class="panel"><h2 id="songs-heading">Performances by song</h2><div class="chart-scroll" id="songs"></div></section>
-<section class="panel"><h2 id="years-heading">Performances by year</h2><div class="year-scroll"><div id="years" class="year-chart"></div></div><p class="chart-note" id="years-note">Selected performances only</p></section>
-<section class="panel"><h2 id="concerts-heading">Performances by concert</h2><div class="chart-scroll" id="concerts"></div></section>
-<section class="panel"><h2 id="venues-heading">Performances by venue</h2><div class="chart-scroll" id="venues"></div></section>
+<section class="panel artist-panel"><h2 id="songs-heading">Performances by song</h2><div class="chart-scroll" id="songs"></div></section>
+<section class="panel year-panel"><h2 id="years-heading">Performances by year</h2><div class="year-scroll"><div id="years" class="year-chart"></div></div><p class="chart-note" id="years-note">Selected performances only</p></section>
+<section class="panel song-panel" id="song-chart-panel"><h2 id="concerts-heading">Performances by concert</h2><div class="chart-scroll" id="concerts"></div></section>
+<section class="panel availability-panel"><h2 id="venues-heading">Performances by venue</h2><div class="chart-scroll" id="venues"></div></section>
 </main>
 </body>
 </html>
