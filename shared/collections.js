@@ -19,11 +19,17 @@
     return {performances,collections,defaultId:data.default_collection_id};
   }
   function select(model,id){return model.collections.get(id)||model.collections.get(model.defaultId)}
+  // Presentation aliases only: preserve original broadcast credit and performance
+  // identity, while grouping explicit aliases across the dashboard and Explorer.
+  const gdHour=c=>c?.id==='gdhour-2020-2026';
+  function canonicalArtist(c,name){
+    return gdHour(c)&&typeof name==='string'&&/^dead\s+(?:and|&)\s+co(?:mpany)?\.?$/i.test(name.trim())?'Dead & Company':name;
+  }
   function rows(model,c){
     const events=new Map((c.events||[]).map(e=>[e.id,e]));
     return c.entries.map(e=>{
       const p=model.performances.get(e.performance_id), event=events.get(e.event_id);
-      return {...p,entry_id:e.id,sequence:e.sequence,rank:e.rank??null,votes:e.votes??null,song_rank:e.version_rank??null,
+      return {...p,artist:canonicalArtist(c,p.artist),artist_as_listed:p.artist,entry_id:e.id,sequence:e.sequence,rank:e.rank??null,votes:e.votes??null,song_rank:e.version_rank??null,
         selection_date:e.selection_date||event?.date||null,event_title:event?.title||null,event_id:e.event_id||null,program_number:event?.program_number||null,host:event?.host||null,part:e.part??null,sequence_in_program:e.sequence_in_program??null,source_context:e.source_context||p.source_context||null,availability:e.availability||null,broadcast_year:(e.selection_date||event?.date||'').slice(0,4)||null};
     }).sort((a,b)=>a.sequence-b.sequence);
   }
@@ -49,7 +55,7 @@
   const playbackCache=new Map();
   function playback(c){
     const file=c.playback_file||'relisten-metadata.json';
-    if(!playbackCache.has(file))playbackCache.set(file,fetch('../'+file).then(r=>{if(!r.ok)throw Error('Playback metadata unavailable');return r.json()}).catch(e=>{playbackCache.delete(file);throw e}));
+    if(!playbackCache.has(file))playbackCache.set(file,fetch('../'+file,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Playback metadata unavailable');return r.json()}).catch(e=>{playbackCache.delete(file);throw e}));
     return playbackCache.get(file);
   }
   const displayDate=r=>r.date||'Performance date unknown';
@@ -59,7 +65,8 @@
   function sourceInfo(r){
     if(r.date||!r.source_context||!r.metadata_status)return null;
     const source=r.source_context.trim();
-    const credit=source.startsWith(r.artist+', ')?source.slice(r.artist.length+2):source;
+    const listed=r.artist_as_listed||r.artist;
+    const credit=source.startsWith(listed+', ')?source.slice(listed.length+2):source;
     const kind=r.metadata_status==='date_conflict'?'Date conflict · playback withheld':
       r.metadata_status==='nonconcert'?'Non-concert recording':
       r.metadata_status==='incomplete_concert_metadata'?'Concert release · date unresolved':
@@ -79,7 +86,7 @@
     if(!r.ok)throw Error('HTTP '+r.status+' loading collection catalog');
     return validate(await r.json());
   }
-  const api={validate,select,rows,number,label,populate,load,playback,displayDate,displayVenue,statusLabel,sourceInfo,recordingNote};
+  const api={validate,select,rows,gdHour,canonicalArtist,number,label,populate,load,playback,displayDate,displayVenue,statusLabel,sourceInfo,recordingNote};
   if(typeof module!=='undefined')module.exports=api;
   else root.GDCollections=api;
 })(globalThis);

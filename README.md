@@ -14,10 +14,10 @@ totals for individual performances across the sample; version rank is the origin
 ranking within each song. Chart counts reflect the selected performances, not the
 total number of times a song was played or a venue visited.
 
-## Grateful Dead Hour — 2020–2026
+## Grateful Dead Hour — 2007–2026
 
-A chronological collection of 2,403 music selections from 364 broadcasts of
-David Gans’s Grateful Dead Hour, January 6, 2020 through December 21, 2026.
+A chronological collection of 6,840 music selections from 1,043 broadcasts of
+David Gans’s Grateful Dead Hour, January 1, 2007 through December 21, 2026.
 Source: [published program logs](https://gdhour-app.azurewebsites.net/).
 Repeated selections are retained so the collection reflects broadcast order,
 not popularity or concert chronology.
@@ -28,8 +28,8 @@ not popularity or concert chronology.
 - Explorer: browse episodes, songs and artists; filter by broadcast year,
   performance year, venue or concert. Play matched recordings in episode or
   filtered-result order, with optional autoplay in the Explorer.
-- 1,881 of 2,403 selections (78.3%) have matched Relisten recording metadata;
-  466 have no match and 56 are classified as non-concert recordings. Unmatched
+- 5,013 of 6,840 selections (73.3%) have matched Relisten recording metadata;
+  1,676 have no match and 151 are classified as non-concert recordings. Unmatched
   selections remain visible. Performance dates can differ from broadcast dates.
   When a performance date is unknown, the original program-log release or other
   recording credit is displayed instead of empty concert fields. This preserves

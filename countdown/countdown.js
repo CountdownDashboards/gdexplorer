@@ -255,7 +255,7 @@ function render(){
  if(chronological()){bars('songs','artist',chartRows);if(!episodeLayout)bars('concerts','song',chartRows);bars('venues','availability',chartRows);$('years-note').textContent=fmt(chartRows.filter(x=>!Number.isInteger(x.year)).length)+' without known performance year · Hover for counts'}
  else{bars('songs','song',rows);bars('concerts','date',rows);bars('venues','venue',rows);$('years-note').textContent='Selected performances only'}
  yearChart(chartRows);
- const query=new URLSearchParams(params);query.set(collection.kind==='ranked'?'rank':'position',GDCollections.number(r,collection));if(chronological()&&scope!==defaultScope())query.set('scope',scope);
+ const query=new URLSearchParams(params);query.set(collection.kind==='ranked'?'rank':'position',GDCollections.number(r,collection));if(chronological()){query.set('entry',r.entry_id);if(scope!==defaultScope())query.set('scope',scope);}
  history.replaceState(null,'',location.pathname+'?'+query);
 }
 function jumpTo(n,fromQueue=false){if(n===null||!Number.isFinite(n))return;if(!fromQueue&&episodeQueue){stopEpisode();closePlayer()}frame=Math.max(1,Math.min(catalog.length,n));render()}
@@ -292,12 +292,21 @@ function activateCollection(id,requested,requestedScope){
  frame=index>=0?index+1:ranked?catalog.length:1;
  render();loadPilot();
 }
+// Chronological membership IDs survive historical backfills. Legacy GD Hour
+// links used an ordinal from the 2020–2026 snapshot; translate that ordinal.
+function requestedPosition(c,p){
+ if(c.kind==='ranked')return Number(p.get('rank'));
+ const stable=p.get('entry');
+ if(stable){const e=c.entries.find(e=>e.id===stable);if(e)return e.sequence}
+ const n=Number(p.get('position'));
+ return c.legacy_position_offset&&n>0&&n<=c.legacy_position_count?n+c.legacy_position_offset:n;
+}
 async function init(){
  try{
  model=await GDCollections.load();
  const p=new URLSearchParams(location.search);
  const chosen=GDCollections.select(model,p.get('collection'));
- activateCollection(chosen.id,Number(p.get(chosen.kind==='ranked'?'rank':'position')),p.get('scope'));
+ activateCollection(chosen.id,requestedPosition(chosen,p),p.get('scope'));
  $('collection').onchange=e=>activateCollection(e.target.value);
  $('episode').onchange=e=>jumpEpisode(e.target.value);
  $('chart-scope').onchange=e=>{stopReplay();if(episodeQueue){stopEpisode();closePlayer()}scope=e.target.value;filter=null;render()};

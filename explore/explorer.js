@@ -13,6 +13,7 @@ const primaryFacet=()=>browseMode==='episodes'?(hostsEnabled()?'host':'broadcast
 const episodeRows=()=>catalog.filter(r=>r.event_id===episodeId);
 const scopedRows=()=>catalog.filter(r=>(!episodeDetail()||r.event_id===episodeId)&&matches(r,state));
 const chronological=()=>collection?.kind==='chronological';
+const canonicalArtist=name=>GDCollections.canonicalArtist?.(collection,name)??name;
 const defaultSort=()=>collection?.kind==='ranked'?'rank':'sequence';
 const entryKey=r=>r?.entry_id||r?.id;
 const episodeTrackLabels=()=>collection?.ui?.explorer_entry_label==='episode_track';
@@ -25,8 +26,8 @@ let state = {query:'',song:'',year:'',venue:'',date:'',sort:'rank'};
 const compareText = (a,b) => String(a).localeCompare(String(b),'en',{sensitivity:'base',numeric:true});
 const value = (r,k) => String(r[k]??'Unknown');
 function matches(r, filters, omit='') {
-  const q = filters.query.trim().toLowerCase();
-  if (q && !q.split(/\s+/).every(word => ([r.song,r.artist,r.date,r.venue,r.year,r.selection_date,r.event_title,r.source_context,r.host].filter(Boolean).join(' ')).toLowerCase().includes(word))) return false;
+  const q = canonicalArtist(filters.query.trim()).toLowerCase();
+  if (q && !q.split(/\s+/).every(word => ([r.song,r.artist,r.artist_as_listed,r.date,r.venue,r.year,r.selection_date,r.event_title,r.source_context,r.host].filter(Boolean).join(' ')).toLowerCase().includes(word))) return false;
   return facets.every(k => k===omit || !filters[k] || value(r,k)===filters[k]);
 }
 function counts(rows,key) {
@@ -76,6 +77,7 @@ function updateSortOptions(){
 function loadState() {
   const p=new URLSearchParams(location.search);
   for (const k of [...facets,'query']) state[k]=p.get(k)||'';
+  state.artist=canonicalArtist(state.artist);
   if(chronological()){
     episodeId=catalog.some(r=>r.event_id===p.get('episode'))?p.get('episode'):'';
     browseMode=episodeId?'episodes':['episodes','songs','artists'].includes(p.get('browse'))?p.get('browse'):state.song?'songs':state.artist?'artists':(state.date||state.venue||state.year||state.query)?'songs':'episodes';
@@ -151,7 +153,7 @@ function renderBrowse(){
 }
 function setFacet(k,v,pivot=false) {
   if(pivot){clearFacets();if(chronological()){episodeId='';browseMode=k==='artist'?'artists':'songs';updateSortOptions();state.sort=defaultSort()}}
-  state[k]=v; render();
+  state[k]=k==='artist'?canonicalArtist(v):v; render();
 }
 function renderChips(){
   const container=$('active-filters');container.replaceChildren();
