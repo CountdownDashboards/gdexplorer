@@ -189,3 +189,48 @@ body{padding-bottom:calc(clamp(.85rem,3vw,2rem) + var(--player-space))}
 /* Four-digit broadcast numbers need a wider gutter than Mayer episode numbers. */
 .broadcast-track-labels:not(.episode-detail) .result summary{grid-template-columns:4.85rem minmax(0,1fr) auto}
 @media(max-width:54.999rem){.broadcast-track-labels:not(.episode-detail) .result summary{grid-template-columns:4.6rem minmax(0,1fr)}}
+
+/* Keep the selection summary compact; metadata belongs with the expanded actions. */
+.detail-info{flex:0 0 100%;display:grid;gap:.16rem;margin-bottom:.15rem}
+.detail-info .result-date{margin:0}
+.result-header-main{min-width:0}
+#play-all-results{min-height:36px;padding:.22rem .55rem;margin-top:.3rem;background:#254854;color:#e9f9fa;font-size:.82rem;font-weight:650}
+@media(max-width:54.999rem){#play-all-results{min-height:44px;margin-top:.24rem}}
+
+/* Search disclosure stays available at every width. */
+.search-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin-bottom:.5rem}
+.search-panel-heading:has(#search-toggle[aria-expanded=false]){margin-bottom:0}
+#search-toggle{display:flex;align-items:center;gap:.45rem;min-height:38px;padding:.25rem .5rem;background:transparent;border-color:transparent;font-weight:650;text-align:left}
+#search-toggle:hover{border-color:var(--accent)}
+.search-chevron{display:inline-block;font-size:1.3rem;line-height:1;color:var(--accent)}
+#search-toggle[aria-expanded=true] .search-chevron{transform:rotate(90deg)}
+.search-entry{display:flex;align-items:end;gap:.4rem;min-width:0;grid-column:1/-1}
+.search-entry .search{flex:1;min-width:0}
+#search-submit{background:#254854;font-weight:650;flex:none}
+@media(min-width:55rem){.search-entry{grid-column:1/-1}.search-entry .search{max-width:100%}}
+@media(max-width:54.999rem){
+ .search-panel-heading{margin-bottom:.35rem}
+ #search-toggle,#search-submit{min-height:44px}
+ .filters{grid-template-columns:minmax(0,1fr) auto}
+ .search-entry{grid-column:1}
+ #search-submit{font-size:.8rem;padding:.35rem .55rem}
+ /* Keep Clear reachable even if only an unsubmitted search is present. */
+ .filter-footer:has(#clear:disabled){display:none}
+}
+/* Floating playback is optional; controls themselves are never drag targets. */
+.player{max-height:100vh;max-height:100dvh;overflow-y:auto}
+.player.is-floating{bottom:auto;transform:none;border-radius:12px;box-shadow:0 5px 24px #0008}
+.player-heading .player-ident{flex:1}
+#player-grip,#player-dock{flex:none;padding:0;min-width:34px;width:34px;font-size:1.2rem;line-height:1}
+#player-grip{cursor:grab;touch-action:none;user-select:none;color:var(--accent)}
+#player-grip:active{cursor:grabbing}
+#player-dock{color:var(--accent)}
+
+/* The resize grip is in the footer, not over the audio controls. */
+.player{display:flex;flex-direction:column}
+.player>*{flex-shrink:0}
+.player-footer{display:flex;align-items:flex-end;gap:.35rem;margin-top:auto;min-width:0}
+.player-footer-content{flex:1;min-width:0;display:grid;gap:.3rem}
+#player-resize{flex:none;width:34px;min-height:30px;padding:0;line-height:1;color:var(--accent);background:transparent;border-color:transparent;cursor:nwse-resize;touch-action:none;user-select:none;text-align:right}
+#player-resize:hover,#player-resize:focus-visible{border-color:var(--accent)}
+@media(pointer:coarse){#player-resize{width:44px;min-height:44px}}
