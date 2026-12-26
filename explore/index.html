@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GD Explorer</title>
-<link rel="stylesheet" href="explorer.css?v=f1ae2fced44d">
+<link rel="stylesheet" href="explorer.css?v=a5d0eff8e3d6">
 <script defer src="../shared/collections.js?v=4b89c7494815"></script>
-<script defer src="explorer.js?v=10f3a07bc588"></script>
+<script defer src="explorer.js?v=51ff6247fc60"></script>
 </head>
 <body>
 <header class="masthead"><div><h1>GD Explorer</h1><p id="collection-subtitle">Grateful Dead · Performance countdown</p></div><label class="collection-picker"><span class="sr-only">Collection</span><select id="collection" aria-label="Collection"></select></label></header>
@@ -35,8 +35,8 @@
 <label>Concert<select id="date"><option value="">All concerts</option></select></label>
 </div>
 </form>
-<div class="filter-footer"><div id="active-filters" class="chips"></div><button id="clear" class="quiet" type="button" aria-label="Clear filters">Clear</button></div>
 </div>
+<div class="filter-footer"><div id="active-filters" class="chips"></div><button id="clear" class="quiet" type="button" aria-label="Clear filters">Clear</button></div>
 </section>
 <div id="error" role="alert" hidden></div>
 <div class="layout">
@@ -50,24 +50,26 @@
 </div>
 </details>
 <section class="results-panel" aria-label="Performance results">
-<div class="result-header"><div class="result-header-main"><h2 id="result-heading">Performances</h2><div id="status" role="status">Loading catalog…</div><button id="play-all-results" type="button" hidden disabled>▶ Play all</button></div><label class="sort-label"><span class="sort-caption">Sort by</span><select id="sort"><option value="rank">Rank</option><option value="date">Oldest first</option><option value="newest">Newest first</option><option value="song">Song A–Z</option><option value="song_rank">Version rank</option></select></label></div>
-<div class="countdown-note" id="collection-note">Most Popular Performances · HeadyVersion fan votes · Playback powered by Relisten.</div>
+<div class="result-header"><div class="result-header-main"><h2 id="result-heading">Performances</h2><div id="status" role="status">Loading catalog…</div><button id="play-all-results" type="button" hidden disabled>▶ Play all</button></div><label id="result-sort" class="sort-label"><span class="sort-caption">Sort by</span><select id="sort"><option value="rank">Rank</option><option value="date">Oldest first</option><option value="newest">Newest first</option><option value="song">Song A–Z</option><option value="song_rank">Version rank</option></select></label></div>
+<p id="result-hint" class="result-hint" hidden></p>
 <div id="results" class="results"></div>
 <div id="more-results" class="more-results" hidden>
   <button id="show-more" type="button">Show 10 more</button>
 </div>
+<div class="countdown-note" id="collection-note">Most Popular Performances · HeadyVersion fan votes · Playback powered by Relisten.</div>
 </section>
 </div>
 </main>
 <section id="player" class="player" aria-label="Performance audio player" hidden>
   <div class="player-heading">
-    <button id="player-grip" type="button" aria-label="Move player with arrow keys or drag" title="Drag player · arrow keys to move, Home to dock">⠿</button>
-    <div class="player-ident">
-      <h2 id="player-song"></h2>
-      <p id="player-show"></p>
-    </div>
-    <button id="player-dock" type="button" aria-label="Dock player at bottom" title="Dock at bottom" hidden>↓</button>
+    <button id="player-grip" type="button" aria-label="Audio player: drag to move, or use arrow keys" title="Drag player · arrow keys to move, Home to dock"><span aria-hidden="true">⠿</span> Audio player</button>
+    <button id="player-float" type="button" aria-label="Float player" title="Detach player from bottom">Float ↗</button>
+    <button id="player-dock" type="button" aria-label="Dock player at bottom" title="Dock at bottom" hidden>Dock ↓</button>
     <button id="player-close" type="button" aria-label="Close audio player" title="Close player">×</button>
+  </div>
+  <div class="player-ident">
+    <h2 id="player-song"></h2>
+    <p id="player-show"></p>
   </div>
   <div class="player-source-row">
     <label class="sr-only" for="player-source">Recording source</label>
