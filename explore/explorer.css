@@ -46,13 +46,16 @@ button:disabled{opacity:.45;cursor:default}
 .result summary:hover{background:#1e3044}
 .rank{color:var(--accent);font-size:1rem;font-variant-numeric:tabular-nums;font-weight:750;white-space:nowrap}
 .result-title{font-size:.97rem;font-weight:650;overflow-wrap:anywhere;line-height:1.3}
+.result-guest{font-size:.76rem;color:var(--accent);overflow-wrap:anywhere;line-height:1.35;margin-top:.16rem}
 .result-date,.result-venue{font-size:.78rem;color:var(--muted);overflow-wrap:anywhere}
 .result-date{margin-top:.17rem}
 .result-metrics{text-align:right;display:grid;gap:.13rem}
 .votes{color:var(--gold);font-weight:700;white-space:nowrap;font-size:.88rem;font-variant-numeric:tabular-nums}
 .song-rank{font-size:.72rem;color:var(--muted);white-space:nowrap}
-.detail{display:flex;flex-wrap:wrap;gap:.4rem;padding:.65rem;border-top:1px solid var(--line)}
-.detail button{font-size:.78rem;min-height:36px}
+.detail{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:.7rem;padding:.65rem;border-top:1px solid var(--line)}
+.detail.has-poster{grid-template-columns:minmax(0,1fr) minmax(0,min(34%,10rem))}
+.detail-main{display:flex;flex-wrap:wrap;align-items:flex-start;align-content:start;gap:.4rem;min-width:0}
+.detail button{font-size:.78rem;min-height:36px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 .empty{padding:1rem;text-align:center;color:var(--muted)}
 #error{padding:1rem;margin:1rem 0;border:1px solid #d39494;color:#ffd5d5;border-radius:8px}
 [hidden]{display:none!important}
@@ -262,10 +265,10 @@ body{padding-bottom:calc(clamp(.85rem,3vw,2rem) + var(--player-space))}
 @media(pointer:coarse){#player-grip,#player-float,#player-dock,#player-close{min-height:44px}}
 
 /* Concert artwork belongs only to expanded selection details. */
-.detail-poster{flex:0 0 100%;display:flex;gap:.65rem;align-items:center;min-width:0;padding-top:.25rem}
-.detail-poster-slot{flex:0 0 112px;height:150px;display:grid;place-items:center;background:#142030;border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.detail-poster{display:grid;gap:.24rem;align-self:start;min-width:0}
+.detail-poster-slot{width:100%;aspect-ratio:2/3;display:grid;place-items:center;background:#142030;border:1px solid var(--line);border-radius:5px;overflow:hidden}
 .detail-poster-placeholder{font-size:.72rem;color:var(--muted);text-align:center;padding:.3rem}
 .detail-poster-image-link{display:block;width:100%;height:100%;padding:3px}
 .detail-poster-image-link img{display:block;width:100%;height:100%;object-fit:contain}
-.detail-poster-credit{min-width:0;overflow-wrap:anywhere}
-.detail-poster-credit a{font-size:.8rem}
+.detail-poster-credit{min-width:0;overflow-wrap:anywhere;text-align:center;font-size:.65rem;line-height:1.3;color:var(--muted)}
+.detail-poster-credit a{display:inline-block;margin-top:.15rem;font-size:.65rem;color:var(--accent)}

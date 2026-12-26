@@ -1,6 +1,24 @@
 'use strict';
 (function(root){
-  function validate(data){
+  const songKey=name=>typeof name==='string'?name.trim().toLowerCase().replace(/’/g,"'").replace(/\s+/g,' '):'';
+  function songIndex(data){
+    const index=new Map(),ids=new Set();
+    if(!data)return index;
+    if(data.schema_version!==1||!Array.isArray(data.songs))throw Error('Invalid song catalog');
+    for(const song of data.songs){
+      if(!song.id||!song.title||!Array.isArray(song.aliases)||ids.has(song.id))throw Error('Invalid song identity');
+      ids.add(song.id);
+      for(const name of [song.title,...song.aliases]){
+        const key=songKey(name);
+        if(!key||index.has(key)&&index.get(key).id!==song.id)throw Error('Conflicting song alias: '+name);
+        index.set(key,song);
+      }
+    }
+    return index;
+  }
+  const songIdentity=(model,name)=>model?.songs?.get(songKey(name))||null;
+  const canonicalSong=(model,name)=>songIdentity(model,name)?.title??name;
+  function validate(data,songs=null){
     if(data?.schema_version!==1||!Array.isArray(data.performances)||!Array.isArray(data.collections))throw Error('Unexpected collection catalog format');
     const performances=new Map(data.performances.map(p=>[p.id,p]));
     if(performances.size!==data.performances.length||data.performances.some(p=>!p.id||!p.song||!p.artist||(p.date!==null&&!/^\d{4}-\d{2}-\d{2}$/.test(p.date))||(p.venue!==null&&typeof p.venue!=='string')))throw Error('Invalid performances');
@@ -16,7 +34,7 @@
       collections.set(c.id,c);
     }
     if(!collections.has(data.default_collection_id))throw Error('Missing default collection');
-    return {performances,collections,defaultId:data.default_collection_id};
+    return {performances,collections,songs:songIndex(songs),defaultId:data.default_collection_id};
   }
   function select(model,id){return model.collections.get(id)||model.collections.get(model.defaultId)}
   // Presentation aliases only: preserve original broadcast credit and performance
@@ -29,7 +47,8 @@
     const events=new Map((c.events||[]).map(e=>[e.id,e]));
     return c.entries.map(e=>{
       const p=model.performances.get(e.performance_id), event=events.get(e.event_id);
-      return {...p,artist:canonicalArtist(c,p.artist),artist_as_listed:p.artist,entry_id:e.id,sequence:e.sequence,rank:e.rank??null,votes:e.votes??null,song_rank:e.version_rank??null,
+      const song=songIdentity(model,p.song);
+      return {...p,song:song?.title??p.song,canonical_song_id:song?.id??null,song_as_listed:e.song_as_listed??p.song,artist:canonicalArtist(c,p.artist),artist_as_listed:p.artist,entry_id:e.id,sequence:e.sequence,rank:e.rank??null,votes:e.votes??null,song_rank:e.version_rank??null,
         selection_date:e.selection_date||event?.date||null,event_title:event?.title||null,event_id:e.event_id||null,program_number:event?.program_number||null,host:event?.host||null,part:e.part??null,sequence_in_program:e.sequence_in_program??null,source_context:e.source_context||p.source_context||null,availability:e.availability||null,broadcast_year:(e.selection_date||event?.date||'').slice(0,4)||null};
     }).sort((a,b)=>a.sequence-b.sequence);
   }
@@ -84,9 +103,19 @@
   async function load(){
     const r=await fetch('../collection-catalog.json',{cache:'no-cache'});
     if(!r.ok)throw Error('HTTP '+r.status+' loading collection catalog');
-    return validate(await r.json());
+    const data=await r.json();
+    let songs=null;
+    if(data.song_catalog==='song-catalog.json'){
+      try{
+        const response=await fetch('../song-catalog.json',{cache:'no-cache'});
+        if(!response.ok)throw Error('Song catalog unavailable');
+        songs=await response.json();
+        songIndex(songs);
+      }catch(error){songs=null;root.console?.warn?.('Using original song titles: '+error);}
+    }
+    return validate(data,songs);
   }
-  const api={validate,select,rows,gdHour,canonicalArtist,number,label,populate,load,playback,displayDate,displayVenue,statusLabel,sourceInfo,recordingNote};
+  const api={validate,select,rows,gdHour,canonicalArtist,canonicalSong,number,label,populate,load,playback,displayDate,displayVenue,statusLabel,sourceInfo,recordingNote};
   if(typeof module!=='undefined')module.exports=api;
   else root.GDCollections=api;
 })(globalThis);

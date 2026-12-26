@@ -28,8 +28,8 @@ not popularity or concert chronology.
 - Explorer: browse episodes, songs and artists; filter by broadcast year,
   performance year, venue or concert. Play matched recordings in episode or
   filtered-result order, with optional autoplay in the Explorer.
-- 5,013 of 6,840 selections (73.3%) have matched Relisten recording metadata;
-  1,676 have no match and 151 are classified as non-concert recordings. Unmatched
+- 5,041 of 6,840 selections (73.7%) have matched Relisten recording metadata;
+  1,648 have no match and 151 are classified as non-concert recordings. Unmatched
   selections remain visible. Performance dates can differ from broadcast dates.
   When a performance date is unknown, the original program-log release or other
   recording credit is displayed instead of empty concert fields. This preserves
