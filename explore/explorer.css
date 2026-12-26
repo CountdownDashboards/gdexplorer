@@ -260,3 +260,12 @@ body{padding-bottom:calc(clamp(.85rem,3vw,2rem) + var(--player-space))}
 .player #queue-status,.player #player-resize{color:var(--player-accent)}
 .player button:focus-visible,.player select:focus-visible,.player input:focus-visible{outline-color:var(--player-accent)}
 @media(pointer:coarse){#player-grip,#player-float,#player-dock,#player-close{min-height:44px}}
+
+/* Concert artwork belongs only to expanded selection details. */
+.detail-poster{flex:0 0 100%;display:flex;gap:.65rem;align-items:center;min-width:0;padding-top:.25rem}
+.detail-poster-slot{flex:0 0 112px;height:150px;display:grid;place-items:center;background:#142030;border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.detail-poster-placeholder{font-size:.72rem;color:var(--muted);text-align:center;padding:.3rem}
+.detail-poster-image-link{display:block;width:100%;height:100%;padding:3px}
+.detail-poster-image-link img{display:block;width:100%;height:100%;object-fit:contain}
+.detail-poster-credit{min-width:0;overflow-wrap:anywhere}
+.detail-poster-credit a{font-size:.8rem}

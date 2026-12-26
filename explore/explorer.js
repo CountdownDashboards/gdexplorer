@@ -73,7 +73,7 @@ function selectCollection(id){
   if(collection.ui?.source_url){const a=el('a','collection-source',collection.ui.source_label);a.href=collection.ui.source_url;$('collection-note').append(el('span','',' · '),a)}
 }
 function updateSortOptions(){
-  const options=[[defaultSort(),collection.id==='fan-favorites'?'Fan votes':collection.kind==='ranked'?'Rank':collection.order_label],['date','Oldest show'],['newest','Newest show'],['song','Song A–Z']];
+  const options=[[defaultSort(),collection.id==='fan-favorites'?'Fan votes':collection.kind==='ranked'?'Rank':collection.order_label],['date','Oldest concert'],['newest','Newest concert'],['song','Song A–Z']];
   if(!chronological()&&catalog.some(r=>r.song_rank!=null))options.push(['song_rank','Version rank']);
   if(chronological())options.push(['broadcast_newest','Newest broadcast']);
   if(episodeBrowser())options.splice(0,options.length,['broadcast_newest','Newest broadcast'],['sequence','Oldest broadcast']);
@@ -494,6 +494,54 @@ async function loadPlayback(){
     console.warn('Optional playback metadata unavailable:',err)
   }
 }
+// Poster metadata is optional and fetched only after a selection is opened.
+let concertPosterData;
+const posterUrl=value=>typeof value==='string'&&/^https:\/\/(?:www\.)?deadlists\.com\/posters\/[^\s]+$/i.test(value);
+function loadConcertPosters(){
+  if(!concertPosterData)concertPosterData=fetch('../concert-metadata.json',{cache:'no-cache'})
+    .then(r=>r.ok?r.json():null)
+    .then(data=>data?.schema_version===1&&data.key==='relisten_show_id'&&data.concerts&&typeof data.concerts==='object'&&!Array.isArray(data.concerts)?data.concerts:{})
+    .catch(()=>({}));
+  return concertPosterData;
+}
+function attachDetailPoster(r,details,actions){
+  const chosen=collection;
+  let attached=false;
+  details.addEventListener('toggle',async()=>{
+    if(!details.open||attached||!r.date||!metadata[r.id]?.show_id)return;
+    const concerts=await loadConcertPosters();
+    if(attached||!details.open||chosen!==collection||details.isConnected===false)return;
+    const match=metadata[r.id];
+    const concert=match?.show_id&&Object.hasOwn(concerts,match.show_id)?concerts[match.show_id]:null;
+    const poster=concert?.poster;
+    if(concert?.date!==r.date||concert.artist_id!==match?.artist_id||!posterUrl(poster?.thumbnail_url)||!posterUrl(poster?.detail_url))return;
+    attached=true;
+    const urls=[...new Set([poster.display_image_url,poster.thumbnail_url].filter(posterUrl))];
+    const panel=el('div','detail-poster');
+    const slot=el('div','detail-poster-slot');
+    slot.append(el('span','detail-poster-placeholder','Loading poster…'));
+    const credit=el('div','detail-poster-credit');
+    const source=el('a','','Poster at DeadLists ↗');
+    source.href=poster.detail_url;source.target='_blank';source.rel='noopener noreferrer';
+    credit.append(source);
+    if(Array.isArray(poster.artist_credits)&&poster.artist_credits.length)credit.append(el('div','result-date',poster.artist_credits.join(' · ')));
+    panel.append(slot,credit);
+    actions.append(panel);
+    function tryImage(index){
+      if(chosen!==collection||details.isConnected===false)return;
+      const url=urls[index];
+      if(!url){slot.replaceChildren(el('span','detail-poster-placeholder','Poster unavailable'));return}
+      const a=el('a','detail-poster-image-link');
+      a.href=poster.detail_url;a.target='_blank';a.rel='noopener noreferrer';
+      const img=el('img');img.alt='Concert poster · '+r.date;img.referrerPolicy='no-referrer';
+      a.append(img);
+      img.onload=()=>slot.replaceChildren(a);
+      img.onerror=()=>tryImage(index+1);
+      img.src=url;
+    }
+    tryImage(0);
+  });
+}
 function resultRow(r){
   const card=el('article','result');
   const details=el('details');
@@ -529,6 +577,7 @@ function resultRow(r){
     actions.append(el('span','match-note',GDCollections.recordingNote(r,metadata[r.id].status)));
   }
   if(chronological()&&!episodeDetail()){const b=el('button','','Explore episode');b.type='button';b.onclick=()=>openEpisode(r.event_id);actions.append(b)}
+  attachDetailPoster(r,details,actions);
   details.append(actions);card.append(details);
   if(recordingFor(r)){
     card.classList.add('has-audio');

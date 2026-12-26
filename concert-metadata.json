@@ -1,0 +1,2890 @@
+{
+  "schema_version": 1,
+  "key": "relisten_show_id",
+  "concerts": {
+    "show_02ep624z2rxtzrq2zc2f01g632": {
+      "date": "1991-09-09",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1990s/19910908th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1990s/19910908.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Madison Square Garden, NY, NY"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1990s/19910908.jpg"
+      }
+    },
+    "show_08rtxenjayw2zr9j9jb6b3g94e": {
+      "date": "1971-03-14",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19710314th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19710314.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Field House, Univ. of Wisconsin, Madison, WI"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19710314.jpg"
+      }
+    },
+    "show_09hrjee4d42pyvt5y4aa0dnvqy": {
+      "date": "1969-05-23",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19690523th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19690523.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Seminole Indian Village, West Hollywood, FL"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19690523-100.jpg"
+      }
+    },
+    "show_0bf186bbn7jtv3x4ev8yxgy0ve": {
+      "date": "1974-05-12",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19740512th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19740512.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Football Field, Univ. of Nevada, Reno, NV"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19740512.jpg"
+      }
+    },
+    "show_0bjyesmyzx8c55gkd314vgys7x": {
+      "date": "1983-09-11",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19830910th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19830910.html",
+        "artist_credits": [
+          "Dennis Larkins"
+        ],
+        "venue_credits": [
+          "Downs at Santa Fe"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19830910.jpg"
+      }
+    },
+    "show_0dfzh1tfnn2vmm48zxqefjc6cg": {
+      "date": "1970-01-23",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19700123th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19700123.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Honolulu Civic Auditorium, Honolulu, HI"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19700123-7x10.jpg"
+      }
+    },
+    "show_0dy4by72wxeqwengsb5g46732x": {
+      "date": "1970-06-24",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19700624th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19700624.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Capitol Theatre"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19700624-5x17.jpg"
+      }
+    },
+    "show_0e213ya94hh2bs4st9gws94cab": {
+      "date": "1969-12-19",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19691219hbth.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19691219.html",
+        "artist_credits": [
+          "Lightyear Studios"
+        ],
+        "venue_credits": [
+          "Fillmore West, San Francisco"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19691219hb.jpg"
+      }
+    },
+    "show_0e99me1mmbdrr0f3gvghvwfvga": {
+      "date": "1980-10-27",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19801022th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19801022a.html",
+        "artist_credits": [],
+        "venue_credits": [
+          "Radio City Music Hall, New York, New York"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19801022hg.jpg"
+      }
+    },
+    "show_0f8df7bqzsh635zcjrneq4e1fx": {
+      "date": "1986-06-30",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19860626th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19860626.html",
+        "artist_credits": [
+          "Susan Jean"
+        ],
+        "venue_credits": [
+          "Various"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19860626.jpg"
+      }
+    },
+    "show_0g00p62sxg9vzfsz1baqbg95xj": {
+      "date": "1974-08-05",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19740805th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19740805.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Philadelphia Civic Center, Philadelphia, PA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19740805-6x8.jpg"
+      }
+    },
+    "show_0g9jbeawcz6sqvebcdadr9s070": {
+      "date": "1977-05-08",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19770508th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19770508.html",
+        "artist_credits": [
+          "Mābrēy"
+        ],
+        "venue_credits": [
+          "Barton Hall, Cornell Univ., Ithaca, NY"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19770508.jpg"
+      }
+    },
+    "show_0h543aa5t90pa8a1besrsd9b7v": {
+      "date": "1978-09-15",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19780914ath.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19780914a.html",
+        "artist_credits": [
+          "Alton Kelley"
+        ],
+        "venue_credits": [
+          "Son Et Lumiere Theater, Great Pyramid, Giza, Egypt"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19780914po.jpg"
+      }
+    },
+    "show_0htgg9eedag84r5m9e1h131c8q": {
+      "date": "1975-06-17",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19750617th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19750617.html",
+        "artist_credits": [],
+        "venue_credits": [
+          "Winterland Arena, San Francisco"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19750617a.jpg"
+      }
+    },
+    "show_0jn6pa30mgmsfxavvvvzm34tmy": {
+      "date": "1975-09-28",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19750928th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19750928.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Lindley Meadows, Golden Gate Park, San Francisco"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19750928.jpg"
+      }
+    },
+    "show_0mje30f464e81zcjkzac1strw3": {
+      "date": "1976-12-31",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19761231th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19761231.html",
+        "artist_credits": [
+          "Randy Tuten"
+        ],
+        "venue_credits": [
+          "Cow Palace, Daly City, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19761231.jpg"
+      }
+    },
+    "show_0mprj2se14h6tb068m8wvdhvxq": {
+      "date": "1966-07-30",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19660729th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19660729a.html",
+        "artist_credits": [],
+        "venue_credits": [
+          "PNE Garden Auditorium, Vancouver BC"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19660729.jpg"
+      }
+    },
+    "show_0pj5tnb8v5796swn0fkxf61w2b": {
+      "date": "1978-06-04",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19780604th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19780604.html",
+        "artist_credits": [
+          "Maas"
+        ],
+        "venue_credits": [
+          "Campus Stadium, UCSB, Santa Barbara, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19780604-17.5x21.jpg"
+      }
+    },
+    "show_0pkqwz8d9gkvvp1smeznaqnff8": {
+      "date": "1990-09-19",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1990s/19900914th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1990s/19900914.html",
+        "artist_credits": [
+          "graphic by Rick Griffin"
+        ],
+        "venue_credits": [
+          "Madison Square Garden, NY, NY"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1990s/19900914.jpg"
+      }
+    },
+    "show_0s5ssts203s9rmwed85xbefzvw": {
+      "date": "1980-10-03",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19800925th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19800925.html",
+        "artist_credits": [],
+        "venue_credits": [
+          "Warfield Theatre"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19800925.jpg"
+      }
+    },
+    "show_0t78vcatyr8ypfapecryhf4thf": {
+      "date": "1971-04-25",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19710425th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19710425.html",
+        "artist_credits": [
+          "David Byrd"
+        ],
+        "venue_credits": [
+          "Fillmore East, NY, NY"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19710425front.jpg"
+      }
+    },
+    "show_0wen9x2c8nz1knwppr498hdbxn": {
+      "date": "1982-03-14",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19820314th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19820314a.html",
+        "artist_credits": [
+          "Jim Pinkoski"
+        ],
+        "venue_credits": [
+          "Recreation Hall, University of California, Davis, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19820314.jpg"
+      }
+    },
+    "show_0y9frr6vyh67yz0yfb23tms3e2": {
+      "date": "1981-10-19",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19811019th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19811019a.html",
+        "artist_credits": [
+          "J. R. Brusi"
+        ],
+        "venue_credits": [
+          "Palacio de los Deportes, Barcelona, Spain"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19811019.jpg"
+      }
+    },
+    "show_0z04g3q8kjw869wqk7r0cbcfr9": {
+      "date": "1971-04-29",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19710425th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19710425.html",
+        "artist_credits": [
+          "David Byrd"
+        ],
+        "venue_credits": [
+          "Fillmore East, NY, NY"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19710425front.jpg"
+      }
+    },
+    "show_0z1t660z3y0gmvjtynkqces7cf": {
+      "date": "1969-07-11",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19690711bth.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19690711b.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "NY State Pavilion, Flushing Meadow Park, Queens, NY, NY"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19690711hb-b8.5x11.jpg"
+      }
+    },
+    "show_0zr6aw6mv10hv42qz85bw44rtx": {
+      "date": "1973-03-16",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19730315th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19730315.html",
+        "artist_credits": [
+          "David Byrd"
+        ],
+        "venue_credits": [
+          "Nassau Veterans Memorial Coliseum"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19730315.jpg"
+      }
+    },
+    "show_128wpda90efzpm5edf9wrprgy8": {
+      "date": "1970-07-16",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19700714th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19700714.html",
+        "artist_credits": [
+          "San Andreas Fault (aka Tad Hunter)"
+        ],
+        "venue_credits": [
+          "Euphoria Club"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19700714-13.5x18hg.jpg"
+      }
+    },
+    "show_15xvzk1kfy131xwvejvt21p6v5": {
+      "date": "1972-09-17",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19720917th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19720917.html",
+        "artist_credits": [
+          "Mouse"
+        ],
+        "venue_credits": [
+          "Baltimore Civic Center, Baltimore, MD"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19720917.jpg"
+      }
+    },
+    "show_16kae8ds1maskjqh40wvgpmdcv": {
+      "date": "1967-08-04",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19670731th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19670731a.html",
+        "artist_credits": [
+          "James H. Gardner and Herb Greene"
+        ],
+        "venue_credits": [
+          "O'Keefe Center, Toronto, Ontario"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19670731.jpg"
+      }
+    },
+    "show_17knwz623batwchn599k1rwg25": {
+      "date": "1969-03-02",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19690227th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19690227.html",
+        "artist_credits": [
+          "Lee Conklin"
+        ],
+        "venue_credits": [],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19690227-14x21-hg.jpg"
+      }
+    },
+    "show_17mshpeg9gtqywkq3hfkcfr7gh": {
+      "date": "1969-06-08",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19690605th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19690605.html",
+        "artist_credits": [
+          "Randy Tuten"
+        ],
+        "venue_credits": [
+          "Fillmore West, San Francisco, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19690605.jpg"
+      }
+    },
+    "show_1afcs247geak5ph49tw0vyxe6b": {
+      "date": "1990-09-15",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1990s/19900914th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1990s/19900914.html",
+        "artist_credits": [
+          "graphic by Rick Griffin"
+        ],
+        "venue_credits": [
+          "Madison Square Garden, NY, NY"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1990s/19900914.jpg"
+      }
+    },
+    "show_1f9gmwwk9h6mvzd2c9p0nzc0rg": {
+      "date": "1981-05-08",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19810506th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19810506.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Nassau Coliseum, Uniondale, NY"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19810506.jpg"
+      }
+    },
+    "show_1fd8qaev9gy2ddsz5r1nr3d7fe": {
+      "date": "1978-12-31",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19781231ath.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19781231a.html",
+        "artist_credits": [],
+        "venue_credits": [
+          "Winterland Arena, San Francisco, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19781231-150.jpg"
+      }
+    },
+    "show_1gsw7hqz48f2nxnm3ydjqf9y5z": {
+      "date": "1979-11-10",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19791110th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19791110.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Chrysler Arena, Ann Arbor"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19791110.jpg"
+      }
+    },
+    "show_1j3z6n1aan7n2qvjbzp1n8xmkm": {
+      "date": "1974-05-19",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19740519th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19740519.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Memorial Coliseum, Portland, OR"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19740519.jpg"
+      }
+    },
+    "show_1m5m5g6j9c33h3ph9s8mf1ezgr": {
+      "date": "1970-09-19",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19700917-20th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19700917a.html",
+        "artist_credits": [
+          "unknown"
+        ],
+        "venue_credits": [
+          "Fillmore East, NY, NY"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19700917-20.jpg"
+      }
+    },
+    "show_1mrvgy8sprwsq6y2ty3cna3ert": {
+      "date": "1972-11-17",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19721117th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19721117.html",
+        "artist_credits": [
+          "Gary Houston"
+        ],
+        "venue_credits": [
+          "Century II Convention Hall, Wichita, KS"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19721117.jpg"
+      }
+    },
+    "show_1mxtm3g3c11tm4zw0xtcr6esft": {
+      "date": "1970-09-20",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19700917-20th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19700917a.html",
+        "artist_credits": [
+          "unknown"
+        ],
+        "venue_credits": [
+          "Fillmore East, NY, NY"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19700917-20.jpg"
+      }
+    },
+    "show_1n2mz6n8t4zeypf1ktv5typkv1": {
+      "date": "1972-07-25",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19720725th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19720725.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Portland Paramount Theater, Portland, OR"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19720725.jpg"
+      }
+    },
+    "show_1r85nw0seq0tqy5ntwe1c3ey80": {
+      "date": "1984-07-13",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19840713th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19840713.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Greek Theatre, Berkeley, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19840713.jpg"
+      }
+    },
+    "show_1wht8xfjnksfty5cy4zspwezhx": {
+      "date": "1974-06-08",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19740608th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19740608.html",
+        "artist_credits": [
+          "Randy Tuten"
+        ],
+        "venue_credits": [
+          "Oakland Stadium, Oakland, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19740608.jpg"
+      }
+    },
+    "show_1wxg6j78tnj6nd4zh4hbnkja6k": {
+      "date": "1971-04-22",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19710422th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19710422.html",
+        "artist_credits": [
+          "Herb Greene photo (from 1969)"
+        ],
+        "venue_credits": [
+          "Bangor Municipal Auditorium, Bangor, ME"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19710422.jpg"
+      }
+    },
+    "show_21vbnn6r9he1b8rbyggg7c4wcj": {
+      "date": "1991-09-22",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1990s/19910920th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1990s/19910920.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Boston Garden, Boston, MA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1990s/19910920.jpg"
+      }
+    },
+    "show_22dr8x5gb8kb7nbkb6zh7acd94": {
+      "date": "1980-10-10",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19800925th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19800925.html",
+        "artist_credits": [],
+        "venue_credits": [
+          "Warfield Theatre"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19800925.jpg"
+      }
+    },
+    "show_22ntaxw4fkqbhwd2c4n6d16tv5": {
+      "date": "1969-12-26",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19691226th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19691226.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "McFarlin Auditorium, S.M.U., Dallas, TX"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19691226-9x12.jpg"
+      }
+    },
+    "show_22p72jrvdej4wfamrycg7thpdm": {
+      "date": "1969-11-07",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19691107th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19691107a.html",
+        "artist_credits": [
+          "Cab Covay"
+        ],
+        "venue_credits": [
+          "Fillmore Auditorium, San Francisco, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19691107.jpg"
+      }
+    },
+    "show_23714frfdqpqdbzrq2be2vky3e": {
+      "date": "1980-09-26",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19800925th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19800925.html",
+        "artist_credits": [],
+        "venue_credits": [
+          "Warfield Theatre"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19800925.jpg"
+      }
+    },
+    "show_255rw8157zvn5m73220mxn5mfr": {
+      "date": "1990-03-22",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1990s/19900321th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1990s/19900321.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Copps Coliseum, Hamilton, Ontario"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1990s/19900321.jpg"
+      }
+    },
+    "show_257m99a1m9rsqggp9t9yqhsprv": {
+      "date": "1995-07-09",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1990s/19950708peyth.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1990s/19950708a.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Soldier Field, Chicago, IL"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1990s/19950708pey.jpg"
+      }
+    },
+    "show_25s1yay543nx5we1a13hmkgbkq": {
+      "date": "1971-10-21",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19711021th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19711021.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Auditorium Theatre, Chicago, IL"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19711021-4x10.75.jpg"
+      }
+    },
+    "show_2atky3w4engvdx1dqtbak8qa1y": {
+      "date": "1966-11-18",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19661118cth.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19661118c.html",
+        "artist_credits": [
+          "Wes Wilson"
+        ],
+        "venue_credits": [],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19661118c.jpg"
+      }
+    },
+    "show_2d2dhmvb3cq3q1tk5v998dpb87": {
+      "date": "1980-09-30",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19800925th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19800925.html",
+        "artist_credits": [],
+        "venue_credits": [
+          "Warfield Theatre"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19800925.jpg"
+      }
+    },
+    "show_2dpb1kcqh2ws5pgp8hw43sbrjj": {
+      "date": "1969-04-23",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19690421th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19690421.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "The Ark, Boston, MA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19690421-6.75x8.5iorr.jpg"
+      }
+    },
+    "show_2e0sft7v8bg7q0ghx12de9m6pn": {
+      "date": "1971-11-17",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19711117blueth.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19711117blue.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Albuquerque Civic Auditorium, Albuquerque, NM"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19711117-3.5x4.5.jpg"
+      }
+    },
+    "show_2fqvdkej1w9d8r09q53xgebhxz": {
+      "date": "1977-12-27",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19771227th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19771227.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Winterland, San Francisco, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19771227-31.jpg"
+      }
+    },
+    "show_2j1tgty2gmk10d85sxbxb201jc": {
+      "date": "1988-02-14",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19880214th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19880214.html",
+        "artist_credits": [
+          "Dennis Mcarty"
+        ],
+        "venue_credits": [
+          "Henry J. Kaiser Auditorium, Oakland, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19880214.jpg"
+      }
+    },
+    "show_2jhf38yr6p152gq9wjmymvb3b6": {
+      "date": "1971-12-15",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19711214th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19711214.html",
+        "artist_credits": [
+          "Gary Grimshaw"
+        ],
+        "venue_credits": [
+          "Hill Auditorium"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19711214iorr100.jpg"
+      }
+    },
+    "show_2jnwzb900n4g3e2kn836nekh7q": {
+      "date": "1971-11-15",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19711115th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19711115.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Austin Municipal Auditorium, Austin, TX"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19711115-3.5x4.5.jpg"
+      }
+    },
+    "show_2q9fpe243kt4mvnfm163fgvjmy": {
+      "date": "1978-09-16",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19780914ath.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19780914a.html",
+        "artist_credits": [
+          "Alton Kelley"
+        ],
+        "venue_credits": [
+          "Son Et Lumiere Theater, Great Pyramid, Giza, Egypt"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19780914po.jpg"
+      }
+    },
+    "show_2qrpm25v1mph8kn1hs6d2g5hyf": {
+      "date": "1987-08-16",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19870815ath.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19870815a.html",
+        "artist_credits": [
+          "Steve Johannsen"
+        ],
+        "venue_credits": [
+          "Town Park, Telluride, CO"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19870815a.jpg"
+      }
+    },
+    "show_2ttvc7kzc2we7fqfy14tqg2mb7": {
+      "date": "1993-08-21",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1990s/19930821ath.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1990s/19930821a.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Autzen Stadium, U. of Oregon, Eugene, OR"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1990s/19930821a.jpg"
+      }
+    },
+    "show_2tzvzxgenp0emzp8k269bvrdmc": {
+      "date": "1973-05-20",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19730520th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19730520.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Campus Stadium, UCSB Santa Barbara, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19730520.jpg"
+      }
+    },
+    "show_2vbw5vrbf14k7kwa4f3ykd3p40": {
+      "date": "1972-04-08",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19720407progth.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19720407prog.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Webley Empire Pool, London, England"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19720407prog-6x8.25.jpg"
+      }
+    },
+    "show_2wc95cvdem98mxyd13rb4xdgmb": {
+      "date": "1968-01-27",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19680126th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19680126.html",
+        "artist_credits": [
+          "George Hunter"
+        ],
+        "venue_credits": [
+          "Eagle's Auditorium, Seattle, WA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19680126-6x10.jpg"
+      }
+    },
+    "show_2xcmq53wz1aaps2y7fae23n94r": {
+      "date": "1968-12-29",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19681229progth.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19681229c.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Gulfstream Park Race Track"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19681229prog.jpg"
+      }
+    },
+    "show_2ynvtgfyhxzrh31sghnp6ahptp": {
+      "date": "1969-02-27",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19690227th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19690227.html",
+        "artist_credits": [
+          "Lee Conklin"
+        ],
+        "venue_credits": [],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19690227-14x21-hg.jpg"
+      }
+    },
+    "show_2yqaqqy8gv7c96nyj94ahq3178": {
+      "date": "1969-05-24",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19690523th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19690523.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Seminole Indian Village, West Hollywood, FL"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19690523-100.jpg"
+      }
+    },
+    "show_2yz5rnn52naz3tyvf98xkbbj44": {
+      "date": "1990-09-18",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1990s/19900914th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1990s/19900914.html",
+        "artist_credits": [
+          "graphic by Rick Griffin"
+        ],
+        "venue_credits": [
+          "Madison Square Garden, NY, NY"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1990s/19900914.jpg"
+      }
+    },
+    "show_306hn196jfzs4rbky7ex63jz8s": {
+      "date": "1966-07-16",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19660715ath.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19660715a.html",
+        "artist_credits": [
+          "Wes Wilson"
+        ],
+        "venue_credits": [
+          "Fillmore Auditorium, San Francisco"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19660715.jpg"
+      }
+    },
+    "show_30ym28z2221xrqp7d9748v8x91": {
+      "date": "1973-09-11",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19730911th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19730911.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "William & Mary Hall, William & Mary College, Williamsburg, VA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19730911.jpg"
+      }
+    },
+    "show_31fxv5rdsvw5bgbgt0wxbg7zs1": {
+      "date": "1972-08-21",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19720821th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19720821.html",
+        "artist_credits": [
+          "Randy Tuten"
+        ],
+        "venue_credits": [
+          "Berkeley Community Theatre, Berkeley, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19720821hb-tuten-6x9.jpg"
+      }
+    },
+    "show_32hfgtr306n8jtvq600wmyvszn": {
+      "date": "1990-03-21",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1990s/19900321th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1990s/19900321.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Copps Coliseum, Hamilton, Ontario"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1990s/19900321.jpg"
+      }
+    },
+    "show_35sxznhvmmht4g6p4m2avb9v17": {
+      "date": "1980-10-07",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19800925th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19800925.html",
+        "artist_credits": [],
+        "venue_credits": [
+          "Warfield Theatre"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19800925.jpg"
+      }
+    },
+    "show_35tbebjvt08bn6q9fec1w5k3md": {
+      "date": "1971-05-30",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19710529th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19710529.html",
+        "artist_credits": [
+          "Randy Tuten"
+        ],
+        "venue_credits": [
+          "Winterland Arena, San Francisco, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19710529pc.jpg"
+      }
+    },
+    "show_3630pdvxmfbqff5kpg5tankcpn": {
+      "date": "1967-03-18",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19670317th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19670317.html",
+        "artist_credits": [
+          "Wes Wilson"
+        ],
+        "venue_credits": [
+          "3/17-18: Winterland, 3/19: Fillmore"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19670317.jpg"
+      }
+    },
+    "show_3b4w8j5nnkq3927ygdxn5zv2h4": {
+      "date": "1980-10-14",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19800925th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19800925.html",
+        "artist_credits": [],
+        "venue_credits": [
+          "Warfield Theatre"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19800925.jpg"
+      }
+    },
+    "show_3csjqtjsz25j6hvwypt6ymbxef": {
+      "date": "1971-10-24",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19711023th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19711023.html",
+        "artist_credits": [
+          "original art by Stanley Mouse"
+        ],
+        "venue_credits": [
+          "East Town Theater, Detroit, MI"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19711023.jpg"
+      }
+    },
+    "show_3dcacz4mwkv25dt6rgwjv374x7": {
+      "date": "1990-12-31",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1990s/19901231th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1990s/19901231.html",
+        "artist_credits": [],
+        "venue_credits": [
+          "Oakland-Alameda County Coliseum, Oakland, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1990s/19901231.jpg"
+      }
+    },
+    "show_3fc09peyrjhh2d62ey7kjwkk2f": {
+      "date": "1969-03-01",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19690227th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19690227.html",
+        "artist_credits": [
+          "Lee Conklin"
+        ],
+        "venue_credits": [],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19690227-14x21-hg.jpg"
+      }
+    },
+    "show_3k0cyknqcbmcc06j6xm9pg4k0h": {
+      "date": "1969-12-20",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19691219hbth.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19691219.html",
+        "artist_credits": [
+          "Lightyear Studios"
+        ],
+        "venue_credits": [
+          "Fillmore West, San Francisco"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19691219hb.jpg"
+      }
+    },
+    "show_3mg8cd9qz22r9zf894ryb3z9yq": {
+      "date": "1971-04-28",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19710425th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19710425.html",
+        "artist_credits": [
+          "David Byrd"
+        ],
+        "venue_credits": [
+          "Fillmore East, NY, NY"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19710425front.jpg"
+      }
+    },
+    "show_3pmtrksj640tcq9e1wc9rer04p": {
+      "date": "1987-03-02",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19870301th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19870301.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Henry J. Kaiser Convention Center, Oakland, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19870301.jpg"
+      }
+    },
+    "show_3pr0x6d71edzdk4q9dcqwvka1g": {
+      "date": "1990-03-24",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1990s/19900324th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1990s/19900324.html",
+        "artist_credits": [
+          "unknown"
+        ],
+        "venue_credits": [],
+        "display_image_url": "https://www.deadlists.com/posters/1990s/19900324.jpg"
+      }
+    },
+    "show_3pvbtdrtp2yqsjpfwm07ennnrt": {
+      "date": "1991-09-25",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1990s/19910920th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1990s/19910920.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Boston Garden, Boston, MA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1990s/19910920.jpg"
+      }
+    },
+    "show_3r20yygdgvtya32vhrrs71jcqw": {
+      "date": "1977-10-12",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19771012th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19771012.html",
+        "artist_credits": [
+          "Micael Priest"
+        ],
+        "venue_credits": [
+          "Manor Downs, Austin, TX"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19771012-11.5x16.jpg"
+      }
+    },
+    "show_3rd87bgey60sh1drj6s1fzh3rh": {
+      "date": "1983-04-26",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19830425th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19830425.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "The Spectrum, Philadelphia, PA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19830425.jpg"
+      }
+    },
+    "show_3swm9qc891cwxkt7052r1pe9rq": {
+      "date": "1987-07-24",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19870724th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19870724.html",
+        "artist_credits": [],
+        "venue_credits": [
+          "Oakland-Alameda County Stadium, Oakland, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19870724.jpg"
+      }
+    },
+    "show_3tsd86adnr7rp0z75cwyemn166": {
+      "date": "1974-07-19",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19740719th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19740719.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Selland Arena, Fresno, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19740719-12x21.75.jpg"
+      }
+    },
+    "show_3vcvnxd6xzj6vmyxea1tvbdve2": {
+      "date": "1982-09-20",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19820920th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19820920.html",
+        "artist_credits": [
+          "Moyssi"
+        ],
+        "venue_credits": [
+          "Madison Square Garden, NY, NY"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19820920prog.jpg"
+      }
+    },
+    "show_3w5yx9xfevqxjmc00cm37geqq8": {
+      "date": "1970-06-04",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19700604th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19700604.html",
+        "artist_credits": [
+          "David Singer"
+        ],
+        "venue_credits": [
+          "Fillmore West, San Francisco"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19700604.jpg"
+      }
+    },
+    "show_3xk9c6rchs2amp63bh8jv7c3rm": {
+      "date": "1985-04-04",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19850403th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19850403a.html",
+        "artist_credits": [
+          "photo by Herb Greene"
+        ],
+        "venue_credits": [
+          "Providence Civic Center, Providence, RI"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19850403.jpg"
+      }
+    },
+    "show_40cn29y8j5kp8ng13nzrefb5cd": {
+      "date": "1969-06-28",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19690627th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19690627.html",
+        "artist_credits": [
+          "Lee Conklin"
+        ],
+        "venue_credits": [],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19690627pc100.jpg"
+      }
+    },
+    "show_42g6vphd7g07rddmhce2fp3skq": {
+      "date": "1977-05-15",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19770515th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19770515.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "St. Louis Arena, St. Louis, MO"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19770515.jpg"
+      }
+    },
+    "show_44vvd6czhehezfrt72vnnz6kbw": {
+      "date": "1971-10-31",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19711023th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19711031.html",
+        "artist_credits": [
+          "original art by Stanley Mouse"
+        ],
+        "venue_credits": [
+          "Ohio Theater, Columbus, OH"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19711031-29x16.5.jpg"
+      }
+    },
+    "show_45vx9znnwyg15a7yq89qkcm4yj": {
+      "date": "1973-06-24",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19730624th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19730624.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Memorial Coliseum, Portland, OR"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19730624.jpg"
+      }
+    },
+    "show_48awer3btshz1n3qgv35je3knf": {
+      "date": "1986-02-08",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19860208th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19860208.htm",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Henry J. Kaiser Convention Center, Oakland, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19860208.jpg"
+      }
+    },
+    "show_49vhvnq5jabtsb19wzww3g1xgw": {
+      "date": "1976-07-13",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19760712th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19760712.html",
+        "artist_credits": [
+          "Randy Tuten"
+        ],
+        "venue_credits": [
+          "Orpheum Theatre, San Francisco, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19760712.jpg"
+      }
+    },
+    "show_49y66cfbzbmqp7m6j41z0sfhbs": {
+      "date": "1981-05-06",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19810506th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19810506.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Nassau Coliseum, Uniondale, NY"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19810506.jpg"
+      }
+    },
+    "show_4bzy7k29jggvbmtr1w9brzcqzq": {
+      "date": "1969-01-24",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19690124th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19690124.html",
+        "artist_credits": [
+          "Rick Griffin"
+        ],
+        "venue_credits": [
+          "Avalon Ballroom, San Francisco"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19690124.jpg"
+      }
+    },
+    "show_4c0g5g80btc736k90eh2pe7ddr": {
+      "date": "1973-09-08",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19730907th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19730907.html",
+        "artist_credits": [
+          "David Byrd"
+        ],
+        "venue_credits": [
+          "Nassau Coliseum, Uniondale, NY"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19730907.jpg"
+      }
+    },
+    "show_4d6wnvnsk661e5ae1n43n8nzk4": {
+      "date": "1990-03-26",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1990s/19900324th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1990s/19900324.html",
+        "artist_credits": [
+          "unknown"
+        ],
+        "venue_credits": [],
+        "display_image_url": "https://www.deadlists.com/posters/1990s/19900324.jpg"
+      }
+    },
+    "show_4eqrcesk9p8726nmb7nxampn7r": {
+      "date": "1969-10-25",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19691024th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19691024.html",
+        "artist_credits": [
+          "Bonnie MacLean Graham"
+        ],
+        "venue_credits": [
+          "Winterland, San Francisco, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19691024-72.jpg"
+      }
+    },
+    "show_4h9sqn5nthakddcnt4t4spxs0y": {
+      "date": "1972-04-07",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19720407progth.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19720407prog.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Webley Empire Pool, London, England"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19720407prog-6x8.25.jpg"
+      }
+    },
+    "show_4htt379gkwdbgnhjet90b3ten8": {
+      "date": "1973-12-19",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19731218th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19731218.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Curtis Hixon Hall, Tampa, FL"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19731218.jpg"
+      }
+    },
+    "show_4hvpj4vk9qmbrzept252byqc0k": {
+      "date": "1990-03-29",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1990s/19900324th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1990s/19900324.html",
+        "artist_credits": [
+          "unknown"
+        ],
+        "venue_credits": [],
+        "display_image_url": "https://www.deadlists.com/posters/1990s/19900324.jpg"
+      }
+    },
+    "show_4jbvvgddrcg1qapp7e3ycjq1rf": {
+      "date": "1980-10-11",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19800925th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19800925.html",
+        "artist_credits": [],
+        "venue_credits": [
+          "Warfield Theatre"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19800925.jpg"
+      }
+    },
+    "show_4nssa8s2exm6e364cb7z3m1jvx": {
+      "date": "1970-02-13",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19700211th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19700211a.html",
+        "artist_credits": [
+          "David Byrd"
+        ],
+        "venue_credits": [
+          "Fillmore East, NY, NY"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19700211.jpg"
+      }
+    },
+    "show_4ppwr4r1hjvqhn8myjzzys8fh6": {
+      "date": "1970-06-06",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19700604th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19700604.html",
+        "artist_credits": [
+          "David Singer"
+        ],
+        "venue_credits": [
+          "Fillmore West, San Francisco"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19700604.jpg"
+      }
+    },
+    "show_4pzz70bkvqk1d2r1xfztxzt9ex": {
+      "date": "1971-04-27",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19710425th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19710425.html",
+        "artist_credits": [
+          "David Byrd"
+        ],
+        "venue_credits": [
+          "Fillmore East, NY, NY"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19710425front.jpg"
+      }
+    },
+    "show_4q0tw834wgtd27r34yk7wvy3xh": {
+      "date": "1969-02-28",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19690227th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19690227.html",
+        "artist_credits": [
+          "Lee Conklin"
+        ],
+        "venue_credits": [],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19690227-14x21-hg.jpg"
+      }
+    },
+    "show_4qh8hzxkbzpzvb9v74zvtc25ye": {
+      "date": "1966-07-03",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19660703th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19660703a.html",
+        "artist_credits": [
+          "Wes Wilson"
+        ],
+        "venue_credits": [
+          "Fillmore Auditorium, San Francisco"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19660703a.jpg"
+      }
+    },
+    "show_4qngjkcc78mv3dcrr61h846r3c": {
+      "date": "1980-10-02",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19800925th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19800925.html",
+        "artist_credits": [],
+        "venue_credits": [
+          "Warfield Theatre"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19800925.jpg"
+      }
+    },
+    "show_4rqhzeghsn4t1yv7sdv3tmsz0b": {
+      "date": "1975-03-23",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19750323th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19750323.html",
+        "artist_credits": [
+          "Randy Tuten"
+        ],
+        "venue_credits": [
+          "Kezar Stadium, San Francisco"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19750323.jpg"
+      }
+    },
+    "show_4rrybk5qmtc5xk8dqqb5jqsh9m": {
+      "date": "1973-02-28",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19730228th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19730228.html",
+        "artist_credits": [],
+        "venue_credits": [
+          "Salt Palace, Salt Lake City, UT"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19730228.jpg"
+      }
+    },
+    "show_4tfdb4g8yay65shsgafyxv53ne": {
+      "date": "1977-12-31",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19771227th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19771227.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Winterland, San Francisco, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19771227-31.jpg"
+      }
+    },
+    "show_4z0f8fqn17mgvvqcgpvstvftrk": {
+      "date": "1973-06-09",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19730609th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19730609.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "RFK Stadium, Washinton DC"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19730609.jpg"
+      }
+    },
+    "show_5180ndvtfa1bx57hx40bv2qyrq": {
+      "date": "1968-11-01",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19681101th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19681101.html",
+        "artist_credits": [],
+        "venue_credits": [
+          "Silver Dollar Fairgrounds, Chico, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19681101newsad-deadnet.jpg"
+      }
+    },
+    "show_534rg9der8h6bc4htgh7je7r1w": {
+      "date": "1969-08-03",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19690802th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19690802.html",
+        "artist_credits": [
+          "Lee Kraft (photographer), Jellyroll Press"
+        ],
+        "venue_credits": [
+          "Family Dog at the Great Highway,"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19690802-100.jpg"
+      }
+    },
+    "show_53s7g9xg37v3858c2axwmvv6v6": {
+      "date": "1971-12-14",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19711214th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19711214.html",
+        "artist_credits": [
+          "Gary Grimshaw"
+        ],
+        "venue_credits": [
+          "Hill Auditorium"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19711214iorr100.jpg"
+      }
+    },
+    "show_54z185ph6zvapcspa0ejg7cjf0": {
+      "date": "1993-09-13",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1990s/19930912th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1990s/19930912.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Philadelphia Spectrum, Philadelphia, PA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1990s/19930912.jpg"
+      }
+    },
+    "show_55ktx6wdwr36fsgerrn281q99y": {
+      "date": "1983-06-20",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19830620th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19830620.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Merriweather Post Pavilion, Columbia, MD"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19830620.jpg"
+      }
+    },
+    "show_56rm7g7np6vjbfj26ep1tw7mps": {
+      "date": "1986-07-07",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19860626th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19860626.html",
+        "artist_credits": [
+          "Susan Jean"
+        ],
+        "venue_credits": [
+          "Various"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19860626.jpg"
+      }
+    },
+    "show_579vbpcpm19mkds3peq0h8smr5": {
+      "date": "1969-05-30",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19690530bth.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19690530b.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19690530-17.5x23.jpg"
+      }
+    },
+    "show_57eeyhw8rar6fb3wdym58tph81": {
+      "date": "1970-01-24",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19700123th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19700123.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Honolulu Civic Auditorium, Honolulu, HI"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19700123-7x10.jpg"
+      }
+    },
+    "show_57jmbpcmfyvm8enx6e1bgjm69m": {
+      "date": "1967-08-05",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19670731th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19670731a.html",
+        "artist_credits": [
+          "James H. Gardner and Herb Greene"
+        ],
+        "venue_credits": [
+          "O'Keefe Center, Toronto, Ontario"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19670731.jpg"
+      }
+    },
+    "show_5deyaf1qqg8qshq5rbfrtthnw6": {
+      "date": "1971-10-22",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19711021th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19711021.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Auditorium Theatre, Chicago, IL"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19711021-4x10.75.jpg"
+      }
+    },
+    "show_5evj3nraxtsv3xk0w57ffna3bc": {
+      "date": "1990-07-04",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1990s/19900704hbth.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1990s/19900704.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Sandstone Amphitheatre, Bonner Springs, KS"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1990s/19900704hb.jpg"
+      }
+    },
+    "show_5fpvdt9kfx3qysy30pwwdsqd7d": {
+      "date": "1969-06-05",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19690605th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19690605.html",
+        "artist_credits": [
+          "Randy Tuten"
+        ],
+        "venue_credits": [
+          "Fillmore West, San Francisco, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19690605.jpg"
+      }
+    },
+    "show_5hbfcxspw6a0h325aa716j51gc": {
+      "date": "1972-08-27",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19720827ath.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19720827a.html",
+        "artist_credits": [
+          "Fall Posters"
+        ],
+        "venue_credits": [
+          "Old Renaissance Faire Grounds Veneta, OR"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19720827.jpg"
+      }
+    },
+    "show_5hyyr9fp72jcdqwdtq801wfgam": {
+      "date": "1968-03-30",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19680329hbth.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19680329.html",
+        "artist_credits": [
+          "Steven Catron"
+        ],
+        "venue_credits": [
+          "Carousel Ballroom"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19680329hb-antbob.jpg"
+      }
+    },
+    "show_5javvsdpsea62b6bec5z41gzta": {
+      "date": "1972-04-26",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19720426th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19720426.html",
+        "artist_credits": [
+          "Gunther Kieser"
+        ],
+        "venue_credits": [
+          "Jahrhundert Halle, Frankfurt, Germany"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19720426-23.5x33hg.jpg"
+      }
+    },
+    "show_5jp6da7wfhp6yjfr81hfm59jm7": {
+      "date": "1973-12-18",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19731218th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19731218.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Curtis Hixon Hall, Tampa, FL"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19731218.jpg"
+      }
+    },
+    "show_5jxnzett6bkn11y5qycnwbdhx6": {
+      "date": "1971-03-24",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19710324poth.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19710324po.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Winterland Ballroom, San Francisco, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19710324-12.5x19.5.jpg"
+      }
+    },
+    "show_5nvs6egaknv16mswssrn2d05j1": {
+      "date": "1992-12-11",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1990s/19921211bth.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1990s/19921211b.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Oakland Coliseum, Oakland, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1990s/19921211b.jpg"
+      }
+    },
+    "show_5pph3f43tbdyz7hftay8yp9748": {
+      "date": "1969-05-31",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19690531newsth.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19690531news.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "McArthur Court, Univ. of Oregon, Eugene, OR"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19690531newsad.jpg"
+      }
+    },
+    "show_5sjc8qvypjqsj666qrvwxj6zzr": {
+      "date": "1978-01-10",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19780110th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19780110.html",
+        "artist_credits": [],
+        "venue_credits": [
+          "Shrine Auditorium, Los Angeles, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19780110.jpg"
+      }
+    },
+    "show_5vztw7kebs4bj3vf2fyhyex96z": {
+      "date": "1988-07-03",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19880702th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19880702.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Oxford Plains Speedway, Oxford, ME"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19880702.jpg"
+      }
+    },
+    "show_5w14y6p9wf78ewc2tg2d5dnbbb": {
+      "date": "1969-12-31",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19691229th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19691231.html",
+        "artist_credits": [
+          "Bob Driscoll"
+        ],
+        "venue_credits": [
+          "Boston Tea Party, Boston, MA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19691229.jpg"
+      }
+    },
+    "show_5w2ggvqb8btkxc6fh659abn19c": {
+      "date": "1990-09-20",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1990s/19900914th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1990s/19900914.html",
+        "artist_credits": [
+          "graphic by Rick Griffin"
+        ],
+        "venue_credits": [
+          "Madison Square Garden, NY, NY"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1990s/19900914.jpg"
+      }
+    },
+    "show_5x0j3fh9tge04rm4az36301nyf": {
+      "date": "1981-03-09",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19810309th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19810309.html",
+        "artist_credits": [
+          "The art resembles that of 2/26/81 so artists may be Christine Schreiber & Jonathan Hunt"
+        ],
+        "venue_credits": [
+          "Madison Square Garden, New York, NY"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19810309.jpg"
+      }
+    },
+    "show_60scrc8hnan7y5fjam3mbm373e": {
+      "date": "1992-12-17",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1990s/19921211th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1990s/19921211a.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Oakland Coliseum, Oakland, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1990s/19921211.jpg"
+      }
+    },
+    "show_63nca8nv83brbcncj9qmrts83b": {
+      "date": "1991-09-10",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1990s/19910908th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1990s/19910908.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Madison Square Garden, NY, NY"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1990s/19910908.jpg"
+      }
+    },
+    "show_63sfa8gt8f8m8et3x1vxc4yra9": {
+      "date": "1971-04-17",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19710417hbth.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19710417.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Dillon Gymnasium, McCarter Theatre"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19710417hb-5.5x8.5.jpg"
+      }
+    },
+    "show_6529117338tsp4jhhen0j56hm6": {
+      "date": "1990-09-16",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1990s/19900914th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1990s/19900914.html",
+        "artist_credits": [
+          "graphic by Rick Griffin"
+        ],
+        "venue_credits": [
+          "Madison Square Garden, NY, NY"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1990s/19900914.jpg"
+      }
+    },
+    "show_668kgt1n0bymnb0jc1av1m625g": {
+      "date": "1971-08-06",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19710806th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19710806.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Hollywood Palladium, Hollywood, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19710806.jpg"
+      }
+    },
+    "show_67xxr3g58g2y59tctv16a0s8kw": {
+      "date": "1970-05-15",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19700515th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19700515.html",
+        "artist_credits": [
+          "David Byrd"
+        ],
+        "venue_credits": [
+          "Fillmore East"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19700515cover.jpg"
+      }
+    },
+    "show_691r17g3q9pvtdhvtmabnep9r5": {
+      "date": "1969-06-07",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19690605th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19690605.html",
+        "artist_credits": [
+          "Randy Tuten"
+        ],
+        "venue_credits": [
+          "Fillmore West, San Francisco, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19690605.jpg"
+      }
+    },
+    "show_6a708kwcnbzv70sjbcpknbp2yw": {
+      "date": "1977-12-29",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19771227th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19771227.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Winterland, San Francisco, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19771227-31.jpg"
+      }
+    },
+    "show_6aay5jrqfwjfz5jftj90jzzj9z": {
+      "date": "1981-10-16",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19811015th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19811015a.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Melkweg, Amsterdam, Netherlands"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19811015.jpg"
+      }
+    },
+    "show_6dwm730gyy09q2p7mavn9dv689": {
+      "date": "1973-07-01",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19730629progth.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19730629.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Universal Amphitheatre, Universal City, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19730629prog.jpg"
+      }
+    },
+    "show_6e21t65w2wpxe40q2c46mh11y3": {
+      "date": "1988-03-17",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19880316th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19880316.html",
+        "artist_credits": [
+          "Dave Hunter"
+        ],
+        "venue_credits": [
+          "Henry J. Kaiser Auditorium, Oakland, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19880316.jpg"
+      }
+    },
+    "show_6f3qmn4qc7ykn0892xbqyqwacz": {
+      "date": "1971-04-26",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19710425th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19710425.html",
+        "artist_credits": [
+          "David Byrd"
+        ],
+        "venue_credits": [
+          "Fillmore East, NY, NY"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19710425front.jpg"
+      }
+    },
+    "show_6kegw4zyj5nr7j9vraz1are07b": {
+      "date": "1972-05-07",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19720507th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19720507a.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Bickershaw Festival, Wigan, England"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19720507.jpg"
+      }
+    },
+    "show_6kxwa65jwbxn3phdzyxgqmdyy6": {
+      "date": "1973-05-26",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19730526th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19730526.html",
+        "artist_credits": [
+          "Randy Tuten"
+        ],
+        "venue_credits": [
+          "Kezar Stadium, San Francisco, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19730526.jpg"
+      }
+    },
+    "show_6m42jpjqje8jx2xkkddkx1nda5": {
+      "date": "1991-09-16",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1990s/19910908th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1990s/19910908.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Madison Square Garden, NY, NY"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1990s/19910908.jpg"
+      }
+    },
+    "show_6nw5vffgd2wr0a7gndffcayd7k": {
+      "date": "1994-12-11",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1990s/19941208th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1990s/19941208.html",
+        "artist_credits": [
+          "Turtle by Eric Marshall"
+        ],
+        "venue_credits": [
+          "Oakland Coliseum, Oakland, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1990s/19941208hb-4.25x5.5.jpg"
+      }
+    },
+    "show_6pew2qemsvq6vb885gnya8nx1h": {
+      "date": "1976-10-09",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19761009singerth.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19761009c.html",
+        "artist_credits": [
+          "David Singer"
+        ],
+        "venue_credits": [
+          "Oakland-Alameda County Coliseum Stadium"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19761009singer.jpg"
+      }
+    },
+    "show_6smp39rvcak03phqj9b2nmjebp": {
+      "date": "1987-03-01",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19870301th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19870301.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Henry J. Kaiser Convention Center, Oakland, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19870301.jpg"
+      }
+    },
+    "show_6tmw91ppm0vehvqef8rz8q1jew": {
+      "date": "1979-02-17",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19790217th.gif",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19790217.html",
+        "artist_credits": [
+          "Randy Tuten"
+        ],
+        "venue_credits": [
+          "Oakland Coliseum, Oakland, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19790217tuten.gif"
+      }
+    },
+    "show_6v49na46j3fhgma2qw14gmfa0s": {
+      "date": "1970-02-14",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19700211th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19700211a.html",
+        "artist_credits": [
+          "David Byrd"
+        ],
+        "venue_credits": [
+          "Fillmore East, NY, NY"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19700211.jpg"
+      }
+    },
+    "show_6xj56b6kh1d1xr519ergs4n5k9": {
+      "date": "1987-11-08",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19871106th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19871106.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Henry J. Kaiser Convention Center, Oakland, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19871106.jpg"
+      }
+    },
+    "show_6y10v019z83x8vc9cyefa6qttb": {
+      "date": "1970-02-08",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19700205th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19700205.html",
+        "artist_credits": [
+          "David Singer"
+        ],
+        "venue_credits": [
+          "Fillmore West, San Francisco"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19700205hg100.jpg"
+      }
+    },
+    "show_6z7w246p5r2rv7nvhrzrpxf242": {
+      "date": "1968-08-23",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19680823th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19680823.html",
+        "artist_credits": [
+          "Chick Strand"
+        ],
+        "venue_credits": [
+          "Shrine Auditorium, Los Angeles, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19680823.jpg"
+      }
+    },
+    "show_6zgp72e14nd30kpq0bqtypxz29": {
+      "date": "1967-10-22",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19671022hbth.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19671022.html",
+        "artist_credits": [
+          "Mari Tepper"
+        ],
+        "venue_credits": [
+          "Winterland Arena, San Francisco, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19671022hba.jpg"
+      }
+    },
+    "show_708k3gfjjzttbysqvmf8gbwp68": {
+      "date": "1976-07-17",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19760712th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19760712.html",
+        "artist_credits": [
+          "Randy Tuten"
+        ],
+        "venue_credits": [
+          "Orpheum Theatre, San Francisco, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19760712.jpg"
+      }
+    },
+    "show_70ntwghtf3sk851mkh6bn2tqhz": {
+      "date": "1970-06-05",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19700604th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19700604.html",
+        "artist_credits": [
+          "David Singer"
+        ],
+        "venue_credits": [
+          "Fillmore West, San Francisco"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19700604.jpg"
+      }
+    },
+    "show_70smwgh3bzkwsz183zfp7fvwgb": {
+      "date": "1972-09-03",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19720903th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19720903.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "CU Stadium, aka Folsom Field, Univ. of Colorado, Boulder, CO"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19720903.jpg"
+      }
+    },
+    "show_719tzfwg5vpb98kpe02tzwxbhe": {
+      "date": "1973-07-28",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19730728th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19730728.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Grand Prix Racecourse, Watkins Glen, NY"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19730728.jpg"
+      }
+    },
+    "show_758zmv09k13r5b8a2z88g29mht": {
+      "date": "1970-10-04",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19701004hbth.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19701004.html",
+        "artist_credits": [
+          "David Singer"
+        ],
+        "venue_credits": [
+          "Winterland Arena, San Francisco, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19701004hb2-4.5x7.jpg"
+      }
+    },
+    "show_76gz2qkqfw63p1cpnrnw4mksrm": {
+      "date": "1987-06-14",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19870612th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19870612.html",
+        "artist_credits": [
+          "possibly Hierographics ( Arlene Owseichik )"
+        ],
+        "venue_credits": [
+          "Ventura County Fairgrounds, Ventura, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19870612.jpg"
+      }
+    },
+    "show_76m8fx92wvahz2981jjz3xchyv": {
+      "date": "1978-07-01",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19780701th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19780701.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Arrowhead Stadium, Kansas City, MO"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19780701.jpg"
+      }
+    },
+    "show_76p1fc38xmdrhmwzk2mk7fkgmt": {
+      "date": "1973-06-26",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19730626th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19730626.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Seattle Center Arena, Seattle, WA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19730626.jpg"
+      }
+    },
+    "show_776hdsky3cwx7dwtk8zzmchg9e": {
+      "date": "1988-03-18",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19880316th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19880316.html",
+        "artist_credits": [
+          "Dave Hunter"
+        ],
+        "venue_credits": [
+          "Henry J. Kaiser Auditorium, Oakland, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19880316.jpg"
+      }
+    },
+    "show_78a9w0jpzec7xs2w2by2wz2n38": {
+      "date": "1973-06-10",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19730609th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19730609.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "RFK Stadium, Washinton DC"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19730609.jpg"
+      }
+    },
+    "show_78ev6qtagqh5e2ahk9z9s0js4k": {
+      "date": "1980-10-31",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19801022th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19801022a.html",
+        "artist_credits": [],
+        "venue_credits": [
+          "Radio City Music Hall, New York, New York"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19801022hg.jpg"
+      }
+    },
+    "show_78k5rw7qynsy5z5gsw2r16gwbr": {
+      "date": "1978-01-11",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19780110th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19780110.html",
+        "artist_credits": [],
+        "venue_credits": [
+          "Shrine Auditorium, Los Angeles, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19780110.jpg"
+      }
+    },
+    "show_78kpc65hs3390d1dkpr0dwbb8d": {
+      "date": "1973-10-19",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19731019th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19731019.html",
+        "artist_credits": [
+          "unknown"
+        ],
+        "venue_credits": [
+          "Oklahoma City Fairgrounds Arena, Oklahoma City, OK"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19731019.jpg"
+      }
+    },
+    "show_7fwrpd68w7tjk5m1a4rmxwj2ys": {
+      "date": "1978-04-24",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19780424th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19780424.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Horton Field House, Illinois State U, Normal, IL"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19780424.jpg"
+      }
+    },
+    "show_7hyj4zg30jd70aq4gqrpwf73re": {
+      "date": "1970-01-10",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1970s/19700110th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1970s/19700110.html",
+        "artist_credits": [
+          "Dennis Friga"
+        ],
+        "venue_credits": [
+          "Golden Hall, Community Concourse, San Diego, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1970s/19700110.jpg"
+      }
+    },
+    "show_7p0zyn4y2s9v8ank373ytr9mrn": {
+      "date": "1985-04-08",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/1985springth.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/1985spring_tour.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Various East Coast venues"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/1985spring.jpg"
+      }
+    },
+    "show_7t06pxprcjhwpsgdwbf7gwczkg": {
+      "date": "1968-02-14",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1960s/19680214th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1960s/19680214a.html",
+        "artist_credits": [
+          "Mouse"
+        ],
+        "venue_credits": [
+          "Carousel Ballroom, San Francisco, CA"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1960s/19680214.jpg"
+      }
+    },
+    "show_7vcb7fexzfqnw53r7hcpv5w4gy": {
+      "date": "1981-03-28",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19810328th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19810328.html",
+        "artist_credits": [
+          "Unknown"
+        ],
+        "venue_credits": [
+          "Gruga Halle, Essen, Germany"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19810328.jpg"
+      }
+    },
+    "show_7ypgzmdphfmtme09611fvt0103": {
+      "date": "1981-02-28",
+      "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+      "poster": {
+        "source": "DeadLists",
+        "thumbnail_url": "https://www.deadlists.com/posters/1980s/19810226th.jpg",
+        "detail_url": "https://www.deadlists.com/posters/1980s/19810226a.html",
+        "artist_credits": [],
+        "venue_credits": [
+          "Uptown Theater, Chicago, IL"
+        ],
+        "display_image_url": "https://www.deadlists.com/posters/1980s/19810226.jpg"
+      }
+    }
+  }
+}

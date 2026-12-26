@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GD Explorer</title>
-<link rel="stylesheet" href="countdown.css?v=20261223p">
+<link rel="stylesheet" href="countdown.css?v=8d98928133d9">
 <script defer src="../shared/collections.js?v=4b89c7494815"></script>
-<script defer src="countdown.js?v=dc4f1e1e0123"></script>
+<script defer src="countdown.js?v=90f6c69f0bb3"></script>
 </head>
 <body>
 <header>
@@ -39,6 +39,8 @@
 <h2 id="current-heading">Current performance</h2>
 </div>
 <div class="current-body">
+<div class="performance-summary">
+<div class="performance-meta">
 <div class="performance-title">
 <div id="current-rank" class="rank">#1</div>
 <h3 id="current-song">Loading…</h3>
@@ -50,6 +52,9 @@
 <p id="source-context" class="source-context" hidden></p>
 <div class="metrics" id="metrics"><div id="votes-metric"><strong id="current-votes">—</strong><span>fan votes</span></div><div id="version-metric"><strong id="current-song-rank">—</strong><span>version rank</span></div></div>
 <div class="current-links"><a id="song-link" href="../explore/">Explore song</a><a id="show-link" href="../explore/">Explore concert</a></div>
+</div>
+<div id="concert-poster" class="concert-poster"><span class="poster-placeholder">No poster</span></div>
+</div>
 <div id="playback" class="playback" hidden>
 <div class="playback-controls">
 <button id="listen" type="button">▶ Listen</button>

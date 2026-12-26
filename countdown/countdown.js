@@ -223,7 +223,86 @@ function updateEpisode(r){
  $('previous-episode').disabled=index<=0;$('next-episode').disabled=index>=episodes.length-1;
  $('episode-position').textContent=['Selection '+r.sequence_in_program+' of '+episodeSizes.get(r.event_id),r.part!=null?'Part '+r.part:null,r.host].filter(Boolean).join(' · ');
 }
-function render(){
+// Optional concert artwork; never participates in playback or chart calculations.
+let concertMetadata={},posterKey=null,posterGeneration=0,posterRequestTimer=null,pendingPosterRequest=null;
+const posterCache=new Map(),posterCacheLimit=24,posterScrubDelay=140;
+function cancelPosterRequest(){
+ if(posterRequestTimer!==null)clearTimeout(posterRequestTimer);
+ posterRequestTimer=null;pendingPosterRequest=null;
+}
+function flushPosterRequest(){
+ const request=pendingPosterRequest;
+ cancelPosterRequest();
+ if(request)request();
+}
+function rememberPoster(url,img){
+ posterCache.delete(url);posterCache.set(url,img);
+ if(posterCache.size>posterCacheLimit)posterCache.delete(posterCache.keys().next().value);
+}
+const failedPosterUrls=new Set();
+const posterUrl=value=>typeof value==='string'&&/^https:\/\/(?:www\.)?deadlists\.com\/posters\/[^\s]+$/i.test(value);
+function posterFor(row,match){
+ const concert=match?.show_id&&Object.hasOwn(concertMetadata,match.show_id)?concertMetadata[match.show_id]:null;
+ const poster=concert?.poster;
+ if(!row?.date||concert?.date!==row.date||concert.artist_id!==match?.artist_id||
+    !posterUrl(poster?.thumbnail_url)||!posterUrl(poster?.detail_url))return null;
+ return poster;
+}
+function updatePoster(row,defer=false){
+ const slot=$('concert-poster');
+ if(!slot)return;
+ const match=pilot[row.id],poster=posterFor(row,match);
+ const key=poster?JSON.stringify([match.show_id,poster.thumbnail_url,poster.detail_url,poster.display_image_url]):null;
+ if(key===posterKey)return;
+ posterKey=key;cancelPosterRequest();
+ const generation=++posterGeneration;
+ slot.replaceChildren(node('span','poster-placeholder','No poster'));
+ if(!poster)return;
+ const urls=[...new Set([poster.display_image_url,poster.thumbnail_url].filter(posterUrl))];
+ function tryImage(index){
+  if(generation!==posterGeneration)return;
+  const url=urls[index];
+  if(!url)return;
+  if(failedPosterUrls.has(url)){tryImage(index+1);return}
+  const link=node('a','poster-link');
+  link.href=poster.detail_url;link.target='_blank';link.rel='noopener noreferrer';
+  link.title=['Concert poster at DeadLists',...(Array.isArray(poster.artist_credits)?poster.artist_credits:[])].join(' · ');
+  const cached=posterCache.get(url);
+  const img=cached||node('img','poster-image');
+  img.alt='Concert poster · '+row.date;
+  img.referrerPolicy='no-referrer';
+  link.append(img,node('span','poster-credit','DeadLists'));
+  if(cached){rememberPoster(url,img);slot.replaceChildren(link);return}
+  img.onload=()=>{
+   if(generation===posterGeneration){rememberPoster(url,img);slot.replaceChildren(link)}
+  };
+  img.onerror=()=>{
+   failedPosterUrls.add(url);
+   tryImage(index+1);
+  };
+  // Only request artwork for the active selection. A failed larger image
+  // falls back to the approved thumbnail, and stale requests cannot repaint.
+  img.src=url;
+ }
+ const first=urls.find(url=>!failedPosterUrls.has(url));
+ if(!first)return;
+ if(defer&&!posterCache.has(first)){
+  pendingPosterRequest=()=>tryImage(0);
+  posterRequestTimer=setTimeout(flushPosterRequest,posterScrubDelay);
+ }else tryImage(0);
+}
+async function loadConcertMetadata(){
+ try{
+  const response=await fetch('../concert-metadata.json',{cache:'no-cache'});
+  if(!response.ok)return;
+  const data=await response.json();
+  if(data?.schema_version!==1||data.key!=='relisten_show_id'||!data.concerts||
+     typeof data.concerts!=='object'||Array.isArray(data.concerts))return;
+  concertMetadata=data.concerts;
+  if(catalog.length)updatePoster(catalog[frame-1]);
+ }catch(_err){/* Optional artwork: leave the reserved placeholder. */}
+}
+function render(deferPoster=false){
  if(!catalog.length)return;
  const rows=revealedRows(catalog,frame),r=rows[rows.length-1];
  $('frame').value=String(frame);$('position').textContent=label(r);$('revealed').textContent=rows.length+' of '+catalog.length+(chronological()?'':' revealed');
@@ -241,7 +320,7 @@ function render(){
  const params=collection.id===model.defaultId?{}:{collection:collection.id};
  $('song-link').href='../explore/?'+new URLSearchParams({...params,song:r.song});$('show-link').href='../explore/?'+new URLSearchParams({...params,date:r.date||''});$('show-link').hidden=!r.date;
  $('explore-link').href='../explore/'+(collection.id===model.defaultId?'':'?'+new URLSearchParams(params));
- updatePlayback(r);
+ updatePlayback(r);updatePoster(r,deferPoster);
  $('prev').disabled=frame===1;$('next').disabled=frame===catalog.length;
  $('reset').disabled=frame===1;$('finish').disabled=frame===catalog.length;
  const scoped=rowsForScope(rows,r);
@@ -258,7 +337,7 @@ function render(){
  const query=new URLSearchParams(params);query.set(collection.kind==='ranked'?'rank':'position',GDCollections.number(r,collection));if(chronological()){query.set('entry',r.entry_id);if(scope!==defaultScope())query.set('scope',scope);}
  history.replaceState(null,'',location.pathname+'?'+query);
 }
-function jumpTo(n,fromQueue=false){if(n===null||!Number.isFinite(n))return;if(!fromQueue&&episodeQueue){stopEpisode();closePlayer()}frame=Math.max(1,Math.min(catalog.length,n));render()}
+function jumpTo(n,fromQueue=false,deferPoster=false){if(n===null||!Number.isFinite(n))return;if(!fromQueue&&episodeQueue){stopEpisode();closePlayer()}frame=Math.max(1,Math.min(catalog.length,n));render(deferPoster)}
 function stopReplay(){if(timer!==null)clearInterval(timer);timer=null;$('replay').textContent='Replay';}
 function replay(){if(timer!==null){stopReplay();return}stopEpisode();closePlayer();if(frame===catalog.length)jumpTo(1);$('replay').textContent='Pause replay';timer=setInterval(()=>{if(frame>=catalog.length){stopReplay();return}jumpTo(frame+(chronological()?Number($('replay-speed').value):1));if(frame===catalog.length)stopReplay()},220)}
 function activateCollection(id,requested,requestedScope){
@@ -312,11 +391,11 @@ async function init(){
  $('chart-scope').onchange=e=>{stopReplay();if(episodeQueue){stopEpisode();closePlayer()}scope=e.target.value;filter=null;render()};
  $('previous-episode').onclick=()=>{const i=episodes.findIndex(e=>e.id===$('episode').value);if(i>0)jumpEpisode(episodes[i-1].id)};
  $('next-episode').onclick=()=>{const i=episodes.findIndex(e=>e.id===$('episode').value);if(i<episodes.length-1)jumpEpisode(episodes[i+1].id)};
- $('frame').oninput=e=>{stopReplay();jumpTo(Number(e.target.value))};$('prev').onclick=()=>{stopReplay();jumpTo(frame-1)};$('next').onclick=()=>{stopReplay();jumpTo(frame+1)};
+ $('frame').oninput=e=>{stopReplay();jumpTo(Number(e.target.value),false,true)};$('frame').onchange=flushPosterRequest;$('prev').onclick=()=>{stopReplay();jumpTo(frame-1)};$('next').onclick=()=>{stopReplay();jumpTo(frame+1)};
  $('reset').onclick=()=>{stopReplay();jumpTo(1)};$('finish').onclick=()=>{stopReplay();jumpTo(catalog.length)};
  $('replay').onclick=replay;$('clear-filter').onclick=()=>{filter=null;render()};
  document.addEventListener('keydown',e=>{if(e.target.closest('input,button,a,select,textarea')||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();stopReplay();jumpTo(frame+(e.key==='ArrowRight'?1:-1))}});
- setupPlayback();render();
+ setupPlayback();render();loadConcertMetadata();
  }catch(err){$('error').hidden=false;$('error').textContent='Could not load the countdown. Serve the project directory over HTTP. '+err.message}
 }
 if(typeof document!=='undefined')init();
