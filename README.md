@@ -1,4 +1,4 @@
-# GD Explorer — three-collection release candidate
+# GD Explorer — three curated collections
 
 An independent fan project for exploring curated collections of Grateful Dead and related music.
 
@@ -50,7 +50,7 @@ David Gans, HeadyVersion or Relisten.
 - `/countdown/` — interactive countdown from #587 to #1, or choose the chronological Grateful Dead Hour timeline.
 - `/explore/` — mobile-friendly search, filtering, sorting and recording selection.
 
-561 entries have matched recording metadata from the Relisten v4 catalog. Choose
+561 Fan Favorites entries have matched recording metadata from the Relisten v4 catalog. Choose
 from available recording sources, including soundboards, audience recordings and
 matrices where available. Playback depends on the underlying stream's availability.
 The remaining performances are browsable without a playback button.
@@ -86,14 +86,14 @@ original radio broadcast audio. Five conflicting dates are withheld from
 playback and performance-year charts; all 330 selections remain visible.
 Unassigned Spotify evidence is not promoted to the collection.
 
-Open the local preview from the relisten project root:
+Open the current local app from the relisten project root:
 ```sh
-python3 -m http.server 8000
+python3 -m http.server 8000 --bind 127.0.0.1 --directory gdexplorer
 ```
 
-- http://localhost:8000/gdexplorer-preview/
-- http://localhost:8000/gdexplorer-preview/countdown/?collection=mayer-2026
-- http://localhost:8000/gdexplorer-preview/explore/?collection=mayer-2026
+- http://localhost:8000/
+- http://localhost:8000/countdown/?collection=mayer-2026
+- http://localhost:8000/explore/?collection=mayer-2026
 
 The dashboard uses chronological chart scopes, episode navigation, and episode
 autoplay when the Episode scope is selected (the Listening Party default).
@@ -119,9 +119,8 @@ JSC=/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Helpers/jsc
 "$JSC" tests/mayer-explore.test.js
 ```
 
-The published `gdexplorer/` working tree is not modified. This is the consolidated
-release candidate; the earlier preview directories remain historical snapshots.
-Do not deploy automatically.
+The earlier preview directories are historical snapshots; the current site is
+the gdexplorer checkout. Do not deploy automatically.
 
 ### Episode navigation in Explorer
 
@@ -138,3 +137,22 @@ track number alone is shown. Internal IDs and sequence values are unchanged.
 Fan Favorites retains its popularity ranks.
 
 Weekly GD Hour builds preserve the other published collections and their playback data.
+
+## Shared song identities and concert artwork
+
+A shared song catalog groups reviewed title spellings, abbreviations and guest
+annotations across collections for search, charts and discovery. Original
+broadcast titles, individual performances and recording identities are
+retained. GD Hour now has 377 playable song choices and 5,041 matched selections.
+
+Explorer's song and artist pickers list playable choices; unmatched historical
+selections remain browsable. The player supports Float/Dock, drag, resize and
+optional autoplay. Expanded selection details show the broadcast and Explore
+actions alongside a concert poster when available, with small attribution
+and a source link below the image. Guest credit is visible in the collapsed card.
+
+Concert artwork is optional: 184 approved concert references are available
+across the three collections, linked to DeadLists. Countdown avoids image
+requests for intermediate rapid slider positions and keeps the poster slot
+fixed. Explorer loads artwork only when expanded and uses full-width details
+when no usable poster exists.
