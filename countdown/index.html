@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GD Explorer</title>
-<link rel="stylesheet" href="countdown.css?v=8d98928133d9">
-<script defer src="../shared/collections.js?v=3d00a4bb0a90"></script>
-<script defer src="countdown.js?v=90f6c69f0bb3"></script>
+<link rel="stylesheet" href="countdown.css?v=7ee3986c97d6">
+<script defer src="../shared/collections.js?v=d9d710dbd5d7"></script>
+<script defer src="countdown.js?v=2930850b5f58"></script>
 </head>
 <body>
 <header>
 <div><h1 id="heading">GD Explorer</h1><p id="subtitle">Most Popular Performances · 587 selected performances ranked by HeadyVersion fan votes · Playback powered by Relisten</p></div>
-<div class="header-actions"><label class="sr-only" for="collection">Collection</label><select id="collection"></select><a id="explore-link" href="../explore/">Explore performances ›</a></div>
+<div class="header-actions"><label class="sr-only" for="collection">Collection</label><select id="collection"></select><a id="explore-link" href="../explore/">Explore performances ›</a><a id="crew-concert-link" href="../explore/?collection=morning-crew&amp;view=concerts" hidden>Concert votes ›</a></div>
 </header>
 <section class="controls" aria-label="Countdown controls">
 <button id="reset" type="button" title="Jump to the first performance">#587</button>
@@ -50,7 +50,7 @@
 <p id="current-venue" class="venue"></p>
 <p id="selection-info" class="selection-info" hidden></p>
 <p id="source-context" class="source-context" hidden></p>
-<div class="metrics" id="metrics"><div id="votes-metric"><strong id="current-votes">—</strong><span>fan votes</span></div><div id="version-metric"><strong id="current-song-rank">—</strong><span>version rank</span></div></div>
+<div class="metrics" id="metrics"><div id="votes-metric"><strong id="current-votes">—</strong><span id="votes-label">fan votes</span></div><div id="version-metric"><strong id="current-song-rank">—</strong><span>version rank</span></div></div>
 <div class="current-links"><a id="song-link" href="../explore/">Explore song</a><a id="show-link" href="../explore/">Explore concert</a></div>
 </div>
 <div id="concert-poster" class="concert-poster"><span class="poster-placeholder">No poster</span></div>
@@ -77,5 +77,6 @@
 <section class="panel song-panel" id="song-chart-panel"><h2 id="concerts-heading">Performances by concert</h2><div class="chart-scroll" id="concerts"></div></section>
 <section class="panel availability-panel"><h2 id="venues-heading">Performances by venue</h2><div class="chart-scroll" id="venues"></div></section>
 </main>
+
 </body>
 </html>

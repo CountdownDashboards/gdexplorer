@@ -242,3 +242,43 @@ td:last-child{color:var(--gold)}
 .chronological .current .rank{font-size:.95rem;font-weight:650;line-height:1.2;flex:none}
 .chronological .performance-meta .performance-title{flex-direction:row;flex-wrap:wrap;gap:.2rem .45rem}
 .chronological .performance-title h3{text-align:center}
+
+/* Morning Crew whole-concert vote rankings have their own Explorer view. */
+#crew-concert-link{white-space:nowrap}
+.morning-crew #position{font-size:1rem;white-space:nowrap}
+.morning-crew .progress{min-width:9rem}
+/* One compact chronological row per recommendation; provenance on hover. */
+.morning-crew .recent table{table-layout:fixed}
+.morning-crew .recent th:first-child,.morning-crew .recent td:first-child{text-align:left;white-space:normal}
+.morning-crew .recent th:nth-child(2),.morning-crew .recent td:nth-child(2){width:6rem;text-align:right;white-space:nowrap;color:var(--muted)}
+.morning-crew .recent td{padding:.32rem .25rem}
+.morning-crew .recent .jump{width:100%;line-height:1.2}
+/* Reserve space for playback before allocating space to the title and poster. */
+.morning-crew .current-body{display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:stretch;justify-content:stretch;overflow:hidden;gap:.2rem;padding:.1rem}
+.morning-crew .current-body:has(#playback:not([hidden])){justify-content:stretch;padding:.1rem}
+.morning-crew .current-body:not(:has(#playback:not([hidden]))){grid-template-rows:minmax(0,1fr)}
+.morning-crew .current-body .performance-summary{min-height:0;height:100%;align-items:stretch;grid-template-columns:minmax(0,1fr) min(38%,190px);gap:.4rem}
+.morning-crew .performance-meta{min-height:0;max-height:100%;align-self:stretch;justify-content:safe center;overflow:auto;gap:.12rem}
+.morning-crew .current .performance-title{gap:.1rem}
+.morning-crew .current h3{font-size:clamp(1rem,4cqw,1.22rem);line-height:1.12}
+.morning-crew .current h3.long-title{font-size:clamp(.85rem,3.35cqw,1.05rem);line-height:1.12}
+.morning-crew .current .date{font-size:.8rem;line-height:1.15}
+.morning-crew .current .venue,.morning-crew .selection-info{font-size:.7rem;line-height:1.15}
+.morning-crew .performance-meta .metrics{margin:.1rem 0;gap:.2rem}
+.morning-crew .performance-meta .current-links{gap:.15rem .4rem}
+.morning-crew .performance-meta .current-links a{font-size:.72rem}
+.morning-crew .current-body .concert-poster{height:100%;min-height:0;max-height:100%}
+.morning-crew .current-body .playback{justify-self:center;align-self:end;min-height:0;margin:0}
+
+@media(max-width:580px){.morning-crew .progress{min-width:7rem}}
+
+
+
+/* JM notes expand in their own existing playlist row. */
+.playlist-track-order{display:flex;align-items:center;justify-content:flex-end;gap:.22rem;min-height:1.65rem}
+.playlist-note-toggle,.playlist-note-spacer{width:1.65rem;min-width:1.65rem;height:1.65rem}
+.playlist-note-toggle{min-height:0;border:0;background:transparent;color:var(--accent);font-weight:750;font-size:1.35rem;line-height:1;padding:0;border-radius:4px;display:grid;place-items:center}
+.playlist-note-toggle:hover,.playlist-note-toggle:focus-visible{background:#345260;color:#edf2f8}
+.playlist-track-remarks{text-align:left;white-space:normal;overflow-wrap:anywhere;color:#edf2f8;margin:.5rem 0 .35rem;padding:.1rem 0 .1rem .55rem;border-left:2px solid var(--accent);line-height:1.5;font-size:.77rem}
+.playlist-track-remarks h3{font-size:inherit;color:var(--accent);margin:0 0 .35rem;font-weight:650}
+.playlist-track-remarks p+p{margin-top:.5rem}

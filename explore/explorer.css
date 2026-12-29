@@ -22,8 +22,7 @@ button:disabled{opacity:.45;cursor:default}
 .chips{display:flex;flex-wrap:wrap;gap:.35rem}
 .chip{font-size:.75rem;min-height:32px;background:#20394b;border-color:#4c6f80;max-width:100%;white-space:normal;text-align:left}
 .layout{display:grid;gap:1rem;margin-top:1rem}
-.insights summary{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:.65rem .9rem;font-weight:650}
-.chart-panels{display:grid;gap:.65rem;margin-top:.65rem}
+.chart-panels{min-width:0}
 .panel h2{margin-bottom:.65rem}
 .bars{display:grid;gap:.23rem}
 .bar{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.35rem;position:relative;isolation:isolate;border:none;background:transparent;text-align:left;min-height:34px;font-size:.8rem;padding:.25rem .35rem;overflow:hidden}
@@ -59,7 +58,7 @@ button:disabled{opacity:.45;cursor:default}
 .empty{padding:1rem;text-align:center;color:var(--muted)}
 #error{padding:1rem;margin:1rem 0;border:1px solid #d39494;color:#ffd5d5;border-radius:8px}
 [hidden]{display:none!important}
-@media(min-width:55rem){.filters{grid-template-columns:1.1fr 1.1fr .65fr 1.3fr 1fr}.search{grid-column:auto}.layout{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);align-items:start}.insights summary{display:none}.insights:not([open]) .chart-panels{display:grid}.chart-panels{margin:0}.results-panel{padding:1rem}.result summary{grid-template-columns:3.6rem minmax(0,1fr) auto;gap:.75rem}.result-title{font-size:1.03rem}}
+@media(min-width:55rem){.filters{grid-template-columns:1.1fr 1.1fr .65fr 1.3fr 1fr}.search{grid-column:auto}.layout{grid-template-columns:minmax(0,1fr);align-items:start}.layout.charts-open{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr)}.results-panel{padding:1rem}.result summary{grid-template-columns:3.6rem minmax(0,1fr) auto;gap:.75rem}.result-title{font-size:1.03rem}}
 @media(max-width:32rem){.catalog-total{display:none}.filter-section,.results-panel{padding:.65rem}.result summary{grid-template-columns:2.75rem minmax(0,1fr) auto;gap:.35rem;padding:.65rem .4rem}.rank{font-size:.88rem}.song-rank{white-space:normal}.result-title{font-size:.92rem}}
 
 /* Direct playback actions and one persistent, compact audio dock. */
@@ -119,9 +118,6 @@ body{padding-bottom:calc(clamp(.85rem,3vw,2rem) + var(--player-space))}
  .chip{min-height:32px;padding:.15rem .48rem;font-size:.75rem}
  #clear{min-height:32px;font-size:.75rem;padding:.22rem .48rem}
  .layout{margin-top:.7rem;gap:.65rem}
- .insights:not([open]){display:none}
- .insights summary{display:none}
- .chart-panels{margin-top:0}
  .results-panel{padding:0;border:0;background:transparent}
  .result-header{margin-bottom:.45rem;align-items:center;gap:.4rem}
  .result-header h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;margin:-1px}
@@ -201,10 +197,7 @@ body{padding-bottom:calc(clamp(.85rem,3vw,2rem) + var(--player-space))}
 /* Search disclosure stays available at every width. */
 .search-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin-bottom:.5rem}
 .search-panel-heading:has(#search-toggle[aria-expanded=false]){margin-bottom:0}
-#search-toggle{display:flex;align-items:center;gap:.45rem;min-height:38px;padding:.25rem .5rem;background:transparent;border-color:transparent;font-weight:650;text-align:left}
-#search-toggle:hover{border-color:var(--accent)}
-.search-chevron{display:inline-block;font-size:1.3rem;line-height:1;color:var(--accent)}
-#search-toggle[aria-expanded=true] .search-chevron{transform:rotate(90deg)}
+
 .search-entry{display:flex;align-items:end;gap:.4rem;min-width:0;grid-column:1/-1}
 .search-entry .search{flex:1;min-width:0}
 #search-submit{background:#254854;font-weight:650;flex:none}
@@ -272,3 +265,127 @@ body{padding-bottom:calc(clamp(.85rem,3vw,2rem) + var(--player-space))}
 .detail-poster-image-link img{display:block;width:100%;height:100%;object-fit:contain}
 .detail-poster-credit{min-width:0;overflow-wrap:anywhere;text-align:center;font-size:.65rem;line-height:1.3;color:var(--muted)}
 .detail-poster-credit a{display:inline-block;margin-top:.15rem;font-size:.65rem;color:var(--accent)}
+
+/* Morning Crew: independent concert votes, and source-post provenance. */
+#crew-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.crew-concert-panel{max-width:56rem;margin:0 auto}
+.crew-concert-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem;margin:.65rem 0}
+.crew-concert-panel .results{margin:.65rem 0}
+.crew-provenance{width:100%;font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
+.crew-provenance p{margin:.3rem 0}
+.crew-curator{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .65rem;padding:.35rem 0;border-top:1px solid var(--line)}
+.crew-curator a,.crew-relisten{color:var(--accent)}
+.crew-posts{width:100%}
+@media(min-width:55rem){.morning-crew .filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Morning Crew: chronological post rows and unranked performance search. */
+.morning-crew .crew-result summary{grid-template-columns:1rem minmax(0,1fr) auto}
+.morning-crew .crew-day-result summary{grid-template-columns:1rem minmax(0,1fr)}
+
+.morning-crew .crew-posts>a{display:inline-block;margin:.25rem .65rem .1rem 0}
+@media(max-width:32rem){.morning-crew .crew-day-result summary{gap:.35rem}}
+
+/* Morning Crew is a daily listening diary. Search spans all dates. */
+.crew-date-bar{margin-bottom:.65rem;display:grid;gap:.45rem;max-width:36rem}
+.crew-day-stepper{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:.4rem;align-items:center}
+.crew-day-stepper button{min-height:44px;font-size:1.35rem;padding:.1rem}
+.crew-day-stepper #crew-day-picker{min-height:44px;font-size:1rem;font-weight:650;text-align:center;width:100%;min-width:0;white-space:nowrap}
+.crew-day-stepper #crew-day-picker[aria-expanded=true]{border-color:var(--accent);background:#254854}
+/* Inline calendar: no hover-dismiss behavior and no native popup focus race. */
+.crew-calendar{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:.45rem;max-width:25rem;width:100%;justify-self:center}
+.crew-calendar-head{display:grid;grid-template-columns:42px minmax(0,1fr) 42px 36px;align-items:center;text-align:center;gap:.25rem;margin-bottom:.4rem}
+.crew-calendar-head button{min-height:42px;padding:0;font-size:1.25rem}
+.crew-calendar-head strong{font-size:.9rem;white-space:nowrap}
+.crew-calendar-weekdays,.crew-calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.2rem}
+.crew-calendar-weekdays{margin-bottom:.25rem}
+.crew-calendar-weekdays span{text-align:center;font-size:.72rem;color:var(--muted)}
+.crew-calendar-days button{min-height:39px;padding:0;font-size:.9rem;font-variant-numeric:tabular-nums;border-color:transparent}
+.crew-calendar-days button.is-empty:not([aria-pressed=true]){color:var(--muted)}
+.crew-calendar-days button[aria-pressed=true]{background:#254854;border-color:var(--accent);font-weight:750}
+.crew-calendar-days button:disabled{opacity:.22;cursor:default}
+.crew-calendar-days button:focus-visible{outline-offset:0;border-color:var(--accent)}
+@media(max-width:32rem){.crew-calendar-days button{min-height:42px}.crew-calendar{max-width:none}}
+
+.crew-day-actions{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.crew-day-actions button{min-height:44px;font-size:.88rem;font-weight:650}
+#crew-play-date{background:#254854;border-color:#4c7582;color:#e9f9fa;flex:1}
+#crew-show-day{background:transparent}
+#crew-concert-back{margin-bottom:.6rem}
+.morning-day .layout{grid-template-columns:minmax(0,1fr);max-width:48rem;margin-top:.5rem}
+.morning-day .result-header h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;margin:-1px}
+.morning-day .crew-day-result summary{min-height:59px;align-items:center;padding-top:.42rem;padding-bottom:.42rem}
+.morning-day .crew-day-result .rank{grid-row:auto}
+.morning-day .crew-day-result .result-date{margin-top:.12rem}
+.morning-day .crew-day-result .play-result{top:.46rem}
+.morning-day .status-context{display:none}
+@media(max-width:54.999rem){.crew-date-bar{max-width:none}.morning-day .layout{max-width:none}}
+
+
+/* Explorer: a single chart panel, fixed-height scroll region and persistent tabs. */
+.chart-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.3rem .55rem;font-size:.8rem;font-weight:650;white-space:nowrap;background:var(--panel)}
+.chart-toggle[aria-expanded=true]{background:#254854;border-color:var(--accent)}
+.chart-panel{min-width:0;padding:.65rem .7rem}
+.chart-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.25rem;margin-bottom:.65rem}
+.chart-tabs.has-artist{grid-template-columns:repeat(5,minmax(0,1fr))}
+.chart-tabs button{min-height:42px;min-width:0;padding:.3rem .1rem;font-size:clamp(.78rem,1.9vw,.85rem);font-weight:650;white-space:nowrap}
+.chart-tabs button[aria-selected=true]{background:#254854;border-color:var(--accent);color:#e6fafb}
+.chart-view h2{margin:0 0 .35rem;font-size:.93rem}
+.chart-view .bars{height:clamp(10rem,28vh,14.5rem);overflow-y:auto;overscroll-behavior-y:contain;align-content:start;scrollbar-width:thin;padding-right:.15rem}
+.chart-view .bar{min-height:32px}
+.chart-view .bar-note{padding:.3rem .1rem}
+@media(min-width:55rem){
+ .chart-view .bars{height:clamp(12rem,38vh,21rem)}
+ .morning-day .layout.charts-open{max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr)}
+}
+@media(max-width:54.999rem){
+ .chart-panel{padding:.5rem}
+ .chart-tabs{margin-bottom:.45rem}
+ .chart-tabs button{min-height:44px}
+ .crew-day-actions #crew-charts-toggle{flex:none}
+}
+
+.explore-back{margin-bottom:.6rem;min-height:42px;color:var(--accent);background:transparent;font-weight:650;scroll-margin-top:.65rem}
+
+/* Shared toggle states: stable labels, clear selected fill, no chevrons. */
+.mode-toggle,#search-toggle.mode-toggle{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:.3rem .65rem;font-size:.88rem;font-weight:650;white-space:nowrap;
+  background:#121d2b;border:1px solid #45607a;color:#edf2f8;
+}
+.mode-toggle:hover,#search-toggle.mode-toggle:hover{border-color:var(--accent)}
+.mode-toggle[aria-pressed=true],#search-toggle.mode-toggle[aria-pressed=true]{
+  background:#254854;border-color:var(--accent);color:#e9f9fa;
+}
+#crew-search-all[aria-pressed=true]{flex:1}
+
+/* Optional Listening Party commentary. Missing data does not occupy space. */
+.mayer-opening-notes{margin:0 0 .65rem;border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:.6rem .75rem}
+.mayer-opening-notes summary{font-size:.88rem;font-weight:650;cursor:pointer}
+.mayer-opening-notes[open] summary{margin-bottom:.65rem;color:var(--accent)}
+.mayer-track-notes{flex:0 0 100%;min-width:0;border-left:2px solid var(--accent);padding:.25rem .55rem;margin:.2rem 0}
+.mayer-note-section{font-size:.86rem;line-height:1.5;overflow-wrap:anywhere;color:#d5e1eb}
+.mayer-note-section + .mayer-note-section{margin-top:.8rem}
+.mayer-note-title{margin:0 0 .3rem;font-size:.77rem;font-weight:700;color:var(--accent)}
+.mayer-note-section p + p{margin-top:.5rem}
+
+/* On phones, keep the poster and links above the commentary.
+   Other collections and Mayer entries without notes retain their layout. */
+.mayer-explore-actions{display:contents}
+@media(max-width:54.999rem){
+  .detail:has(.mayer-track-notes:not([hidden])){align-items:start;align-content:start;gap:.45rem .7rem}
+  .detail:has(.mayer-track-notes:not([hidden])) > .detail-main{display:contents}
+  .detail:has(.mayer-track-notes:not([hidden])) .detail-info{grid-column:1;grid-row:1;margin:0}
+  .detail:has(.mayer-track-notes:not([hidden])) .mayer-explore-actions{
+    grid-column:1;grid-row:2;display:flex;flex-wrap:wrap;align-items:flex-start;align-content:start;gap:.4rem;min-width:0;
+  }
+  .detail:has(.mayer-track-notes:not([hidden])) > .detail-poster{grid-column:2;grid-row:1/3;align-self:start}
+  .detail:has(.mayer-track-notes:not([hidden])) .mayer-track-notes{grid-column:1/-1;grid-row:3;margin:.2rem 0 0}
+}
+
+/* Mobile transport buttons issue one explicit command per tap. The audio
+   engine stays mounted; desktop retains the browser's native controls. */
+#player-audio.compact-audio-engine{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
+.mobile-transport{display:flex;align-items:center;gap:.55rem;background:#192228;border-radius:6px;padding:.3rem .45rem;min-height:50px}
+#transport-play{display:grid;place-items:center;flex:none;min-width:44px;min-height:44px;padding:0;color:#edf2f8;background:transparent;border:0;font-size:1.2rem}
+#transport-seek{flex:1;min-width:0;min-height:44px;padding:0;accent-color:var(--accent);background:transparent;border:0}
+#transport-time{font-size:.77rem;white-space:nowrap;font-variant-numeric:tabular-nums;color:#edf2f8}
