@@ -14,7 +14,12 @@ function syncScopeControls(){
 
 const morning=()=>GDCollections.morningCrew?.(collection)===true;
 const chronological=()=>collection?.kind==='chronological';
-const defaultScope=()=>chronological()&&['year','episode'].includes(collection?.ui?.default_chart_scope)?collection.ui.default_chart_scope:'cumulative';
+function defaultScope(){
+ if(!chronological())return 'cumulative';
+ const configured=collection?.ui?.default_chart_scope;
+ if(scopeModes.includes(configured))return configured;
+ return collection.id==='gdhour-2020-2026'?'episode':'cumulative';
+}
 const episodeLabel=()=>collection?.ui?.episode_label||'Broadcast';
 let pilot={},currentPlaybackId=null,recording=null,recordingChoices=[],trackIndex=0,playerGeneration=0,playerOpen=false;
 const fmt=n=>Number(n).toLocaleString();
@@ -334,7 +339,7 @@ function setupEpisodes(){
   group.append(new Option(['#'+event.program_number,event.date,event.host,episodeSizes.get(event.id)+' selections'].filter(Boolean).join(' · '),event.id));
  }
 }
-function jumpEpisode(id){stopReplay();filter=null;const n=episodeStarts.get(id);if(n)jumpTo(n)}
+function jumpEpisode(id){const n=episodeStarts.get(id);if(!n)return;stopReplay();filter=null;scope='episode';syncScopeControls();jumpTo(n)}
 function updateEpisode(r){
  if(!chronological())return;
  $('episode').value=r.event_id;const index=episodes.findIndex(e=>e.id===r.event_id);
