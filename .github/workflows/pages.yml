@@ -1,0 +1,123 @@
+name: Deploy GD Explorer
+
+on:
+  push:
+    branches:
+      - main
+      - staging
+  workflow_dispatch:
+
+# Each deployment is a complete site: production at / and staging at /staging/.
+concurrency:
+  group: gdexplorer-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Checkout production
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: production
+          persist-credentials: false
+
+      - name: Checkout staging
+        uses: actions/checkout@v4
+        with:
+          ref: staging
+          path: staging
+          persist-credentials: false
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Assemble production and staging
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil
+
+          site = Path('_site')
+          site.mkdir()
+          for branch, target in (
+              ('production', site),
+              ('staging', site / 'staging'),
+          ):
+              source = Path(branch)
+              target.mkdir(exist_ok=True)
+
+              # Only static runtime files, never Git metadata, workflows,
+              # local acquisition inputs or review artifacts.
+              for name in ('index.html', 'LICENSE'):
+                  shutil.copy2(source / name, target / name)
+              for name in ('explore', 'countdown', 'shared'):
+                  shutil.copytree(source / name, target / name)
+              for path in source.glob('*.json'):
+                  shutil.copy2(path, target / path.name)
+
+              for name in (
+                  'collection-catalog.json', 'song-catalog.json',
+                  'concert-metadata.json', 'relisten-metadata.json',
+                  'gdhour-playback.json', 'mayer-playback.json',
+                  'mayer-commentary.json',
+                  'explore/index.html', 'countdown/index.html',
+                  'shared/collections.js',
+              ):
+                  if not (target / name).is_file():
+                      raise SystemExit(f'Missing {branch} runtime file: {name}')
+
+          # Patch only the generated staging HTML, never branch source files.
+          banner = (
+              '<div data-gd-staging="true" role="note" '
+              'style="background:#47351e;color:#ffdf9c;text-align:center;'
+              'padding:4px 8px;border-radius:4px;'
+              'font:600 12px/1.4 system-ui,sans-serif">'
+              'STAGING</div>'
+          )
+          for page in (site / 'staging').rglob('*.html'):
+              html = page.read_bytes().decode('utf-8')
+              if html.count('</head>') != 1 or html.count('<body>') != 1:
+                  raise SystemExit(f'Unexpected HTML structure: {page}')
+              if 'data-gd-staging="true"' in html or 'name="robots"' in html:
+                  raise SystemExit(f'Conflicting staging markup: {page}')
+              html = html.replace(
+                  '</head>',
+                  '<meta name="robots" content="noindex, nofollow">\n</head>',
+                  1,
+              ).replace('<body>', '<body>\n' + banner, 1)
+              page.write_bytes(html.encode('utf-8'))
+
+          # Assert that required staging entry points received both markers.
+          for name in ('index.html', 'explore/index.html', 'countdown/index.html'):
+              html = (site / 'staging' / name).read_text(encoding='utf-8')
+              if 'data-gd-staging="true"' not in html or 'noindex, nofollow' not in html:
+                  raise SystemExit(f'Missing staging markers: {name}')
+          PY
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy both environments
+        id: deployment
+        uses: actions/deploy-pages@v5
