@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GD Explorer</title>
-<link rel="stylesheet" href="countdown.css?v=7ee3986c97d6">
-<script defer src="../shared/collections.js?v=d9d710dbd5d7"></script>
-<script defer src="countdown.js?v=2930850b5f58"></script>
+<link rel="stylesheet" href="countdown.css?v=0c0c4389dce3">
+<script defer src="../shared/collections.js?v=015576198edb"></script>
+<script defer src="countdown.js?v=34f39741d8aa"></script>
 </head>
 <body>
 <header>
 <div><h1 id="heading">GD Explorer</h1><p id="subtitle">Most Popular Performances · 587 selected performances ranked by HeadyVersion fan votes · Playback powered by Relisten</p></div>
-<div class="header-actions"><label class="sr-only" for="collection">Collection</label><select id="collection"></select><a id="explore-link" href="../explore/">Explore performances ›</a><a id="crew-concert-link" href="../explore/?collection=morning-crew&amp;view=concerts" hidden>Concert votes ›</a></div>
+<div class="header-actions"><label class="sr-only" for="collection">Collection</label><select id="collection"></select><a id="explore-link" href="../explore/">Explore performances ›</a></div>
 </header>
 <section class="controls" aria-label="Countdown controls">
 <button id="reset" type="button" title="Jump to the first performance">#587</button>
@@ -51,7 +51,7 @@
 <p id="selection-info" class="selection-info" hidden></p>
 <p id="source-context" class="source-context" hidden></p>
 <div class="metrics" id="metrics"><div id="votes-metric"><strong id="current-votes">—</strong><span id="votes-label">fan votes</span></div><div id="version-metric"><strong id="current-song-rank">—</strong><span>version rank</span></div></div>
-<div class="current-links"><a id="song-link" href="../explore/">Explore song</a><a id="show-link" href="../explore/">Explore concert</a></div>
+<div class="current-links"><a id="song-link" href="../explore/">Explore song</a><a id="show-link" href="../explore/">Explore concert</a><button id="card-song-filter" class="card-filter" type="button" hidden>Filter song</button><button id="card-show-filter" class="card-filter" type="button" hidden>Filter concert</button></div>
 </div>
 <div id="concert-poster" class="concert-poster"><span class="poster-placeholder">No poster</span></div>
 </div>
@@ -72,10 +72,10 @@
 <p id="episode-note" class="chart-note" hidden></p>
 <div class="table-scroll"><table><thead><tr><th id="order-heading">Rank</th><th id="track-heading">Song / Concert</th><th id="votes-heading">Votes</th></tr></thead><tbody id="recent"></tbody></table></div>
 </section>
-<section class="panel artist-panel"><h2 id="songs-heading">Performances by song</h2><div class="chart-scroll" id="songs"></div></section>
+<section class="panel artist-panel"><h2 id="songs-heading">Performances by song</h2><div class="chart-scroll" id="songs"></div><button class="crew-chart-more" id="songs-more" type="button" aria-controls="songs" aria-expanded="false" hidden>See more</button></section>
 <section class="panel year-panel"><h2 id="years-heading">Performances by year</h2><div class="year-scroll"><div id="years" class="year-chart"></div></div><p class="chart-note" id="years-note">Selected performances only</p></section>
-<section class="panel song-panel" id="song-chart-panel"><h2 id="concerts-heading">Performances by concert</h2><div class="chart-scroll" id="concerts"></div></section>
-<section class="panel availability-panel"><h2 id="venues-heading">Performances by venue</h2><div class="chart-scroll" id="venues"></div></section>
+<section class="panel song-panel" id="song-chart-panel"><h2 id="concerts-heading">Performances by concert</h2><div class="chart-scroll" id="concerts"></div><button class="crew-chart-more" id="concerts-more" type="button" aria-controls="concerts" aria-expanded="false" hidden>See more</button></section>
+<section class="panel availability-panel"><h2 id="venues-heading">Performances by venue</h2><div class="chart-scroll" id="venues"></div><button class="crew-chart-more" id="venues-more" type="button" aria-controls="venues" aria-expanded="false" hidden>See more</button></section>
 </main>
 
 </body>
