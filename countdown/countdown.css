@@ -166,6 +166,11 @@ td:last-child{color:var(--gold)}
 .episode-controls{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.35rem .65rem;font-size:.78rem;color:var(--muted)}
 .episode-controls select{font:inherit;background:#142030;border:1px solid #45607a;color:inherit;border-radius:5px;padding:.25rem .4rem;min-height:29px}
 .episode-controls button{font-size:.75rem;min-height:30px}
+.scope-switch{display:inline-flex;align-items:stretch;gap:2px;padding:2px;border:1px solid #45607a;border-radius:7px;background:#142030;max-width:100%}
+.scope-switch button{border-color:transparent;min-height:30px;padding:.2rem .55rem;flex:1}
+.scope-switch button[aria-pressed="true"]{background:var(--accent);color:#142030;font-weight:700;border-color:var(--accent)}
+@media(max-width:580px){.scope-switch{flex:1 1 100%}.scope-switch button{min-height:37px;padding-inline:.25rem}}
+
 #episode{max-width:24rem;min-width:10rem}
 #episode-position{flex:1;min-width:9rem}
 .artist{font-size:.8rem;font-weight:650;color:var(--gold)}

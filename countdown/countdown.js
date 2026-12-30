@@ -7,6 +7,11 @@ let crewTimeline=null,crewActive='',crewDayActive='',crewLoadGeneration=0,crewLo
 const crewExpandedCharts=new Set();
 const totalFrames=()=>morning()?(crewTimeline?.days.length||1):catalog.length;
 let scope='cumulative',episodeQueue=null,metadataReady=false,metadataFailed=false;
+const scopeModes=['episode','year','cumulative'];
+function syncScopeControls(){
+ for(const mode of scopeModes)$('scope-'+mode).setAttribute('aria-pressed',String(scope===mode));
+}
+
 const morning=()=>GDCollections.morningCrew?.(collection)===true;
 const chronological=()=>collection?.kind==='chronological';
 const defaultScope=()=>chronological()&&['year','episode'].includes(collection?.ui?.default_chart_scope)?collection.ui.default_chart_scope:'cumulative';
@@ -35,7 +40,7 @@ function setCrewFilter(next,selectedEntry=''){
  if(!next)crewDayActive='';
  render();$('recent').closest('.table-scroll').scrollTop=0;if(selectedEntry&&crewActive===selectedEntry)scrollPlaylistRow(selectedEntry);
 }
-function setFilter(key,value){if(morning()){setCrewFilter(filter?.key===key&&filter.value===value?null:{key,value});return}if(cumulativeEpisodeCharts()){stopReplay();if(episodeQueue){stopEpisode();closePlayer()}scope='cumulative';$('chart-scope').value=scope;}filter=filter&&filter.key===key&&filter.value===value?null:{key,value};render()}
+function setFilter(key,value){if(morning()){setCrewFilter(filter?.key===key&&filter.value===value?null:{key,value});return}if(cumulativeEpisodeCharts()){stopReplay();if(episodeQueue){stopEpisode();closePlayer()}scope='cumulative';syncScopeControls();}filter=filter&&filter.key===key&&filter.value===value?null:{key,value};render()}
 function bars(id,key,rows){
  const all=aggregate(morning()?rows.filter(r=>r[key]!=null&&r[key]!==''):rows,key);
  const eligible=morning()?all.filter(d=>d.count>=2):all;
@@ -530,7 +535,7 @@ function activateCollection(id,requested,requestedScope,requestedDay){
  document.documentElement.classList.toggle('morning-crew',morning());
  document.documentElement.classList.toggle('mayer-countdown',isMayer());
  catalog=GDCollections.rows(model,collection);
- scope=chronological()&&['cumulative','year','episode'].includes(requestedScope)?requestedScope:defaultScope();$('chart-scope').value=scope;
+ scope=chronological()&&['cumulative','year','episode'].includes(requestedScope)?requestedScope:defaultScope();syncScopeControls();
  document.documentElement.classList.toggle('chronological',chronological());
  if(collection.reveal_direction==='reverse')catalog.reverse();
  GDCollections.populate($('collection'),model,collection);
@@ -578,7 +583,7 @@ async function init(){
  activateCollection(chosen.id,requestedPosition(chosen,p),p.get('scope'),{day:p.get('day'),post:p.get('post')});
  $('collection').onchange=e=>activateCollection(e.target.value);
  $('episode').onchange=e=>jumpEpisode(e.target.value);
- $('chart-scope').onchange=e=>{stopReplay();if(episodeQueue){stopEpisode();closePlayer()}scope=e.target.value;filter=null;render()};
+ for(const mode of scopeModes)$('scope-'+mode).onclick=()=>{if(scope===mode)return;stopReplay();if(episodeQueue){stopEpisode();closePlayer()}scope=mode;syncScopeControls();filter=null;render()};
  $('previous-episode').onclick=()=>{const i=episodes.findIndex(e=>e.id===$('episode').value);if(i>0)jumpEpisode(episodes[i-1].id)};
  $('next-episode').onclick=()=>{const i=episodes.findIndex(e=>e.id===$('episode').value);if(i<episodes.length-1)jumpEpisode(episodes[i+1].id)};
  $('frame').oninput=e=>{stopReplay();jumpTo(Number(e.target.value),false,true)};$('frame').onchange=flushPosterRequest;$('prev').onclick=()=>{stopReplay();jumpTo(frame-1)};$('next').onclick=()=>{stopReplay();jumpTo(frame+1)};

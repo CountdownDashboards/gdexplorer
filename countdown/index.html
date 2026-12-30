@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GD Explorer</title>
-<link rel="stylesheet" href="countdown.css?v=0c0c4389dce3">
+<link rel="stylesheet" href="countdown.css?v=1304a30bb8b7">
 <script defer src="../shared/collections.js?v=015576198edb"></script>
-<script defer src="countdown.js?v=34f39741d8aa"></script>
+<script defer src="countdown.js?v=f5ffae502fb7"></script>
 </head>
 <body>
 <header>
@@ -28,7 +28,11 @@
 <label id="episode-label" for="episode">Broadcast</label><select id="episode"></select>
 <button id="next-episode" type="button" aria-label="Next broadcast">Episode ›</button>
 <span id="episode-position"></span>
-<label for="chart-scope">View</label><select id="chart-scope"><option value="cumulative">Cumulative</option><option value="year">Broadcast year</option><option value="episode">Episode</option></select>
+<div id="chart-scope" class="scope-switch" role="group" aria-label="View">
+<button id="scope-episode" type="button" aria-pressed="false">Episode</button>
+<button id="scope-year" type="button" aria-pressed="false">Broadcast year</button>
+<button id="scope-cumulative" type="button" aria-pressed="true">Cumulative</button>
+</div>
 <label for="replay-speed" class="speed-label">Replay speed</label><select id="replay-speed"><option value="1">1×</option><option value="5">5×</option><option value="20">20×</option></select>
 </section>
 <p id="scope-note" class="scope-note" hidden></p>
