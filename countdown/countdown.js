@@ -137,8 +137,7 @@ function recent(rows){
  const episodeRows=isEpisode?catalog.filter(x=>x.event_id===active.event_id):[];
  const playable=episodeRows.filter(x=>playableRecording(pilot[x.id])).length;
  $('play-episode').hidden=!isEpisode;
- $('play-episode').disabled=!episodeQueue&&(!metadataReady||!playable);
- $('play-episode').textContent=episodeQueue?'■ Stop':'▶ Play tracks';
+ updateBroadcastPlayButton(playable);
  $('episode-note').hidden=!isEpisode;
  $('episode-note').textContent=(metadataReady?playable+' of '+episodeRows.length+' matched':metadataFailed?'Recording metadata unavailable':'Loading recording metadata…')+' · Relisten recordings, not broadcast audio';
  if(!displayed.length){const tr=node('tr'),td=node('td','empty','No selections for this filter.');td.colSpan=hasVotes()?3:2;tr.append(td);body.append(tr);return}
@@ -248,9 +247,16 @@ function updateCrewPlayButton(){
  b.textContent=playing?'■ Stop':metadataReady?'▶ Play '+fmt(n)+(n===1?' track':' tracks'):'▶ Play tracks';
  b.title=playing?'Stop '+(episodeQueue.filtered?'results':'date')+' playback':metadataReady?'Play '+n+' playable recommendations in posting order':'Recording metadata loading';
 }
+function updateBroadcastPlayButton(n){
+ const b=$('play-episode'),playing=!!episodeQueue;
+ if(n===undefined)n=metadataReady&&catalog.length?catalog.filter(r=>r.event_id===catalog[frame-1]?.event_id&&playableRecording(pilot[r.id])).length:0;
+ b.disabled=!playing&&(!metadataReady||!n);
+ b.textContent=playing?'■ Stop':metadataReady?'▶ Play '+fmt(n)+(n===1?' track':' tracks'):'▶ Play tracks';
+ b.title=playing?'Stop episode playback':metadataReady?'Play '+fmt(n)+' matched selections in broadcast order, starting at the first match':metadataFailed?'Recording metadata unavailable':'Recording metadata loading';
+}
 function stopEpisode(){
  episodeQueue=null;
- if(morning())updateCrewPlayButton();else $('play-episode').textContent='▶ Play tracks';
+ if(morning())updateCrewPlayButton();else if(chronological())updateBroadcastPlayButton();else $('play-episode').textContent='▶ Play tracks';
 }
 function finishEpisode(message){
  stopEpisode();closePlayer();render();playerStatus(message);

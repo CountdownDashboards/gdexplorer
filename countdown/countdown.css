@@ -181,6 +181,11 @@ td:last-child{color:var(--gold)}
 .scope-note{font-size:.74rem;color:var(--muted);margin:-.3rem .25rem 0}
 .recent-actions{display:flex;gap:.25rem;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 #play-episode{background:#254854;font-weight:650}
+.chronological .recent .panel-heading{flex-wrap:wrap;gap:.2rem .5rem}
+.chronological .recent-actions{margin-left:auto}
+.chronological #play-episode{font-size:.8rem;min-height:32px;padding:.3rem .65rem}
+.chronological #play-episode:not(:disabled){background:var(--accent);border-color:var(--accent);color:#142030}
+.chronological #play-episode:hover:not(:disabled){background:#b1e3e7}
 #episode-note{padding:0 0 .4rem;margin:0;line-height:1.2}
 .episode-current{background:#25404d}
 .episode-current .jump{color:var(--accent)}
