@@ -312,7 +312,7 @@ body{padding-bottom:calc(clamp(.85rem,3vw,2rem) + var(--player-space))}
 #crew-show-day{background:transparent}
 #crew-concert-back{margin-bottom:.6rem}
 .morning-day .layout{grid-template-columns:minmax(0,1fr);max-width:48rem;margin-top:.5rem}
-.morning-day .result-header h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;margin:-1px}
+.morning-day .result-header h2{position:static;width:auto;height:auto;overflow:visible;clip-path:none;padding:0;margin:0;font-size:1.15rem}
 .morning-day .crew-day-result summary{min-height:59px;align-items:center;padding-top:.42rem;padding-bottom:.42rem}
 .morning-day .crew-day-result .rank{grid-row:auto}
 .morning-day .crew-day-result .result-date{margin-top:.12rem}
@@ -389,3 +389,22 @@ body{padding-bottom:calc(clamp(.85rem,3vw,2rem) + var(--player-space))}
 #transport-play{display:grid;place-items:center;flex:none;min-width:44px;min-height:44px;padding:0;color:#edf2f8;background:transparent;border:0;font-size:1.2rem}
 #transport-seek{flex:1;min-width:0;min-height:44px;padding:0;accent-color:var(--accent);background:transparent;border:0}
 #transport-time{font-size:.77rem;white-space:nowrap;font-variant-numeric:tabular-nums;color:#edf2f8}
+
+/* Morning Crew: a listening-first daily playlist, with exploration below. */
+.morning-day .crew-day-actions:not(:has(button:not([hidden]))){display:none}
+.morning-day .result-header{align-items:center}
+#crew-expand-all{min-height:44px;padding:.25rem .3rem;border:0;background:transparent;color:var(--accent);font-size:.82rem;font-weight:650;white-space:nowrap}
+.morning-day #crew-play-date{width:100%;min-height:44px;margin:0 0 .55rem;font-size:.95rem;font-weight:700;background:var(--accent);border-color:var(--accent);color:#142030}
+.morning-day #crew-play-date:hover:not(:disabled){background:#b1e3e7}
+.morning-day #crew-play-date:disabled{background:#254854;color:#e9f9fa;border-color:#4c7582}
+.morning-day .crew-day-result summary{min-height:52px;grid-template-columns:.7rem minmax(0,1fr);gap:.35rem;padding:.32rem .5rem}
+.morning-day .crew-day-result.has-audio summary{padding-right:3.35rem}
+.morning-day .crew-day-result .crew-row-main{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.15rem .5rem;min-width:0}
+.morning-day .crew-day-result .result-title{font-size:.91rem;line-height:1.25;min-width:0}
+.morning-day .crew-day-result .crew-row-main > .result-date{grid-column:2;grid-row:1;margin:0;font-size:.75rem;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.morning-day .crew-day-result .crew-row-main .match-note,.morning-day .crew-day-result .crew-row-main .result-guest{grid-column:1/-1}
+.morning-day .crew-day-result .crew-row-main .result-guest{grid-row:2}
+.morning-day .crew-day-result .play-result{top:.22rem;right:.35rem;width:44px;height:44px}
+.morning-day .crew-day-result details[open] > summary .rank{transform:rotate(90deg)}
+.morning-day #crew-explore-collection{display:block;width:100%;margin:.65rem 0 .5rem;min-height:44px;font-size:.9rem;font-weight:650;color:var(--accent)}
+@media(max-width:23rem){.morning-day .crew-day-result .crew-row-main{column-gap:.25rem}.morning-day .crew-day-result .crew-row-main > .result-date{font-size:.7rem}}

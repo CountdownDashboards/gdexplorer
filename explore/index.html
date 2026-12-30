@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GD Explorer</title>
-<link rel="stylesheet" href="explorer.css?v=240aa3c9a6fa">
+<link rel="stylesheet" href="explorer.css?v=69fe2a80a24c">
 <script defer src="../shared/collections.js?v=015576198edb"></script>
 <script defer src="collection-ui.js?v=9175a29cfd61"></script>
-<script defer src="explorer.js?v=b6171a1b9b42"></script>
+<script defer src="explorer.js?v=0605ddc07dd9"></script>
 </head>
 <body>
 <header class="masthead"><div><h1>GD Explorer</h1><p id="collection-subtitle">Grateful Dead · Performance countdown</p></div><label class="collection-picker"><span class="sr-only">Collection</span><select id="collection" aria-label="Collection"></select></label></header>
@@ -39,7 +39,6 @@
     <div id="crew-calendar-days" class="crew-calendar-days"></div>
   </section>
   <div class="crew-day-actions">
-    <button id="crew-play-date" type="button" disabled>▶ Play the date</button>
     <button id="crew-search-all" class="mode-toggle" type="button" aria-controls="filter-section" aria-pressed="false" title="Search and filter the full Morning Crew collection">Search &amp; filters</button>
     <button id="crew-charts-toggle" type="button" class="chart-toggle mode-toggle" aria-controls="insights" aria-pressed="false" aria-expanded="false">Charts</button>
     <button id="crew-show-day" type="button" hidden>All recommendations on this date</button>
@@ -94,12 +93,14 @@
 </div>
 </section>
 <section class="results-panel" aria-label="Performance results">
-<div class="result-header"><div class="result-header-main"><h2 id="result-heading">Performances</h2><div id="status" role="status">Loading catalog…</div><button id="play-all-results" type="button" hidden disabled>▶ Play all</button></div><label id="result-sort" class="sort-label"><span class="sort-caption">Sort by</span><select id="sort"><option value="rank">Rank</option><option value="date">Oldest first</option><option value="newest">Newest first</option><option value="song">Song A–Z</option><option value="song_rank">Version rank</option></select></label></div>
+<div class="result-header"><div class="result-header-main"><h2 id="result-heading">Performances</h2><div id="status" role="status">Loading catalog…</div><button id="play-all-results" type="button" hidden disabled>▶ Play all</button></div><button id="crew-expand-all" type="button" aria-controls="results" aria-expanded="false" hidden>Expand all ›</button><label id="result-sort" class="sort-label"><span class="sort-caption">Sort by</span><select id="sort"><option value="rank">Rank</option><option value="date">Oldest first</option><option value="newest">Newest first</option><option value="song">Song A–Z</option><option value="song_rank">Version rank</option></select></label></div>
+<button id="crew-play-date" type="button" hidden disabled>▶ Play tracks</button>
 <p id="result-hint" class="result-hint" hidden></p>
 <div id="results" class="results"></div>
 <div id="more-results" class="more-results" hidden>
   <button id="show-more" type="button">Show 10 more</button>
 </div>
+<button id="crew-explore-collection" type="button" hidden>Explore collection ›</button>
 <div class="countdown-note" id="collection-note">Most Popular Performances · HeadyVersion fan votes · Playback powered by Relisten.</div>
 </section>
 </div>
