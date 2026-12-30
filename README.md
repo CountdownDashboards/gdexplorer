@@ -16,8 +16,8 @@ total number of times a song was played or a venue visited.
 
 ## Grateful Dead Hour — 2007–2026
 
-A chronological collection of 6,840 music selections from 1,043 broadcasts of
-David Gans’s Grateful Dead Hour, January 1, 2007 through December 21, 2026.
+A chronological collection of 6,847 music selections from 1,044 broadcasts of
+David Gans’s Grateful Dead Hour, January 1, 2007 through December 28, 2026.
 Source: [published program logs](https://gdhour-app.azurewebsites.net/).
 Repeated selections are retained so the collection reflects broadcast order,
 not popularity or concert chronology.
@@ -28,8 +28,8 @@ not popularity or concert chronology.
 - Explorer: browse episodes, songs and artists; filter by broadcast year,
   performance year, venue or concert. Play matched recordings in episode or
   filtered-result order, with optional autoplay in the Explorer.
-- 5,041 of 6,840 selections (73.7%) have matched Relisten recording metadata;
-  1,648 have no match and 151 are classified as non-concert recordings. Unmatched
+- 5,194 of 6,847 selections (75.9%) have matched Relisten recording metadata;
+  1,501 have no match and 152 are classified as non-concert recordings. Unmatched
   selections remain visible. Performance dates can differ from broadcast dates.
   When a performance date is unknown, the original program-log release or other
   recording credit is displayed instead of empty concert fields. This preserves
@@ -143,7 +143,7 @@ Weekly GD Hour builds preserve the other published collections and their playbac
 A shared song catalog groups reviewed title spellings, abbreviations and guest
 annotations across collections for search, charts and discovery. Original
 broadcast titles, individual performances and recording identities are
-retained. GD Hour now has 377 playable song choices and 5,041 matched selections.
+retained. GD Hour now has 5,194 matched selections.
 
 Explorer's song and artist pickers list playable choices; unmatched historical
 selections remain browsable. The player supports Float/Dock, drag, resize and

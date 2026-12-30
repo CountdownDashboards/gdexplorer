@@ -44492,61 +44492,79 @@
       "id": "gdh-1213-1",
       "artist": "Grateful Dead",
       "song": "HIGH HEELED SNEAKERS",
-      "date": "1967-03-17",
-      "year": 1967,
-      "venue": "Winterland, San Francisco",
+      "date": "1966-11-19",
+      "year": 1966,
+      "venue": "Fillmore Auditorium, San Francisco, CA, USA",
       "source_context": "Grateful Dead 3/17/67 Winterland, San Francisco",
-      "metadata_status": "concert_identified"
+      "metadata_status": "concert_identified",
+      "date_as_listed": "1967-03-17",
+      "venue_as_listed": "Winterland, San Francisco",
+      "date_attribution": "reviewed_catalog_attribution_historically_debated"
     },
     {
       "id": "gdh-1213-2",
       "artist": "Grateful Dead",
       "song": "PAIN IN MY HEART",
-      "date": "1967-03-17",
-      "year": 1967,
-      "venue": "Winterland, San Francisco",
+      "date": "1966-11-19",
+      "year": 1966,
+      "venue": "Fillmore Auditorium, San Francisco, CA, USA",
       "source_context": "Grateful Dead 3/17/67 Winterland, San Francisco",
-      "metadata_status": "concert_identified"
+      "metadata_status": "concert_identified",
+      "date_as_listed": "1967-03-17",
+      "venue_as_listed": "Winterland, San Francisco",
+      "date_attribution": "reviewed_catalog_attribution_historically_debated"
     },
     {
       "id": "gdh-1213-3",
       "artist": "Grateful Dead",
       "song": "COLD RAIN AND SNOW",
-      "date": "1967-03-17",
-      "year": 1967,
-      "venue": "Winterland, San Francisco",
+      "date": "1966-11-19",
+      "year": 1966,
+      "venue": "Fillmore Auditorium, San Francisco, CA, USA",
       "source_context": "Grateful Dead 3/17/67 Winterland, San Francisco",
-      "metadata_status": "concert_identified"
+      "metadata_status": "concert_identified",
+      "date_as_listed": "1967-03-17",
+      "venue_as_listed": "Winterland, San Francisco",
+      "date_attribution": "reviewed_catalog_attribution_historically_debated"
     },
     {
       "id": "gdh-1213-4",
       "artist": "Grateful Dead",
       "song": "BEAT IT ON DOWN THE LINE",
-      "date": "1967-03-17",
-      "year": 1967,
-      "venue": "Winterland, San Francisco",
+      "date": "1966-11-19",
+      "year": 1966,
+      "venue": "Fillmore Auditorium, San Francisco, CA, USA",
       "source_context": "Grateful Dead 3/17/67 Winterland, San Francisco",
-      "metadata_status": "concert_identified"
+      "metadata_status": "concert_identified",
+      "date_as_listed": "1967-03-17",
+      "venue_as_listed": "Winterland, San Francisco",
+      "date_attribution": "reviewed_catalog_attribution_historically_debated"
     },
     {
       "id": "gdh-1213-5",
       "artist": "Grateful Dead",
       "song": "CREAM PUFF WAR",
-      "date": "1967-03-17",
-      "year": 1967,
-      "venue": "Winterland, San Francisco",
+      "date": "1966-11-19",
+      "year": 1966,
+      "venue": "Fillmore Auditorium, San Francisco, CA, USA",
       "source_context": "Grateful Dead 3/17/67 Winterland, San Francisco",
-      "metadata_status": "concert_identified"
+      "metadata_status": "concert_identified",
+      "date_as_listed": "1967-03-17",
+      "venue_as_listed": "Winterland, San Francisco",
+      "date_attribution": "reviewed_catalog_attribution_historically_debated"
     },
     {
       "id": "gdh-1213-6",
       "artist": "Grateful Dead",
       "song": "THE SAME THING",
-      "date": "1967-03-17",
-      "year": 1967,
-      "venue": "Winterland, San Francisco",
+      "date": "1966-11-19",
+      "year": 1966,
+      "venue": "Fillmore Auditorium, San Francisco, CA, USA",
       "source_context": "Grateful Dead 3/17/67 Winterland, San Francisco",
-      "metadata_status": "concert_identified"
+      "metadata_status": "concert_identified",
+      "date_as_listed": "1967-03-17",
+      "venue_as_listed": "Winterland, San Francisco",
+      "date_attribution": "reviewed_catalog_attribution_historically_debated"
     },
     {
       "id": "gdh-1213-7",
@@ -82205,6 +82223,66 @@
       "date": "1974-09-10",
       "year": 1974,
       "venue": "Alexandra Palace, London"
+    },
+    {
+      "id": "gdh-1997-1",
+      "artist": "Grateful Dead",
+      "song": "THAT'S IT FOR THE OTHER ONE",
+      "date": "1968-03-17",
+      "year": 1968,
+      "venue": "Carousel Ballroom, San Francisco",
+      "source_context": "Grateful Dead 3/17/68 Carousel Ballroom, San Francisco",
+      "metadata_status": "concert_identified"
+    },
+    {
+      "id": "gdh-1997-2",
+      "artist": "Grateful Dead",
+      "song": "NEW POTATO CABOOSE",
+      "date": "1968-03-17",
+      "year": 1968,
+      "venue": "Carousel Ballroom, San Francisco",
+      "source_context": "Grateful Dead 3/17/68 Carousel Ballroom, San Francisco",
+      "metadata_status": "concert_identified"
+    },
+    {
+      "id": "gdh-1997-3",
+      "artist": "Grateful Dead",
+      "song": "CHINA CAT SUNFLOWER",
+      "date": "1968-03-17",
+      "year": 1968,
+      "venue": "Carousel Ballroom, San Francisco",
+      "source_context": "Grateful Dead 3/17/68 Carousel Ballroom, San Francisco",
+      "metadata_status": "concert_identified"
+    },
+    {
+      "id": "gdh-1997-4",
+      "artist": "Grateful Dead",
+      "song": "THE ELEVEN",
+      "date": "1968-03-17",
+      "year": 1968,
+      "venue": "Carousel Ballroom, San Francisco",
+      "source_context": "Grateful Dead 3/17/68 Carousel Ballroom, San Francisco",
+      "metadata_status": "concert_identified"
+    },
+    {
+      "id": "gdh-1997-5",
+      "artist": "Grahame Lesh and Friends",
+      "song": "WAVE TO THE WIND",
+      "date": null,
+      "year": null,
+      "venue": null,
+      "source_context": "Grahame Lesh and Friends, Volume 2 - Juno (grahamelesh.bandcamp.com)",
+      "metadata_status": "nonconcert"
+    },
+    {
+      "id": "gdh-1997-6",
+      "artist": "Don Was and the Pan-Detroit Ensemble",
+      "song": "BLUES FOR ALLAH",
+      "date": null,
+      "year": null,
+      "venue": null,
+      "source_context": "Don Was and the Pan-Detroit Ensemble, Live Dispatch Vol 1: Blues For Allah '26 (Verve)",
+      "metadata_status": "release_or_other_unresolved"
     }
   ],
   "collections": [
@@ -86922,7 +87000,7 @@
     {
       "id": "gdhour-2020-2026",
       "title": "Grateful Dead Hour (2007–2026)",
-      "description": "David Gans · 1043 broadcasts in broadcast order · Independent collection of published program selections",
+      "description": "David Gans · 1044 broadcasts in broadcast order · Independent collection of published program selections",
       "kind": "chronological",
       "order_label": "Broadcast order",
       "reveal_direction": "forward",
@@ -97501,6 +97579,14 @@
           "date": "2026-12-21",
           "source_url": "https://gdhour-app.azurewebsites.net/",
           "title": "Grateful Dead Hour #1996"
+        },
+        {
+          "id": "gdh-1997",
+          "program_number": 1997,
+          "date": "2026-12-28",
+          "source_url": "https://gdhour-app.azurewebsites.net/programs/3757",
+          "title": "Grateful Dead Hour #1997",
+          "source_text_sha256": "428156e37732887acda5f9f549c684663be70373fa345862d91ca8cfe3926845"
         }
       ],
       "entries": [
@@ -97753,7 +97839,7 @@
           "source_context": "Grateful Dead 11/14/73 San Diego Sports Arena",
           "part": 1,
           "sequence_in_program": 2,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-957-3",
@@ -97833,7 +97919,7 @@
           "source_context": "Grateful Dead 11/14/73 San Diego Sports Arena",
           "part": 1,
           "sequence_in_program": 2,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-958-3",
@@ -98063,7 +98149,7 @@
           "source_context": "Grateful Dead 12/31/90 Oakland Coliseum Arena",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-962-2",
@@ -98173,7 +98259,7 @@
           "source_context": "Grateful Dead 12/31/90 Oakland Coliseum Arena",
           "part": 1,
           "sequence_in_program": 3,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-964-4",
@@ -98283,7 +98369,7 @@
           "source_context": "Grateful Dead 1/2/72 Winterland, San Francisco",
           "part": 1,
           "sequence_in_program": 2,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-966-3",
@@ -98303,7 +98389,7 @@
           "source_context": "Grateful Dead 1/2/72 Winterland, San Francisco",
           "part": 1,
           "sequence_in_program": 4,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-966-5",
@@ -98643,7 +98729,7 @@
           "source_context": "Grateful Dead 9/19/90 Madison Square Garden, New York City",
           "part": 1,
           "sequence_in_program": 3,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-971-4",
@@ -98693,7 +98779,7 @@
           "source_context": "Grateful Dead 9/19/90 Madison Square Garden, New York City",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-972-2",
@@ -99583,7 +99669,7 @@
           "source_context": "Grateful Dead 6/20/87 Greek Theater, Berkeley CA",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-985-2",
@@ -99813,7 +99899,7 @@
           "source_context": "Grateful Dead 3/9/81 Madison Square Garden, New York City",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-988-2",
@@ -100073,7 +100159,7 @@
           "source_context": "Grateful Dead 5/1/70 Alfred College, Alfred NY",
           "part": 1,
           "sequence_in_program": 8,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-991-9",
@@ -100123,7 +100209,7 @@
           "source_context": "Grateful Dead 5/1/70 Alfred College, Alfred NY",
           "part": 1,
           "sequence_in_program": 2,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-992-3",
@@ -100876,7 +100962,7 @@
           "source_context": "Grateful Dead 6/30/74  Civic Center Arena, Springfield MA",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1003-2",
@@ -100896,7 +100982,7 @@
           "source_context": "Grateful Dead 6/30/74  Civic Center Arena, Springfield MA",
           "part": 1,
           "sequence_in_program": 3,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1003-4",
@@ -100906,7 +100992,7 @@
           "source_context": "Grateful Dead 6/30/74  Civic Center Arena, Springfield MA",
           "part": 2,
           "sequence_in_program": 4,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1004-1",
@@ -101336,7 +101422,7 @@
           "source_context": "Grateful Dead 4/21/86 Berkeley Community Theater",
           "part": 2,
           "sequence_in_program": 6,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1009-7",
@@ -101546,7 +101632,7 @@
           "source_context": "Grateful Dead 7/16/66 Fillmore Auditorium, San Francisco",
           "part": 2,
           "sequence_in_program": 5,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1012-6",
@@ -102398,7 +102484,7 @@
           "source_context": "Ratdog 4/3/08 Beacon Theater, New York NY",
           "part": 2,
           "sequence_in_program": 6,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1026-1",
@@ -102882,7 +102968,7 @@
           "source_context": "Grateful Dead 2/26/77 Swing Auditorium, San Bernardino CA",
           "part": 1,
           "sequence_in_program": 3,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1033-4",
@@ -102903,7 +102989,7 @@
           "source_context": "Grateful Dead 2/26/77 Swing Auditorium, San Bernardino CA",
           "part": 1,
           "sequence_in_program": 5,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1033-6",
@@ -103134,7 +103220,7 @@
           "source_context": "Grateful Dead 6/20/91 Pine Knob, Clarkston MI",
           "part": 1,
           "sequence_in_program": 3,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1036-4",
@@ -103234,7 +103320,7 @@
           "source_context": "Grateful Dead 6/20/91 Pine Knob Music Theater, Clarkston MI",
           "part": 2,
           "sequence_in_program": 2,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1038-3",
@@ -103514,7 +103600,7 @@
           "source_context": "Grateful Dead 12/31/69 Boston Tea Party",
           "part": 2,
           "sequence_in_program": 4,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1042-5",
@@ -103554,7 +103640,7 @@
           "source_context": "Grateful Dead 12/31/69 Boston Tea Party",
           "part": 1,
           "sequence_in_program": 2,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1043-3",
@@ -103634,7 +103720,7 @@
           "source_context": "Grateful Dead 12/31/69 Boston Tea Party",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1044-2",
@@ -104104,7 +104190,7 @@
           "source_context": "Grateful Dead 6/26/76 Auditorium Theater, Chicago",
           "part": 2,
           "sequence_in_program": 5,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1051-6",
@@ -104134,7 +104220,7 @@
           "source_context": "Grateful Dead 6/26/76 Auditorium Theater, Chicago",
           "part": 2,
           "sequence_in_program": 8,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1052-1",
@@ -105616,7 +105702,7 @@
           "source_context": "Grateful Dead 5/27/93 Cal Expo, Sacramento CA",
           "part": 1,
           "sequence_in_program": 2,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1074-3",
@@ -105636,7 +105722,7 @@
           "source_context": "Grateful Dead 5/27/93 Cal Expo, Sacramento CA",
           "part": 1,
           "sequence_in_program": 4,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1074-5",
@@ -106296,7 +106382,7 @@
           "source_context": "Grateful Dead 7/19/74 Selland Arena, Fresno CA",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1085-2",
@@ -106306,7 +106392,7 @@
           "source_context": "Grateful Dead 7/19/74 Selland Arena, Fresno CA",
           "part": 1,
           "sequence_in_program": 2,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1085-3",
@@ -106326,7 +106412,7 @@
           "source_context": "Grateful Dead 7/19/74 Selland Arena, Fresno CA",
           "part": 1,
           "sequence_in_program": 4,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1085-5",
@@ -106858,7 +106944,7 @@
           "source_context": "Grateful Dead 4/25/71 Fillmore East, New York City",
           "part": 2,
           "sequence_in_program": 3,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1095-4",
@@ -106878,7 +106964,7 @@
           "source_context": "Grateful Dead 4/25/71 Fillmore East, New York City",
           "part": 2,
           "sequence_in_program": 5,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1095-6",
@@ -106908,7 +106994,7 @@
           "source_context": "David Nelson Band 6/20/09 Nelson Family Vineyard, Ukiah CA",
           "part": 2,
           "sequence_in_program": 2,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1096-3",
@@ -106928,7 +107014,7 @@
           "source_context": "David Nelson Band 6/20/09 Nelson Family Vineyard, Ukiah CA",
           "part": 2,
           "sequence_in_program": 4,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1096-5",
@@ -107128,7 +107214,7 @@
           "source_context": "Bob Weir and Ratdog 9/2/09 House of Blues, Las Vegas NV",
           "part": 1,
           "sequence_in_program": 2,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1100-3",
@@ -107138,7 +107224,7 @@
           "source_context": "Bob Weir and Ratdog 9/2/09 House of Blues, Las Vegas NV",
           "part": 2,
           "sequence_in_program": 3,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1100-4",
@@ -107158,7 +107244,7 @@
           "source_context": "Bob Weir and Ratdog 9/2/09 House of Blues, Las Vegas NV",
           "part": 2,
           "sequence_in_program": 5,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1100-6",
@@ -107649,7 +107735,7 @@
           "source_context": "Grateful Dead 9/10/91 Madison Square Garden, New York City",
           "part": 2,
           "sequence_in_program": 5,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1108-6",
@@ -107689,7 +107775,7 @@
           "source_context": "Grateful Dead 9/10/91 Madison Square Garden, New York City",
           "part": 1,
           "sequence_in_program": 3,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1109-4",
@@ -108369,7 +108455,7 @@
           "source_context": "David Nelson Band 1/29/10 Akebono Theater, Pahoa HI",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1119-2",
@@ -108489,7 +108575,7 @@
           "source_context": "Grateful Dead 9/27/76 War Memorial, Rochester NY",
           "part": 2,
           "sequence_in_program": 5,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1120-6",
@@ -108569,7 +108655,7 @@
           "source_context": "Grateful Dead 9/27/76 War Memorial, Rochester NY",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1122-2",
@@ -109393,7 +109479,7 @@
           "source_context": "Grateful Dead 11/15/72 Music Hall, Oklahoma City",
           "part": 2,
           "sequence_in_program": 5,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1135-6",
@@ -109413,7 +109499,7 @@
           "source_context": "Grateful Dead 11/15/72 Music Hall, Oklahoma City",
           "part": 2,
           "sequence_in_program": 7,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1135-8",
@@ -110073,7 +110159,7 @@
           "source_context": "Grateful Dead 12/31/81 Oakland Auditorium",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1146-2",
@@ -110093,7 +110179,7 @@
           "source_context": "Grateful Dead 12/31/81 Oakland Auditorium",
           "part": 1,
           "sequence_in_program": 3,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1146-4",
@@ -110453,7 +110539,7 @@
           "source_context": "Grateful Dead 3/25/91 Knickerbocker Arena, Albany NY",
           "part": 2,
           "sequence_in_program": 8,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1152-1",
@@ -110583,7 +110669,7 @@
           "source_context": "Grateful Dead 3/25/91 Knickerbocker Arena, Albany NY",
           "part": 2,
           "sequence_in_program": 8,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1153-9",
@@ -110803,7 +110889,7 @@
           "source_context": "Grateful Dead 12/4/71 Felt Forum, New York City",
           "part": 1,
           "sequence_in_program": 3,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1156-4",
@@ -111035,7 +111121,7 @@
           "source_context": "Grateful Dead, Road Trips vol 4 no 1 (5/24/69)",
           "part": 2,
           "sequence_in_program": 6,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1159-7",
@@ -111429,7 +111515,7 @@
           "source_context": "Grateful Dead 8/6/74 Roosevelt Stadium, Jersey City NJ",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1166-2",
@@ -111449,7 +111535,7 @@
           "source_context": "Grateful Dead 8/6/74 Roosevelt Stadium, Jersey City NJ",
           "part": 1,
           "sequence_in_program": 3,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1166-4",
@@ -111869,7 +111955,7 @@
           "source_context": "Rhythm Devils (w/ George Porter Jr. and Steve Kimock) 1/8/11 Jam Cruise",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1173-2",
@@ -112220,7 +112306,7 @@
           "source_context": "Furthur 3/13/11 Best Buy Theater, New York City",
           "part": 2,
           "sequence_in_program": 3,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1179-4",
@@ -112240,7 +112326,7 @@
           "source_context": "Furthur 3/13/11 Best Buy Theater, New York City",
           "part": 2,
           "sequence_in_program": 5,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1179-6",
@@ -112260,7 +112346,7 @@
           "source_context": "Furthur 3/13/11 Best Buy Theater, New York City",
           "part": 2,
           "sequence_in_program": 7,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1179-8",
@@ -112280,7 +112366,7 @@
           "source_context": "Grateful Dead, Road Trips vol 4 no 3 (11/21/73)",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1180-2",
@@ -112290,7 +112376,7 @@
           "source_context": "Grateful Dead, Road Trips vol 4 no 3 (11/21/73)",
           "part": 1,
           "sequence_in_program": 2,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1180-3",
@@ -113332,7 +113418,7 @@
           "source_context": "Grateful Dead 6/30/85 Merriweather Post Pavilion, Columbia MD",
           "part": 2,
           "sequence_in_program": 5,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1194-6",
@@ -114045,7 +114131,7 @@
           "source_context": "Grateful Dead 10/16/81 Melkweg, Amsterdam",
           "part": 2,
           "sequence_in_program": 8,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1206-1",
@@ -114326,7 +114412,7 @@
           "source_context": "David Nelson Band 11/11/11 Palm Ballroom, San Rafael CA",
           "part": 1,
           "sequence_in_program": 5,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1210-6",
@@ -114497,7 +114583,7 @@
           "source_context": "Grateful Dead 3/17/67 Winterland, San Francisco",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1213-2",
@@ -114507,7 +114593,7 @@
           "source_context": "Grateful Dead 3/17/67 Winterland, San Francisco",
           "part": 1,
           "sequence_in_program": 2,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1213-3",
@@ -114517,7 +114603,7 @@
           "source_context": "Grateful Dead 3/17/67 Winterland, San Francisco",
           "part": 1,
           "sequence_in_program": 3,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1213-4",
@@ -114527,7 +114613,7 @@
           "source_context": "Grateful Dead 3/17/67 Winterland, San Francisco",
           "part": 1,
           "sequence_in_program": 4,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1213-5",
@@ -114537,7 +114623,7 @@
           "source_context": "Grateful Dead 3/17/67 Winterland, San Francisco",
           "part": 1,
           "sequence_in_program": 5,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1213-6",
@@ -114547,7 +114633,7 @@
           "source_context": "Grateful Dead 3/17/67 Winterland, San Francisco",
           "part": 1,
           "sequence_in_program": 6,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1213-7",
@@ -114648,7 +114734,7 @@
           "source_context": "Grateful Dead 7/17/76 Orpheum Theater, San Francisco",
           "part": 1,
           "sequence_in_program": 4,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1215-5",
@@ -115069,7 +115155,7 @@
           "source_context": "Grateful Dead 11/7/69 Fillmore West, San Francisco",
           "part": 1,
           "sequence_in_program": 6,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1221-7",
@@ -115169,7 +115255,7 @@
           "source_context": "Grateful Dead 11/7/69 Fillmore Auditorium, San Francisco",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1223-2",
@@ -115189,7 +115275,7 @@
           "source_context": "Grateful Dead 11/7/69 Fillmore Auditorium, San Francisco",
           "part": 1,
           "sequence_in_program": 3,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1223-4",
@@ -115209,7 +115295,7 @@
           "source_context": "David Nelson Band 2/17/12 142 Throckmorton Theater, Mill Valley CA",
           "part": 2,
           "sequence_in_program": 5,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1223-6",
@@ -117142,7 +117228,7 @@
           "source_context": "Grateful Dead 9/18/87 Madison Square Garden, New York City",
           "part": 1,
           "sequence_in_program": 6,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1252-7",
@@ -117162,7 +117248,7 @@
           "source_context": "Grateful Dead 9/18/87 Madison Square Garden, New York City",
           "part": 1,
           "sequence_in_program": 8,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1252-9",
@@ -118462,7 +118548,7 @@
           "source_context": "Grateful Dead 9/29/93 Boston Garden",
           "part": 2,
           "sequence_in_program": 6,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1275-1",
@@ -118472,7 +118558,7 @@
           "source_context": "Grateful Dead 2/8/70 Fillmore West, San Francisco",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1275-2",
@@ -118492,7 +118578,7 @@
           "source_context": "Grateful Dead 2/8/70 Fillmore West, San Francisco",
           "part": 1,
           "sequence_in_program": 3,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1275-4",
@@ -118562,7 +118648,7 @@
           "source_context": "Grateful Dead 9/11/73 William and Mary Hall, Williamsburg VA",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1277-2",
@@ -118572,7 +118658,7 @@
           "source_context": "Grateful Dead 9/11/73 William and Mary Hall, Williamsburg VA",
           "part": 1,
           "sequence_in_program": 2,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1277-3",
@@ -119132,7 +119218,7 @@
           "source_context": "Grateful Dead, Concertgebouw - Amsterdam, Holland 5/10/72",
           "part": 2,
           "sequence_in_program": 5,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1286-6",
@@ -119152,7 +119238,7 @@
           "source_context": "Grateful Dead, Concertgebouw - Amsterdam, Holland 5/10/72",
           "part": 2,
           "sequence_in_program": 7,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1287-1",
@@ -120066,7 +120152,7 @@
           "source_context": "Furthur 7/14/2013 Cooperstown NY",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1300-2",
@@ -120086,7 +120172,7 @@
           "source_context": "Furthur 7/14/2013 Cooperstown NY",
           "part": 1,
           "sequence_in_program": 3,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1300-4",
@@ -120338,7 +120424,7 @@
           "source_context": "Grateful Dead 4/23/69 The Ark, Boston MA",
           "part": 1,
           "sequence_in_program": 3,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1304-4",
@@ -120358,7 +120444,7 @@
           "source_context": "Grateful Dead 4/23/69 The Ark, Boston MA",
           "part": 1,
           "sequence_in_program": 5,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1304-6",
@@ -120399,7 +120485,7 @@
           "source_context": "Grateful Dead 4/23/69 The Ark, Boston MA",
           "part": 1,
           "sequence_in_program": 2,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1305-3",
@@ -121040,7 +121126,7 @@
           "source_context": "Grateful Dead 3/23/75 Kezar Stadium, San Francisco",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1314-2",
@@ -121080,7 +121166,7 @@
           "source_context": "Grateful Dead 3/23/75 Kezar Stadium, San Francisco",
           "part": 1,
           "sequence_in_program": 5,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1314-6",
@@ -121600,7 +121686,7 @@
           "source_context": "Grateful Dead 2/28/81 Uptown Theatre, Chicago IL",
           "part": 2,
           "sequence_in_program": 8,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1322-1",
@@ -122830,7 +122916,7 @@
           "source_context": "Grateful Dead 2/8/86 Henry J Kaiser Convention Center, Oakland CA",
           "part": 1,
           "sequence_in_program": 3,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1339-4",
@@ -123060,7 +123146,7 @@
           "source_context": "Grateful Dead 12/17/92 Oakland Coliseum Arena",
           "part": 2,
           "sequence_in_program": 5,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1342-6",
@@ -123080,7 +123166,7 @@
           "source_context": "Grateful Dead 12/17/92 Oakland Coliseum Arena",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1343-2",
@@ -123760,7 +123846,7 @@
           "source_context": "Jerry Garcia Band, GarciaLive vol 4 (3/22/78)",
           "part": 2,
           "sequence_in_program": 5,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1353-1",
@@ -124233,7 +124319,7 @@
           "source_context": "Jerry Garcia Band, GarciaLive vol 5 (12/31/75)",
           "part": 2,
           "sequence_in_program": 4,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1362-5",
@@ -125204,7 +125290,7 @@
           "source_context": "Grateful Dead 12/5/71 Felt Forum, New York NY",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1375-2",
@@ -125224,7 +125310,7 @@
           "source_context": "Grateful Dead 12/5/71 Felt Forum, New York NY",
           "part": 1,
           "sequence_in_program": 3,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1375-4",
@@ -125624,7 +125710,7 @@
           "source_context": "Grateful Dead 1/11/78 Shrine Auditorium, Los Angeles CA",
           "part": 2,
           "sequence_in_program": 7,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1380-8",
@@ -126494,7 +126580,7 @@
           "source_context": "Grateful Dead 3/1/70 Family Dog on the Great Highway, San Francisco CA",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1394-2",
@@ -126554,7 +126640,7 @@
           "source_context": "Grateful Dead 3/1/70 Family Dog on the Great Highway, San Francisco CA",
           "part": 1,
           "sequence_in_program": 2,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1395-3",
@@ -127097,7 +127183,7 @@
           "source_context": "Grateful Dead 6/5/93 Giants Stadium, East Rutherford NJ",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1404-2",
@@ -127117,7 +127203,7 @@
           "source_context": "Grateful Dead 6/5/93 Giants Stadium, East Rutherford NJ",
           "part": 1,
           "sequence_in_program": 3,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1404-4",
@@ -127718,7 +127804,7 @@
           "source_context": "Grateful Dead 9/19/90 Madison Square Garden, New York",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1414-2",
@@ -131000,7 +131086,7 @@
           "source_context": "Grateful Dead 7/11/69 New York State Pavilion, Queens NY",
           "part": 1,
           "sequence_in_program": 2,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1466-3",
@@ -131340,7 +131426,7 @@
           "source_context": "Grateful Dead 4/16/84 War Memorial Auditorium, Rochester NY",
           "part": 2,
           "sequence_in_program": 6,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1471-7",
@@ -132341,7 +132427,7 @@
           "source_context": "Grateful Dead 4/17/71 Dillon Gym, Princeton University",
           "part": 2,
           "sequence_in_program": 7,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1486-8",
@@ -133425,7 +133511,7 @@
           "source_context": "Dead & Company 6/30/17 Wrigley Field, Chicago",
           "part": 1,
           "sequence_in_program": 2,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1504-3",
@@ -133686,7 +133772,7 @@
           "source_context": "Grateful Dead, Dave's Picks vol 23 (1/22/78) (Rhino)",
           "part": 1,
           "sequence_in_program": 3,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1508-4",
@@ -134046,7 +134132,7 @@
           "source_context": "Grateful Dead 7/25/72 Paramount Theater, Portland OR",
           "part": 2,
           "sequence_in_program": 4,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1513-5",
@@ -134066,7 +134152,7 @@
           "source_context": "Grateful Dead 7/25/72 Paramount Theater, Portland OR",
           "part": 2,
           "sequence_in_program": 6,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1514-1",
@@ -134086,7 +134172,7 @@
           "source_context": "Dead & Company 6/1/17 Hollywood Bowl, Los Angeles CA",
           "part": 1,
           "sequence_in_program": 2,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1514-3",
@@ -134166,7 +134252,7 @@
           "source_context": "Grateful Dead 8/15/71 Berkeley Community Theater",
           "part": 2,
           "sequence_in_program": 2,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1515-3",
@@ -134266,7 +134352,7 @@
           "source_context": "Grateful Dead 8/15/71 Berkeley Community Theater",
           "part": 2,
           "sequence_in_program": 4,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1516-5",
@@ -134276,7 +134362,7 @@
           "source_context": "Grateful Dead 8/15/71 Berkeley Community Theater",
           "part": 2,
           "sequence_in_program": 5,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1516-6",
@@ -134296,7 +134382,7 @@
           "source_context": "Grateful Dead 8/15/71 Berkeley Community Theater",
           "part": 2,
           "sequence_in_program": 7,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1516-8",
@@ -135963,7 +136049,7 @@
           "source_context": "Grateful Dead 6/12/80 Portland Coliseum",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1543-2",
@@ -136003,7 +136089,7 @@
           "source_context": "Grateful Dead 6/12/80 Portland Coliseum",
           "part": 2,
           "sequence_in_program": 5,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1544-1",
@@ -136704,7 +136790,7 @@
           "source_context": "Dead & Company 6/1/18 BB&T Pavilion, Camden NJ",
           "part": 2,
           "sequence_in_program": 3,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1553-4",
@@ -136734,7 +136820,7 @@
           "source_context": "Dead & Company 6/1/18 BB&T Pavilion, Camden NJ",
           "part": 2,
           "sequence_in_program": 6,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1554-1",
@@ -136744,7 +136830,7 @@
           "source_context": "Dead & Company 6/6/18 Ruoff Home Mortgage Music Center, Noblesville IN",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1554-2",
@@ -136774,7 +136860,7 @@
           "source_context": "Dead & Company 6/6/18 Ruoff Home Mortgage Music Center, Noblesville IN",
           "part": 1,
           "sequence_in_program": 4,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1554-5",
@@ -136954,7 +137040,7 @@
           "source_context": "Dead & Company 6/15/18 Citi Field, New York NY",
           "part": 2,
           "sequence_in_program": 4,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1557-5",
@@ -138725,7 +138811,7 @@
           "source_context": "Dead & Company 6/30/18 Autzen Stadium, Eugene OR",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1585-2",
@@ -138745,7 +138831,7 @@
           "source_context": "Dead & Company 6/30/18 Autzen Stadium, Eugene OR",
           "part": 1,
           "sequence_in_program": 3,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1585-4",
@@ -138795,7 +138881,7 @@
           "source_context": "Bob Weir & Wolf Bros 11/8/18 Landmark Theatre, Syracuse NY",
           "part": 1,
           "sequence_in_program": 3,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1586-4",
@@ -138805,7 +138891,7 @@
           "source_context": "Bob Weir & Wolf Bros 11/8/18 Landmark Theatre, Syracuse NY",
           "part": 1,
           "sequence_in_program": 4,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1586-5",
@@ -140406,7 +140492,7 @@
           "source_context": "Dead & Company 7/5/19 Folsom Field, Boulder CO",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1611-2",
@@ -140416,7 +140502,7 @@
           "source_context": "Dead & Company 7/5/19 Folsom Field, Boulder CO",
           "part": 1,
           "sequence_in_program": 2,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1611-3",
@@ -141797,7 +141883,7 @@
           "source_context": "Grateful Dead 7/3/84 Starlight Theatre, Kansas City MO",
           "part": 1,
           "sequence_in_program": 4,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1630-5",
@@ -142067,7 +142153,7 @@
           "source_context": "Grateful Dead 2/27/90 Oakland Coliseum Arena with Michael Doucet and Beausoleil",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1635-2",
@@ -143947,7 +144033,7 @@
           "source_context": "Grateful Dead 12/7/81 Civic Center, Des Moines IA",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1664-2",
@@ -145659,7 +145745,7 @@
           "source_context": "Grateful Dead 12/1/79 Stanley Theatre, Pittsburgh PA",
           "part": 1,
           "sequence_in_program": 4,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1688-5",
@@ -147810,7 +147896,7 @@
           "source_context": "Dead & Company 8/21/21 Citizens Bank Park, Philadelphia",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1720-2",
@@ -148890,7 +148976,7 @@
           "source_context": "Grateful Dead 10/2/72 Civic Center Arena, Springfield MA",
           "part": 1,
           "sequence_in_program": 4,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1737-5",
@@ -149190,7 +149276,7 @@
           "source_context": "Grateful Dead 5/31/69 MacArthur Court, Eugene OR",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1743-2",
@@ -149550,7 +149636,7 @@
           "source_context": "Grateful Dead 1/26/68 Eagles Auditorium Seattle WA",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1749-2",
@@ -149570,7 +149656,7 @@
           "source_context": "Grateful Dead 1/26/68 Eagles Auditorium Seattle WA",
           "part": 2,
           "sequence_in_program": 3,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1749-4",
@@ -149580,7 +149666,7 @@
           "source_context": "Grateful Dead 1/26/68 Eagles Auditorium Seattle WA",
           "part": 2,
           "sequence_in_program": 4,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1749-5",
@@ -149590,7 +149676,7 @@
           "source_context": "Grateful Dead 1/26/68 Eagles Auditorium Seattle WA",
           "part": 2,
           "sequence_in_program": 5,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1749-6",
@@ -149600,7 +149686,7 @@
           "source_context": "Grateful Dead 1/26/68 Eagles Auditorium Seattle WA",
           "part": 2,
           "sequence_in_program": 6,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1750-1",
@@ -149610,7 +149696,7 @@
           "source_context": "Grateful Dead 1/26/68 Eagles Auditorium Seattle WA",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1750-2",
@@ -149620,7 +149706,7 @@
           "source_context": "Grateful Dead 1/26/68 Eagles Auditorium Seattle WA",
           "part": 1,
           "sequence_in_program": 2,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1750-3",
@@ -149630,7 +149716,7 @@
           "source_context": "Grateful Dead 1/26/68 Eagles Auditorium Seattle WA",
           "part": 1,
           "sequence_in_program": 3,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1750-4",
@@ -153013,7 +153099,7 @@
           "source_context": "Grateful Dead 12/27/80 Oakland Auditorium",
           "part": 1,
           "sequence_in_program": 5,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1803-6",
@@ -154864,7 +154950,7 @@
           "source_context": "Grateful Dead 10/12/68 Avalon Ballroom, San Francisco",
           "part": 2,
           "sequence_in_program": 4,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1834-5",
@@ -156745,7 +156831,7 @@
           "source_context": "Grateful Dead 4/22/71 Municipal Auditorium, Bangor ME",
           "part": 1,
           "sequence_in_program": 3,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1862-4",
@@ -157366,7 +157452,7 @@
           "source_context": "Grateful Dead, Dick's Picks vol. 14 (Grateful Dead)",
           "part": 2,
           "sequence_in_program": 5,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1873-1",
@@ -158356,7 +158442,7 @@
           "source_context": "Grateful Dead 10/28/72 Public Hall, Cleveland OH",
           "part": 1,
           "sequence_in_program": 1,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1888-2",
@@ -158636,7 +158722,7 @@
           "source_context": "Grateful Dead 12/1/71 Boston Music Hall",
           "part": 2,
           "sequence_in_program": 3,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1892-4",
@@ -161276,7 +161362,7 @@
           "source_context": "Grateful Dead 4/21/78 Rupp Arena, Lexington KY",
           "part": 1,
           "sequence_in_program": 2,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1930-3",
@@ -164257,7 +164343,7 @@
           "source_context": "Grateful Dead 3/31/86 Providence Civic Center",
           "part": 2,
           "sequence_in_program": 7,
-          "availability": "Not matched"
+          "availability": "Playback matched"
         },
         {
           "id": "gdh-1973-1",
@@ -165990,6 +166076,76 @@
           "part": 2,
           "sequence_in_program": 9,
           "availability": "Not matched"
+        },
+        {
+          "id": "gdh-1997-1",
+          "performance_id": "gdh-1997-1",
+          "sequence": 6841,
+          "event_id": "gdh-1997",
+          "source_context": "Grateful Dead 3/17/68 Carousel Ballroom, San Francisco",
+          "part": 1,
+          "sequence_in_program": 1,
+          "availability": "Not matched"
+        },
+        {
+          "id": "gdh-1997-2",
+          "performance_id": "gdh-1997-2",
+          "sequence": 6842,
+          "event_id": "gdh-1997",
+          "source_context": "Grateful Dead 3/17/68 Carousel Ballroom, San Francisco",
+          "part": 1,
+          "sequence_in_program": 2,
+          "availability": "Not matched"
+        },
+        {
+          "id": "gdh-1997-3",
+          "performance_id": "gdh-1997-3",
+          "sequence": 6843,
+          "event_id": "gdh-1997",
+          "source_context": "Grateful Dead 3/17/68 Carousel Ballroom, San Francisco",
+          "part": 1,
+          "sequence_in_program": 3,
+          "availability": "Not matched"
+        },
+        {
+          "id": "gdh-1997-4",
+          "performance_id": "gdh-1997-4",
+          "sequence": 6844,
+          "event_id": "gdh-1997",
+          "source_context": "Grateful Dead 3/17/68 Carousel Ballroom, San Francisco",
+          "part": 1,
+          "sequence_in_program": 4,
+          "availability": "Not matched"
+        },
+        {
+          "id": "gdh-1997-5",
+          "performance_id": "gdh-1997-5",
+          "sequence": 6845,
+          "event_id": "gdh-1997",
+          "source_context": "Grahame Lesh and Friends, Volume 2 - Juno (grahamelesh.bandcamp.com)",
+          "part": 2,
+          "sequence_in_program": 5,
+          "availability": "Non-concert recording"
+        },
+        {
+          "id": "gdh-1997-6",
+          "performance_id": "gdh-1997-6",
+          "sequence": 6846,
+          "event_id": "gdh-1997",
+          "source_context": "Don Was and the Pan-Detroit Ensemble, Live Dispatch Vol 1: Blues For Allah '26 (Verve)",
+          "part": 2,
+          "sequence_in_program": 6,
+          "availability": "Not matched"
+        },
+        {
+          "id": "gdh-1997-7",
+          "performance_id": "gdh-1751-1",
+          "sequence": 6847,
+          "event_id": "gdh-1997",
+          "source_context": "Grateful Dead, Reckoning (Rhino)",
+          "part": 2,
+          "sequence_in_program": 7,
+          "availability": "Playback matched"
         }
       ],
       "ui": {
