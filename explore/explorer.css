@@ -419,3 +419,69 @@ body{padding-bottom:calc(clamp(.85rem,3vw,2rem) + var(--player-space))}
  .morning-crew:not(.morning-day) .filters{grid-template-columns:minmax(0,1fr)}
  .morning-crew:not(.morning-day) .search-entry{grid-column:1/-1}
 }
+
+/* Listening Party: the episode is the home view, collection exploration is secondary. */
+#episode-play-slot{display:contents}
+#episode-notes-slot:empty{display:none}
+.mayer-playlist .episode-bar{display:grid;gap:.3rem;padding:0;border:0;background:transparent;max-width:48rem}
+.mayer-playlist .episode-navigation,.mayer-playlist .episode-stepper{width:100%}
+.mayer-playlist .episode-stepper{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:.4rem}
+.mayer-playlist .episode-stepper button{font-size:0;min-width:0;min-height:44px;padding:0}
+.mayer-playlist .episode-stepper #previous-episode::after{content:'‹';font-size:1.4rem}
+.mayer-playlist .episode-stepper #next-episode::after{content:'›';font-size:1.4rem}
+#mayer-episode-picker{min-height:44px;font-size:.9rem;font-weight:650;text-align:center;text-overflow:ellipsis;padding:.25rem}
+.mayer-playlist .episode-ident{text-align:center}
+.mayer-playlist .layout{grid-template-columns:minmax(0,1fr);max-width:48rem;margin-top:.5rem}
+.mayer-playlist .result-header h2{position:static;width:auto;height:auto;overflow:visible;clip-path:none;padding:0;margin:0;font-size:1.15rem}
+.mayer-playlist .status-context{display:none}
+#mayer-play-slot #play-episode{width:100%;min-height:44px;margin:0 0 .55rem;font-size:.95rem;font-weight:700;background:var(--accent);border-color:var(--accent);color:#142030}
+#mayer-play-slot #play-episode:disabled{background:#254854;border-color:#4c7582;color:#e9f9fa}
+.mayer-playlist .mayer-playlist-row summary{min-height:52px;grid-template-columns:max-content minmax(0,1fr);gap:.45rem;padding:.32rem .5rem;align-items:center}
+.mayer-playlist .mayer-playlist-row.has-audio summary{padding-right:3.35rem}
+.mayer-playlist .mayer-playlist-row .rank{display:flex;gap:.25rem;align-items:center;font-size:.8rem;min-width:1.8rem}
+.mayer-playlist .mayer-playlist-row details[open] .playlist-chevron{transform:rotate(90deg)}
+.mayer-playlist .mayer-row-main{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.15rem .4rem;min-width:0}
+.mayer-playlist .mayer-row-main .result-title{font-size:.91rem;min-width:0;line-height:1.25}
+.mayer-playlist .mayer-row-main > .result-date{grid-column:2;grid-row:1;margin:0;font-size:.75rem;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.mayer-playlist .mayer-row-main > :is(.result-guest,.match-note){grid-column:1/-1}
+.mayer-playlist .mayer-row-main > .result-guest{grid-row:2}
+.mayer-playlist .mayer-playlist-row .play-result{top:.22rem;right:.35rem;width:44px;height:44px}
+#mayer-explore-collection{width:100%;margin:.65rem 0 .5rem;min-height:44px;font-size:.9rem;font-weight:650;color:var(--accent)}
+#mayer-return-playlist{margin:0 auto 0 0;background:transparent;border-color:transparent;color:var(--accent);min-height:44px;font-weight:650;padding:.25rem .2rem}
+@media(max-width:23rem){.mayer-playlist .mayer-row-main{gap:.15rem .25rem}.mayer-playlist .mayer-row-main > .result-date{font-size:.7rem}}
+
+
+/* Listening Party collection exploration: one tools row, then the search field. */
+.mayer-explore .filter-section{margin-bottom:.65rem}
+.mayer-explore .search-panel-heading{gap:.35rem;justify-content:flex-end}
+.mayer-explore #mayer-return-playlist:hover{border-color:var(--accent)}
+@media(max-width:54.999rem){
+ .mayer-explore .search-panel-heading{flex-wrap:nowrap}
+ .mayer-explore #mayer-return-playlist{font-size:.82rem;min-width:0}
+ .mayer-explore .search-panel-heading :is(#mayer-browse-toggle,#charts-toggle,#filters-toggle){flex:none;font-size:.85rem;padding:.3rem .65rem}
+ .mayer-explore .filters{grid-template-columns:minmax(0,1fr)}
+ .mayer-explore .search-entry{grid-column:1/-1}
+ .mayer-explore .browse-tabs{margin-bottom:.4rem}
+ .mayer-explore .browse-picker{display:flex;gap:.45rem}
+}
+@media(max-width:23rem){
+ .mayer-explore #mayer-return-playlist{font-size:.76rem}
+ .mayer-explore .search-panel-heading :is(#mayer-browse-toggle,#charts-toggle,#filters-toggle){font-size:.78rem;padding:.3rem .4rem}
+}
+
+
+/* Listening Party Browse and Filters are independent drawers. */
+.mayer-explore #filters-toggle{display:block;min-height:44px;font-weight:650;padding:.3rem .65rem;background:#1a2636}
+.mayer-explore #filters-toggle[aria-expanded=true]{border-color:var(--accent);background:#254854}
+.mayer-explore .facet-pickers:not(.is-open){display:none}
+.mayer-browse-panel{grid-column:1/-1;display:grid;gap:.45rem;padding:.65rem;background:var(--panel);border:1px solid var(--line);border-radius:9px}
+.mayer-explore .mayer-browse-panel :is(.browse-tabs,.browse-picker){margin:0}
+@media(min-width:55rem){
+ .mayer-explore .facet-pickers.is-open{display:grid;grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem}
+ .mayer-explore .mayer-browse-panel .browse-picker{width:100%}
+}
+
+@media(max-width:23rem){
+ .mayer-explore .search-panel-heading{gap:.25rem}
+ .mayer-explore .search-panel-heading :is(#mayer-browse-toggle,#charts-toggle,#filters-toggle){padding:.3rem .38rem}
+}
