@@ -1,7 +1,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
-const facets = ['song','year','venue','date','artist','broadcast_year','host','day','curator'];
-const defaultLabels = {song:'All songs',year:'All years',venue:'All venues',date:'All concerts',artist:'All artists',broadcast_year:'All broadcast years',host:'All hosts',day:'All days',curator:'All curators'};
+const facets = ['episode_filter','song','year','venue','date','artist','broadcast_year','host','day','curator'];
+const defaultLabels = {episode_filter:'All episodes',song:'All songs',year:'All years',venue:'All venues',date:'All concerts',artist:'All artists',broadcast_year:'All broadcast years',host:'All hosts',day:'All days',curator:'All curators'};
 let sortNames = ['rank','date','newest','song','song_rank'];
 let model,collection,metadataGeneration=0;
 let crewRequestedPerformance='',crewRequestedConcert='',crewData=null,crewTimeline=null,crewFailed=false,crewView='performances',crewGeneration=0,crewConcertLimit=20;
@@ -17,6 +17,7 @@ const crewDailyPlaylist=()=>morning()&&crewView==='performances'&&!crewSearchAct
 const facetValues=(r,k)=>k==='curator'?(r.curator_ids||[]):k==='day'?(r.recommendation_days||[]):k==='song'&&r.component_songs?[...new Set([r.song,...r.component_songs])]:[value(r,k)];
 let browseMode='episodes',episodeId='',episodeAirDate='',episodeReturn=null,episodeQueue=null,metadataReady=false,metadataFailed=false,autoplayNext=true;
 const mayer=()=>collection?.id==='mayer-2026';
+const mayerEpisodeLabel=id=>{const e=collection?.events?.find(x=>x.id===id);return e?'#'+e.program_number+' · '+e.date:id};
 const mayerPlaylist=()=>mayer()&&episodeDetail()&&!hasActiveFilters();
 const playlistMode=()=>crewDailyPlaylist()||mayerPlaylist();
 let mayerLastAiring=null;
@@ -47,7 +48,7 @@ let queryDraft=null;
 let floatingPosition=null,playerSize=null;
 let state = {query:'',song:'',year:'',venue:'',date:'',sort:'rank'};
 const compareText = (a,b) => String(a).localeCompare(String(b),'en',{sensitivity:'base',numeric:true});
-const value = (r,k) => String(r[k]??'Unknown');
+const value = (r,k) => String(r[k==='episode_filter'?'event_id':k]??'Unknown');
 function matches(r, filters, omit='') {
   const q = canonicalArtist(filters.query.trim()).toLowerCase();
   if(q){
@@ -111,7 +112,7 @@ function selectCollection(id){
  loadCrewVotes();
  if(mayer())loadMayerCommentary();
  $('host-filter').hidden=!hostsEnabled();document.documentElement.classList.toggle('has-hosts',hostsEnabled());
- $('artist-filter').hidden=!(chronological()||morning());$('broadcast-year-filter').hidden=!chronological();
+ $('artist-filter').hidden=!(chronological()||morning());$('broadcast-year-filter').hidden=!chronological()||mayer();
  $('browse-tabs').hidden=!chronological();
  chartRowsCache=[];
  const n=morning()?'Recommendations':chronological()?'Selections':'Performances';$('artists-heading').textContent=n+' by artist';$('years-heading').textContent=n+' by '+(chronological()?'performance ':'')+'year';$('songs-heading').textContent=n+' by song';$('concerts-heading').textContent=n+(morning()?' by concert date':' by concert');$('venues-heading').textContent=n+' by venue';
@@ -143,9 +144,13 @@ function loadState() {
     episodeAirDate=episodeId&&mayer()&&episodeSequence().some(e=>e.id===episodeId&&e.air_date===p.get('airing'))?p.get('airing'):'';
     browseMode=episodeId?'episodes':['episodes','songs','artists'].includes(p.get('browse'))?p.get('browse'):state.song?'songs':state.artist?'artists':(state.date||state.venue||state.year||state.query)?'songs':'episodes';
   }
+  if(mayer()){
+    state.broadcast_year='';
+    if(!episodeId)browseMode='songs';
+  }else state.episode_filter='';
   if(mayer()&&!p.has('episode')&&!p.has('browse')&&!p.has('sort')&&!state.query&&!facets.some(k=>state[k]))defaultMayerEpisode();
   updateSortOptions();
-  state.sort=sortNames.includes(p.get('sort'))?p.get('sort'):episodeBrowser()?'broadcast_newest':defaultSort();
+  state.sort=sortNames.includes(p.get('sort'))?p.get('sort'):(episodeBrowser()||mayer()&&!episodeDetail())?'broadcast_newest':defaultSort();
   if(!chronological()&&!morning())state.artist='';
   if(!chronological())state.broadcast_year='';
   if(!hostsEnabled())state.host='';
@@ -177,13 +182,14 @@ function syncURL() {
 function refreshOptions() {
   for (const k of facets) {
     if(['day','curator'].includes(k)&&!morning())continue;
-    if((k==='artist'&&!chronological()&&!morning())||(k==='broadcast_year'&&!chronological())||(k==='host'&&!hostsEnabled()))continue;
+    if(k==='episode_filter'&&!mayer())continue;
+    if((k==='artist'&&!chronological()&&!morning())||(k==='broadcast_year'&&(!chronological()||mayer()))||(k==='host'&&!hostsEnabled()))continue;
     const control=$(k), eligible=facetSource(k).filter(r=>(!episodeDetail()||r.event_id===episodeId)&&matches(r,state,k));
     const playableFacet=!morning()&&(k==='song'||k==='artist');
     const optionRows=playableFacet?(metadataReady?eligible.filter(recordingFor):[]):k==='host'&&episodeBrowser()?[...new Map(eligible.map(r=>[r.event_id,r])).values()]:eligible;
     const options=morning()&&['song','day','curator'].includes(k)?[...optionRows.reduce((m,r)=>{for(const v of facetValues(r,k))m.set(v,(m.get(v)||0)+1);return m},new Map())].map(([label,count])=>({label,count})):counts(optionRows,k);
     if(k==='day'&&crewTimeline)for(const day of crewTimeline.days)if(!options.some(o=>o.label===day))options.push({label:day,count:0});
-    options.sort((a,b)=>k==='day'?compareText(b.label,a.label):compareText(k==='curator'?curatorLabel(a.label):a.label,k==='curator'?curatorLabel(b.label):b.label));
+    options.sort((a,b)=>k==='episode_filter'?compareText(b.label,a.label):k==='day'?compareText(b.label,a.label):compareText(k==='curator'?curatorLabel(a.label):a.label,k==='curator'?curatorLabel(b.label):b.label));
     // A historical deep link or chart pivot is allowed even when its selection
     // has zero playable recordings. Keep that current choice until cleared.
     if(state[k]&&!options.some(x=>x.label===state[k])) options.push({label:state[k],count:0,currentOnly:true});
@@ -191,7 +197,7 @@ function refreshOptions() {
     control.replaceChildren(new Option(pending?(metadataFailed?'Playback unavailable':'Checking playback…'):defaultLabels[k],''));
     for(const item of options) {
       const suffix=item.currentOnly&&playableFacet?(metadataReady?' (0 playable)':''):' ('+item.count.toLocaleString()+')';
-      control.add(new Option((k==='day'?GDCollections.crewDayLabel(item.label):k==='curator'?curatorLabel(item.label):item.label)+suffix,item.label));
+      control.add(new Option((k==='day'?GDCollections.crewDayLabel(item.label):k==='curator'?curatorLabel(item.label):k==='episode_filter'?mayerEpisodeLabel(item.label):item.label)+suffix,item.label));
     }
     control.value=state[k];
     control.disabled=k==='day'?!crewTimeline:k==='curator'?!crewNames.size:pending&&!state[k];
@@ -306,7 +312,7 @@ function renderCrewDayNav(){
 }
 function setBrowse(mode){
   explorationStack=[];reopeningEntry='';
-  browseMode=mode;episodeId='';episodeAirDate='';episodeReturn=null;clearFacets();updateSortOptions();state.sort=episodeBrowser()?'broadcast_newest':defaultSort();render();
+  browseMode=mode;episodeId='';episodeAirDate='';episodeReturn=null;clearFacets();updateSortOptions();state.sort=(episodeBrowser()||mayer()&&!episodeDetail())?'broadcast_newest':defaultSort();render();
 }
 function episodeSequence(){
   return collection.events.flatMap(e=>[{...e,air_date:e.date,is_replay:false},...(mayer()?(e.replay_dates||[]).map(d=>({...e,air_date:d,is_replay:true})):[])])
@@ -332,7 +338,7 @@ function openEpisode(id, scroll=true,origin=null,airDate=''){
   browseMode='episodes';episodeId=id;episodeAirDate=airDate;clearFacets();updateSortOptions();state.sort='sequence';render();if(scroll)$(origin?'explore-back':'episode-bar').scrollIntoView({block:'start'});
 }
 function backEpisodes(){
- const saved=episodeReturn;setBrowse('episodes');if(saved){state=saved;render()}$(mayer()?'filter-section':'browse-tabs').scrollIntoView({block:'start'})
+ const saved=episodeReturn;setBrowse(mayer()?'songs':'episodes');if(saved){state=saved;render()}$(mayer()?'filter-section':'browse-tabs').scrollIntoView({block:'start'})
 }
 function appendNoteText(host,label,text){
   if(typeof text!=='string'||!text.trim())return false;
@@ -391,17 +397,10 @@ function renderMayerPlaylistLayout(){
     if(exploring)filterHost.insertBefore(filterToggle,$('charts-toggle'));
     else filterHost.insertBefore(filterToggle,$('facet-pickers'));
   }
-  const browseTabs=$('browse-tabs'),browsePicker=$('browse-picker'),browsePanel=$('mayer-browse-panel');
-  if(exploring){
-    if(browseTabs.parentElement!==browsePanel)browsePanel.append(browseTabs,browsePicker);
-  }else if(browseTabs.parentElement===browsePanel){
-    const bar=$('episode-bar');bar.before(browseTabs,browsePicker);
-  }
-  $('mayer-browse-toggle').hidden=!exploring;
-  if(!exploring)setMayerBrowsePanel(false);
   $('search-toggle').hidden=exploring;
   if(exploring)setSearchPanel(true);
-  $('browse-tabs').hidden=!chronological()||playlist;
+  $('browse-tabs').hidden=!chronological()||mayer();
+  $('mayer-episode-filter').hidden=!exploring||episodeDetail();
   $('mayer-return-playlist').hidden=!mayer()||playlist;
   $('mayer-explore-collection').hidden=!playlist;
   $('mayer-episode-picker').hidden=!playlist;
@@ -421,18 +420,13 @@ function renderMayerPlaylistLayout(){
     picker.replaceChildren(...options);picker.value=selected.id+'|'+selected.air_date;
   }
 }
-function setMayerBrowsePanel(open){
-  $('mayer-browse-panel').hidden=!open;
-  $('mayer-browse-toggle').setAttribute('aria-expanded',String(open));
-}
 function exploreMayerCollection(){
-  setMayerBrowsePanel(false);
   if(!chartsWide){
     $('facet-pickers').classList.remove('is-open');
     for(const id of ['filters-toggle','crew-filters-toggle'])$(id).setAttribute('aria-expanded','false');
     chartOpenByView.set(chartScopeKey(),false);
   }
-  setBrowse('episodes');window.scrollTo(0,0);
+  setBrowse('songs');window.scrollTo(0,0);
 }
 function returnMayerPlaylist(){
   const selected=currentEpisodeAiring()||mayerLastAiring||episodeSequence().at(-1);
@@ -440,14 +434,14 @@ function returnMayerPlaylist(){
 }
 function renderBrowse(){
   renderMayerOpening();
-  $('browse-picker').hidden=!chronological()||episodeDetail();
+  $('browse-picker').hidden=!chronological()||episodeDetail()||mayer();
   $('episode-bar').hidden=!episodeDetail();$('back-episodes').textContent=mayer()?'All broadcasts':'All episodes';
   document.documentElement.classList.toggle('episode-detail',episodeDetail());
   document.documentElement.classList.toggle('browse-songs',chronological()&&browseMode==='songs');
   document.documentElement.classList.toggle('browse-artists',chronological()&&browseMode==='artists');
   for(const b of document.querySelectorAll('#browse-tabs button'))b.setAttribute('aria-pressed',String(b.dataset.mode===browseMode));
   document.documentElement.classList.toggle('browse-episodes',episodeBrowser());
-  if(chronological()&&!episodeDetail()){
+  if(chronological()&&!episodeDetail()&&!mayer()){
     const k=primaryFacet(), select=$('browse-value');
     $('browse-label').textContent=k==='song'?'Choose a song':k==='artist'?'Choose an artist':k==='host'?'Host':'Broadcast year';
     const options=Array.from($(k).options);
@@ -507,7 +501,7 @@ function renderChips(){
   const container=$('active-filters');container.replaceChildren();
   for(const k of ['query',...facets]){
     if(!state[k])continue;
-    const label=k==='curator'?curatorLabel(state[k]):state[k];const chip=el('button','chip',label+' ×');chip.type='button';chip.setAttribute('aria-label','Remove '+k+' filter '+label);chip.onclick=()=>{if(k==='day'){setFacet(k,'');return}state[k]='';if(k==='query')queryDraft=null;render()};container.append(chip);
+    const label=k==='curator'?curatorLabel(state[k]):k==='episode_filter'?'Episode '+mayerEpisodeLabel(state[k]):state[k];const chip=el('button','chip',label+' ×');chip.type='button';chip.setAttribute('aria-label','Remove '+k+' filter '+label);chip.onclick=()=>{if(k==='day'){setFacet(k,'');return}state[k]='';if(k==='query')queryDraft=null;render()};container.append(chip);
   }
   $('clear').disabled=!(queryDraft??state.query)&&!state.query&&!facets.some(k=>state[k]);
   const count=facets.filter(k=>state[k]).length;
@@ -1363,7 +1357,6 @@ async function init(){
     $('back-episodes').onclick=backEpisodes;
     $('mayer-explore-collection').onclick=exploreMayerCollection;
     $('mayer-return-playlist').onclick=returnMayerPlaylist;
-    $('mayer-browse-toggle').onclick=()=>setMayerBrowsePanel($('mayer-browse-panel').hidden);
     $('mayer-episode-picker').onchange=e=>{const [id,airDate]=e.target.value.split('|');openEpisode(id,false,null,airDate)};
     $('previous-episode').onclick=()=>moveEpisode(-1);
     $('next-episode').onclick=()=>moveEpisode(1);

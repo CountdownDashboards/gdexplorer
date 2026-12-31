@@ -155,7 +155,7 @@ body{padding-bottom:calc(clamp(.85rem,3vw,2rem) + var(--player-space))}
 .browse-picker{display:flex;align-items:center;gap:.55rem;margin-bottom:.55rem}
 .browse-picker label{flex:none}
 .browse-picker select{font-size:1rem;min-height:44px}
-.browse-songs label:has(> #song),.browse-artists #artist-filter{display:none}
+.browse-songs:not(.mayer-explore) label:has(> #song),.browse-artists:not(.mayer-explore) #artist-filter{display:none}
 .episode-bar{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;padding:.55rem;border:1px solid var(--line);border-radius:9px;background:var(--panel);margin-bottom:.6rem}
 .episode-bar button{font-size:.78rem;min-height:42px;padding:.3rem .45rem}
 .episode-navigation{display:flex;align-items:center;gap:.5rem}
@@ -468,30 +468,29 @@ body{padding-bottom:calc(clamp(.85rem,3vw,2rem) + var(--player-space))}
 @media(max-width:54.999rem){
  .mayer-explore .search-panel-heading{flex-wrap:nowrap}
  .mayer-explore #mayer-return-playlist{font-size:.82rem;min-width:0}
- .mayer-explore .search-panel-heading :is(#mayer-browse-toggle,#charts-toggle,#filters-toggle){flex:none;font-size:.85rem;padding:.3rem .65rem}
+ .mayer-explore .search-panel-heading :is(#charts-toggle,#filters-toggle){flex:none;font-size:.85rem;padding:.3rem .65rem}
  .mayer-explore .filters{grid-template-columns:minmax(0,1fr)}
  .mayer-explore .search-entry{grid-column:1/-1}
- .mayer-explore .browse-tabs{margin-bottom:.4rem}
- .mayer-explore .browse-picker{display:flex;gap:.45rem}
 }
 @media(max-width:23rem){
  .mayer-explore #mayer-return-playlist{font-size:.76rem}
- .mayer-explore .search-panel-heading :is(#mayer-browse-toggle,#charts-toggle,#filters-toggle){font-size:.78rem;padding:.3rem .4rem}
+ .mayer-explore .search-panel-heading :is(#charts-toggle,#filters-toggle){font-size:.78rem;padding:.3rem .4rem}
 }
 
 
-/* Listening Party Browse and Filters are independent drawers. */
+/* Listening Party uses a single filter drawer. */
 .mayer-explore #filters-toggle{display:block;min-height:44px;font-weight:650;padding:.3rem .65rem;background:#1a2636}
 .mayer-explore #filters-toggle[aria-expanded=true]{border-color:var(--accent);background:#254854}
 .mayer-explore .facet-pickers:not(.is-open){display:none}
-.mayer-browse-panel{grid-column:1/-1;display:grid;gap:.45rem;padding:.65rem;background:var(--panel);border:1px solid var(--line);border-radius:9px}
-.mayer-explore .mayer-browse-panel :is(.browse-tabs,.browse-picker){margin:0}
+
 @media(min-width:55rem){
  .mayer-explore .facet-pickers.is-open{display:grid;grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem}
- .mayer-explore .mayer-browse-panel .browse-picker{width:100%}
+
 }
 
 @media(max-width:23rem){
  .mayer-explore .search-panel-heading{gap:.25rem}
- .mayer-explore .search-panel-heading :is(#mayer-browse-toggle,#charts-toggle,#filters-toggle){padding:.3rem .38rem}
+ .mayer-explore .search-panel-heading :is(#charts-toggle,#filters-toggle){padding:.3rem .38rem}
 }
+
+@media(max-width:54.999rem){.mayer-explore #mayer-episode-filter{grid-column:1/-1}}
