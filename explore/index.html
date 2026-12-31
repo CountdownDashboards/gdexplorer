@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GD Explorer</title>
-<link rel="stylesheet" href="explorer.css?v=f74bd84f6bf5">
+<link rel="stylesheet" href="explorer.css?v=643c5114c95b">
 <script defer src="../shared/collections.js?v=015576198edb"></script>
 <script defer src="collection-ui.js?v=9175a29cfd61"></script>
-<script defer src="explorer.js?v=89a3633174c4"></script>
+<script defer src="explorer.js?v=75a45d397732"></script>
 </head>
 <body>
 <header class="masthead"><div><h1>GD Explorer</h1><p id="collection-subtitle">Grateful Dead · Performance countdown</p></div><label class="collection-picker"><span class="sr-only">Collection</span><select id="collection" aria-label="Collection"></select></label></header>
@@ -79,6 +79,8 @@
 </section>
 <div id="error" role="alert" hidden></div>
 <div class="layout" id="explorer-layout">
+<div id="explorer-sidebar" class="explorer-sidebar" hidden>
+<section id="sidebar-filters" class="panel sidebar-filters" aria-label="Filters" hidden></section>
 <section class="panel insights chart-panel" id="insights" aria-label="Charts" hidden>
 <div id="chart-tabs" class="chart-tabs" role="tablist" aria-label="Chart type">
 <button id="chart-tab-artist" type="button" role="tab" data-chart="artist" aria-controls="chart-view-artist" aria-selected="false" tabindex="-1" hidden>Artist</button>
@@ -95,6 +97,7 @@
 <section id="chart-view-venue" class="chart-view" role="tabpanel" aria-labelledby="chart-tab-venue" hidden><h2 id="venues-heading">Performances by venue</h2><div id="venues" class="bars"></div></section>
 </div>
 </section>
+</div>
 <section class="results-panel" aria-label="Performance results">
 <div class="result-header"><div class="result-header-main"><h2 id="result-heading">Performances</h2><div id="status" role="status">Loading catalog…</div><button id="play-all-results" type="button" hidden disabled>▶ Play all</button></div><button id="crew-expand-all" type="button" aria-controls="results" aria-expanded="false" hidden>Expand all ›</button><label id="result-sort" class="sort-label"><span class="sort-caption">Sort by</span><select id="sort"><option value="rank">Rank</option><option value="date">Oldest first</option><option value="newest">Newest first</option><option value="song">Song A–Z</option><option value="song_rank">Version rank</option></select></label></div>
 <div id="episode-playlist-play-slot" hidden></div>

@@ -36,7 +36,7 @@ const canonicalArtist=name=>GDCollections.canonicalArtist?.(collection,name)??na
 const defaultSort=()=>morning()?(dayMode()?'posting_order':'recommendation_newest'):collection?.kind==='ranked'?'rank':'sequence';
 const entryKey=r=>r?.entry_id||r?.id;
 const episodeTrackLabels=()=>collection?.ui?.explorer_entry_label==='episode_track';
-const explorerLabel=r=>morning()?(r.post?GDCollections.crewTime(r.post_ms)+' ET':''):episodeTrackLabels()&&r.program_number!=null&&r.sequence_in_program!=null?`${r.program_number}.${r.sequence_in_program}`:GDCollections.label(r,collection);
+const explorerLabel=r=>morning()?(r.post?GDCollections.crewTime(r.post_ms)+' ET':''):episodeTrackLabels()&&r.program_number!=null&&r.sequence_in_program!=null?`E${r.program_number}·T${r.sequence_in_program}`:GDCollections.label(r,collection);
 let catalog = [], ready = false;
 const resultBatchSize=10;
 let resultRows=[],visibleCount=0,resultObserver=null,resultAppearances=new Map();
@@ -105,6 +105,7 @@ function selectCollection(id){
   GDCollections.populate($('collection'),model,collection);
   $('collection-subtitle').textContent=morning()?'Morning Crew · '+catalog.length+' recommended performances':collection.ui?.explorer_subtitle||(chronological()?(collection.curator?.name||'')+' · '+catalog.length+' broadcast selections':'Grateful Dead · '+catalog.length+' selected performances');
  document.documentElement.classList.toggle('morning-crew',morning());
+ document.documentElement.classList.toggle('fan-favorites',collection.id==='fan-favorites');
  $('recommendation-day-filter').hidden=!morning();$('curator-filter').hidden=true;crewNames=new Map();crewNamesById=new Map();
  crewDefaultPending=morning();crewSearchActive=false;crewLastDay='';
  crewView='performances';crewRequestedPerformance='';crewRequestedConcert='';crewData=null;crewTimeline=null;crewFailed=false;crewConcertLimit=20;
@@ -387,18 +388,20 @@ async function loadMayerCommentary(){
 }
 function renderEpisodePlaylistLayout(){
   const playlist=episodePlaylist(),exploring=chronological()&&!playlist;
+  const collectionTools=exploring||collection?.id==='fan-favorites';
   document.documentElement.classList.toggle('episode-playlist',playlist);
   document.documentElement.classList.toggle('episode-explore',exploring);
-  // Reuse the same chart/filter controls and put the search tools first in episode collection exploration.
+  // Reuse the same chart/filter controls and put the tools above collection search.
   const filters=$('filter-section'),before=exploring?$('episode-bar'):$('error');
   if(filters.nextElementSibling!==before)before.parentElement.insertBefore(filters,before);
-  const filterToggle=$('filters-toggle'),filterHost=exploring?$('search-panel-heading'):$('search-form');
+  const filterToggle=$('filters-toggle'),filterHost=collectionTools?$('search-panel-heading'):$('search-form');
   if(filterToggle.parentElement!==filterHost){
-    if(exploring)filterHost.insertBefore(filterToggle,$('charts-toggle'));
-    else filterHost.insertBefore(filterToggle,$('facet-pickers'));
+    if(collectionTools)filterHost.insertBefore(filterToggle,$('charts-toggle'));
+    else if($('facet-pickers').parentElement===filterHost)filterHost.insertBefore(filterToggle,$('facet-pickers'));
+    else filterHost.append(filterToggle);
   }
-  $('search-toggle').hidden=exploring;
-  if(exploring)setSearchPanel(true);
+  $('search-toggle').hidden=collectionTools;
+  if(collectionTools)setSearchPanel(true);
   $('browse-tabs').hidden=true;
   $('episode-filter').hidden=!exploring||episodeDetail();
   $('episode-return-playlist').hidden=!exploring;
@@ -541,11 +544,23 @@ function chartsAvailable(){
 }
 function chartsAreOpen(){
   if(!chartsAvailable())return false;
-  return chartOpenByView.get(chartScopeKey())??(chartsWide&&!dayMode());
+  return chartOpenByView.get(chartScopeKey())??(chartsWide&&!dayMode()&&collection.id!=='fan-favorites');
+}
+// Move the existing controls, not copies, so values and event handlers survive
+// opening tools, resizing and changing views.
+function renderFilterPlacement(){
+  const pickers=$('facet-pickers'),slot=$('sidebar-filters'),sidebar=$('explorer-sidebar');
+  const side=chartsWide&&pickers.classList.contains('is-open')&&!$('filter-section').hidden&&!$('search-panel').hidden&&!$('performance-view').hidden;
+  const target=side?slot:$('search-form');
+  if(pickers.parentElement!==target)target.append(pickers);
+  slot.hidden=!side;
+  $('explorer-layout').classList.toggle('filters-open',side);
+  sidebar.hidden=!side&&$('insights').hidden;
 }
 function renderChartVisibility(){
   const available=chartsAvailable(),open=chartsAreOpen();
   $('insights').hidden=!open;$('explorer-layout').classList.toggle('charts-open',open);
+  renderFilterPlacement();
   for(const id of ['charts-toggle','crew-charts-toggle']){
     const b=$(id);b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-pressed',String(open));
     b.hidden=!available;b.disabled=!available;
@@ -1098,7 +1113,7 @@ function resultRow(r){
   const rankLabel=el('div','rank',morning()?'›':(episodeDetail()?String(r.sequence_in_program):explorerLabel(r))+' ›');
   if(dayMode()&&r.post){const tip=GDCollections.crewTime(r.post_ms)+' ET';summary.title=tip;summary.setAttribute('aria-label',r.song+' · '+GDCollections.displayDate(r)+' · '+tip)}
   if(episodePlaylist())rankLabel.replaceChildren(el('span','playlist-chevron','›'),el('span','',String(r.sequence_in_program)));
-  if(episodeTrackLabels())rankLabel.setAttribute('title',`Episode ${r.program_number}, selection ${r.sequence_in_program}`);
+  if(episodeTrackLabels())rankLabel.setAttribute('title',`Episode ${r.program_number}, Track ${r.sequence_in_program}`);
   summary.append(rankLabel,main);
   if(!dayMode()&&!episodePlaylist()&&(r.votes!==null||!morning()&&r.song_rank!==null))summary.append(metrics);
   details.append(summary);
@@ -1320,6 +1335,11 @@ function setSearchPanel(open){
   $('search-panel').hidden=!open;
   $('search-toggle').setAttribute('aria-expanded',String(open));$('search-toggle').setAttribute('aria-pressed',String(open));
 }
+function setFilterDrawer(open){
+  $('facet-pickers').classList.toggle('is-open',open);
+  for(const id of ['filters-toggle','crew-filters-toggle'])$(id).setAttribute('aria-expanded',String(open));
+  renderFilterPlacement();
+}
 function setupSearch(){
   $('query').addEventListener('input',e=>{
     queryDraft=e.target.value;
@@ -1336,7 +1356,7 @@ function setupSearch(){
     $('status').scrollIntoView({block:'nearest'});
   });
   $('search-toggle').onclick=()=>{
-    setSearchPanel($('search-panel').hidden);
+    setSearchPanel($('search-panel').hidden);renderFilterPlacement();
   };
   $('clear').onclick=()=>{clearFacets();render()};
 }
@@ -1348,6 +1368,7 @@ async function init(){
     $('collection').onchange=e=>{
       closePlayer();metadata={};metadataReady=false;metadataFailed=false;browseMode='episodes';episodeId='';episodeAirDate='';episodeReturn=null;selectCollection(e.target.value);
       queryDraft=null;state={query:'',song:'',year:'',venue:'',date:'',artist:'',broadcast_year:'',host:'',sort:episodeBrowser()?'broadcast_newest':defaultSort()};defaultEpisode();
+      setFilterDrawer(false);
       updateSortOptions();state.sort=episodeBrowser()?'broadcast_newest':defaultSort();setSearchPanel(wide.matches);render();loadPlayback();
     };
     for(const b of document.querySelectorAll('#browse-tabs button'))b.onclick=()=>setBrowse(b.dataset.mode);
@@ -1382,11 +1403,9 @@ async function init(){
     setSearchPanel(morning()?crewSearchActive:wide.matches);
     const pickers=$('facet-pickers'),filterToggles=[$('filters-toggle'),$('crew-filters-toggle')];
     chartsWide=wide.matches;setupChartTabs();
-    const syncFilterToggles=open=>{for(const button of filterToggles)button.setAttribute('aria-expanded',String(open))};
-    for(const button of filterToggles)button.onclick=()=>syncFilterToggles(pickers.classList.toggle('is-open'));
+    for(const button of filterToggles)button.onclick=()=>setFilterDrawer(!pickers.classList.contains('is-open'));
 
     wide.addEventListener('change',e=>{
-      pickers.classList.remove('is-open');syncFilterToggles(false);
       chartsWide=e.matches;renderCharts();
     });
     setupPlayer();setupMoreResults();render();loadPlayback();

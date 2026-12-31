@@ -23,6 +23,13 @@ button:disabled{opacity:.45;cursor:default}
 .chip{font-size:.75rem;min-height:32px;background:#20394b;border-color:#4c6f80;max-width:100%;white-space:normal;text-align:left}
 .layout{display:grid;gap:1rem;margin-top:1rem}
 .chart-panels{min-width:0}
+/* The same sidebar hosts either tool or both on wide viewports. */
+.explorer-sidebar{display:contents}
+@media(min-width:55rem){
+ .explorer-sidebar{display:grid;min-width:0;align-content:start;gap:1rem}
+ #sidebar-filters .facet-pickers.is-open{display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem}
+ #sidebar-filters select{width:100%;text-overflow:ellipsis}
+}
 .panel h2{margin-bottom:.65rem}
 .bars{display:grid;gap:.23rem}
 .bar{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.35rem;position:relative;isolation:isolate;border:none;background:transparent;text-align:left;min-height:34px;font-size:.8rem;padding:.25rem .35rem;overflow:hidden}
@@ -58,7 +65,7 @@ button:disabled{opacity:.45;cursor:default}
 .empty{padding:1rem;text-align:center;color:var(--muted)}
 #error{padding:1rem;margin:1rem 0;border:1px solid #d39494;color:#ffd5d5;border-radius:8px}
 [hidden]{display:none!important}
-@media(min-width:55rem){.filters{grid-template-columns:1.1fr 1.1fr .65fr 1.3fr 1fr}.search{grid-column:auto}.layout{grid-template-columns:minmax(0,1fr);align-items:start}.layout.charts-open{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr)}.results-panel{padding:1rem}.result summary{grid-template-columns:3.6rem minmax(0,1fr) auto;gap:.75rem}.result-title{font-size:1.03rem}}
+@media(min-width:55rem){.filters{grid-template-columns:1.1fr 1.1fr .65fr 1.3fr 1fr}.search{grid-column:auto}.layout{grid-template-columns:minmax(0,1fr);align-items:start}.layout:is(.charts-open,.filters-open){grid-template-columns:minmax(0,1fr) minmax(0,1.8fr)}.results-panel{padding:1rem}.result summary{grid-template-columns:3.6rem minmax(0,1fr) auto;gap:.75rem}.result-title{font-size:1.03rem}}
 @media(max-width:32rem){.catalog-total{display:none}.filter-section,.results-panel{padding:.65rem}.result summary{grid-template-columns:2.75rem minmax(0,1fr) auto;gap:.35rem;padding:.65rem .4rem}.rank{font-size:.88rem}.song-rank{white-space:normal}.result-title{font-size:.92rem}}
 
 /* Direct playback actions and one persistent, compact audio dock. */
@@ -145,6 +152,13 @@ body{padding-bottom:calc(clamp(.85rem,3vw,2rem) + var(--player-space))}
 /* Collection selector remains available even in the results-first phone layout. */
 .collection-picker{min-width:0;max-width:48%;width:15rem;flex-shrink:0}
 .collection-picker select{font-size:.85rem;text-overflow:ellipsis}
+/* Desktop masthead and content share a width, expanding with the open tools. */
+@media(min-width:55rem){
+ :root{--explorer-content-width:48rem}
+ :root:has(#explorer-layout:is(.charts-open,.filters-open)){--explorer-content-width:100%}
+ :root:has(#performance-view:not([hidden])) :is(.masthead,main){max-width:var(--explorer-content-width)}
+ :root:has(#crew-concert-panel:not([hidden])) .masthead{max-width:56rem;margin-inline:auto}
+}
 @media(max-width:54.999rem){.collection-picker select{min-height:44px;font-size:.9rem}.sort-label{width:8.5rem}}
 @media(min-width:55rem){.chronological .filters{grid-template-columns:repeat(4,minmax(0,1fr))}.chronological .search{grid-column:span 2}}
 
@@ -461,36 +475,36 @@ body{padding-bottom:calc(clamp(.85rem,3vw,2rem) + var(--player-space))}
 @media(max-width:23rem){.episode-playlist .episode-row-main{gap:.15rem .25rem}.episode-playlist .episode-row-main > .result-date{font-size:.7rem}}
 
 
-/* Episode collection exploration: one tools row, then the search field. */
-.episode-explore .filter-section{margin-bottom:.65rem}
-.episode-explore .search-panel-heading{gap:.35rem;justify-content:flex-end}
+/* Collection exploration: one tools row, then the search field. */
+:is(.episode-explore,.fan-favorites) .filter-section{margin-bottom:.65rem}
+:is(.episode-explore,.fan-favorites) .search-panel-heading{gap:.35rem;justify-content:flex-end}
 .episode-explore #episode-return-playlist:hover{border-color:var(--accent)}
 @media(max-width:54.999rem){
- .episode-explore .search-panel-heading{flex-wrap:nowrap}
+ :is(.episode-explore,.fan-favorites) .search-panel-heading{flex-wrap:nowrap}
  .episode-explore #episode-return-playlist{font-size:.82rem;min-width:0}
- .episode-explore .search-panel-heading :is(#charts-toggle,#filters-toggle){flex:none;font-size:.85rem;padding:.3rem .65rem}
- .episode-explore .filters{grid-template-columns:minmax(0,1fr)}
- .episode-explore .search-entry{grid-column:1/-1}
+ :is(.episode-explore,.fan-favorites) .search-panel-heading :is(#charts-toggle,#filters-toggle){flex:none;font-size:.85rem;padding:.3rem .65rem}
+ :is(.episode-explore,.fan-favorites) .filters{grid-template-columns:minmax(0,1fr)}
+ :is(.episode-explore,.fan-favorites) .search-entry{grid-column:1/-1}
 }
 @media(max-width:23rem){
  .episode-explore #episode-return-playlist{font-size:.76rem}
- .episode-explore .search-panel-heading :is(#charts-toggle,#filters-toggle){font-size:.78rem;padding:.3rem .4rem}
+ :is(.episode-explore,.fan-favorites) .search-panel-heading :is(#charts-toggle,#filters-toggle){font-size:.78rem;padding:.3rem .4rem}
 }
 
 
 /* Explore uses a single filter drawer. */
-.episode-explore #filters-toggle{display:block;min-height:44px;font-weight:650;padding:.3rem .65rem;background:#1a2636}
-.episode-explore #filters-toggle[aria-expanded=true]{border-color:var(--accent);background:#254854}
-.episode-explore .facet-pickers:not(.is-open){display:none}
+:is(.episode-explore,.fan-favorites) #filters-toggle{display:block;min-height:44px;font-weight:650;padding:.3rem .65rem;background:#1a2636}
+:is(.episode-explore,.fan-favorites) #filters-toggle[aria-expanded=true]{border-color:var(--accent);background:#254854}
+:is(.episode-explore,.fan-favorites) .facet-pickers:not(.is-open){display:none}
 
 @media(min-width:55rem){
- .episode-explore .facet-pickers.is-open{display:grid;grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem}
+ :is(.episode-explore,.fan-favorites) .facet-pickers.is-open{display:grid;grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem}
 
 }
 
 @media(max-width:23rem){
- .episode-explore .search-panel-heading{gap:.25rem}
- .episode-explore .search-panel-heading :is(#charts-toggle,#filters-toggle){padding:.3rem .38rem}
+ :is(.episode-explore,.fan-favorites) .search-panel-heading{gap:.25rem}
+ :is(.episode-explore,.fan-favorites) .search-panel-heading :is(#charts-toggle,#filters-toggle){padding:.3rem .38rem}
 }
 
 @media(max-width:54.999rem){.episode-explore #episode-filter{grid-column:1/-1}}

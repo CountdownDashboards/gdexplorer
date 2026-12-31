@@ -46,6 +46,15 @@ function setCrewFilter(next,selectedEntry=''){
  render();$('recent').closest('.table-scroll').scrollTop=0;if(selectedEntry&&crewActive===selectedEntry)scrollPlaylistRow(selectedEntry);
 }
 function setFilter(key,value){if(morning()){setCrewFilter(filter?.key===key&&filter.value===value?null:{key,value});return}if(cumulativeEpisodeCharts()){stopReplay();if(episodeQueue){stopEpisode();closePlayer()}scope='cumulative';syncScopeControls();}filter=filter&&filter.key===key&&filter.value===value?null:{key,value};render()}
+// Charts can be below the fold; show the freshly filtered results, not the slider.
+function selectChartBar(key,value){
+ setFilter(key,value);
+ const heading=$('recent-title'),panel=heading.closest('.recent');
+ $('recent').closest('.table-scroll').scrollTop=0;
+ heading.focus({preventScroll:true});
+ const rect=panel.getBoundingClientRect();
+ if(rect.top<0||rect.bottom>window.innerHeight)panel.scrollIntoView({block:'start',inline:'nearest'});
+}
 function bars(id,key,rows){
  const all=aggregate(morning()?rows.filter(r=>r[key]!=null&&r[key]!==''):rows,key);
  const eligible=morning()?all.filter(d=>d.count>=2):all;
@@ -64,7 +73,7 @@ function bars(id,key,rows){
   const b=node('button','bar');b.type='button';b.title=label+' ('+item.count+')';b.setAttribute('aria-label',b.title);
   b.setAttribute('aria-pressed',String(filter?.key===key&&filter.value===item.key));
   const fill=node('span','bar-fill');fill.style.setProperty('--width',100*item.count/max+'%');fill.style.setProperty('--color',key==='availability'?availabilityColors[item.key]||barColor(item.key):barColor(item.key));
-  b.append(fill,node('span','bar-label',label),node('span','bar-count',fmt(item.count)+(key==='availability'?' · '+(100*item.count/rows.length).toFixed(1)+'%':'')));b.onclick=()=>setFilter(key,item.key);host.append(b);
+  b.append(fill,node('span','bar-label',label),node('span','bar-count',fmt(item.count)+(key==='availability'?' · '+(100*item.count/rows.length).toFixed(1)+'%':'')));b.onclick=()=>selectChartBar(key,item.key);host.append(b);
  }
 }
 function yearChart(rows){
@@ -77,7 +86,7 @@ function yearChart(rows){
   const area=node('div','year-area');area.style.setProperty('--height',100*count/max+'%');area.style.setProperty('--min-height',count?'2px':'0px');
   const fill=node('span','year-fill');area.append(fill);if(count&&(!chronological()||count===max))area.append(node('span','year-value',String(count)));
   b.append(area,node('span','year-label',(chronological()?year%10===0:year%5===0)||year===first||year===last?String(year):'·'));
-  b.onclick=()=>setFilter('year',String(year));host.append(b);
+  b.onclick=()=>selectChartBar('year',String(year));host.append(b);
  }
 }
 const hasVotes=()=>catalog.some(r=>r.votes!==null);
