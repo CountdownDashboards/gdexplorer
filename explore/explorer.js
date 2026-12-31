@@ -278,7 +278,7 @@ function renderCrewDayNav(){
   nav.hidden=!active;document.documentElement.classList.toggle('morning-day',daily);
   $('filter-section').hidden=daily;
   $('search-panel-heading').hidden=active;
-  $('crew-play-date').hidden=!daily;$('crew-explore-collection').hidden=!daily;
+  $('crew-play-date').hidden=!daily;$('crew-explore-collection').hidden=!daily;$('crew-filters-toggle').hidden=!active||daily;
   if(!daily){closeCrewCalendar();$('crew-expand-all').hidden=true}
   if(!active)return;
   setSearchPanel(crewSearchActive);
@@ -1309,15 +1309,13 @@ async function init(){
     $('sort').onchange=e=>{state.sort=e.target.value;render()};
     const wide=matchMedia('(min-width:55rem)');
     setSearchPanel(morning()?crewSearchActive:wide.matches);
-    const pickers=$('facet-pickers'),filtersToggle=$('filters-toggle');
+    const pickers=$('facet-pickers'),filterToggles=[$('filters-toggle'),$('crew-filters-toggle')];
     chartsWide=wide.matches;setupChartTabs();
-    filtersToggle.onclick=()=>{
-      const open=pickers.classList.toggle('is-open');
-      filtersToggle.setAttribute('aria-expanded',String(open));
-    };
+    const syncFilterToggles=open=>{for(const button of filterToggles)button.setAttribute('aria-expanded',String(open))};
+    for(const button of filterToggles)button.onclick=()=>syncFilterToggles(pickers.classList.toggle('is-open'));
 
     wide.addEventListener('change',e=>{
-      pickers.classList.remove('is-open');filtersToggle.setAttribute('aria-expanded','false');
+      pickers.classList.remove('is-open');syncFilterToggles(false);
       chartsWide=e.matches;renderCharts();
     });
     setupPlayer();setupMoreResults();render();loadPlayback();
