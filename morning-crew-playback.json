@@ -160528,5 +160528,848 @@
     "alternatives": [],
     "published_source_count": 0,
     "playback_verified": false
+  },
+  "morning-performance-53f8bdddb0528009c1e3e97e": {
+    "status": "matched",
+    "show_id": "show_5aqgk77gr13xm2ebjpqbgvbg8x",
+    "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+    "artist_venue_id": "artist_venue_fz3awpkd",
+    "recording": {
+      "source_id": "source_07njpvgqym09vxgj1tpt8zp02b",
+      "upstream_identifier": "gd1969-02-12.sbd-late.cotsman.6285.sbeok.shnf",
+      "recording_type": "SBD",
+      "is_soundboard": true,
+      "avg_rating_weighted": 8.721359252929688,
+      "tracks": [
+        {
+          "track_id": "track_0v5djz91xmfht8b564gjcn9f9n",
+          "title": "The Eleven-->",
+          "position": 3,
+          "duration_seconds": 870,
+          "mp3_url": "https://archive.org/download/gd1969-02-12.sbd-late.cotsman.6285.sbeok.shnf/gd69-02-12d1t03.mp3",
+          "song_ids": [
+            "song_gnhczat6"
+          ]
+        }
+      ],
+      "taper": "",
+      "transferrer": "Jeff Cotsman, Jeff Cook",
+      "review_count": 6
+    },
+    "alternatives": [],
+    "published_source_count": 1,
+    "playback_verified": false
+  },
+  "morning-performance-0ee8ed260a6824a34c26b3da": {
+    "status": "matched",
+    "show_id": "show_0hxmsfy96sdcdr8ys2rw79999a",
+    "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+    "artist_venue_id": "artist_venue_kn02v4n7",
+    "recording": {
+      "source_id": "source_4455y89n8c698936pz3aqzb494",
+      "upstream_identifier": "gd69-02-21.sbd.owen.7859.sbeok.shnf",
+      "recording_type": "SBD",
+      "is_soundboard": true,
+      "avg_rating_weighted": 8.460661888122559,
+      "tracks": [
+        {
+          "track_id": "track_0qbb16mwvm5zc1n328z0nyes2x",
+          "title": "The Eleven",
+          "position": 5,
+          "duration_seconds": 1256,
+          "mp3_url": "https://archive.org/download/gd69-02-21.sbd.owen.7859.sbeok.shnf/gd69-02-21d2t02.mp3",
+          "song_ids": [
+            "song_gnhczat6"
+          ]
+        }
+      ],
+      "taper": "",
+      "transferrer": "The Wizard",
+      "review_count": 22
+    },
+    "alternatives": [
+      {
+        "source_id": "source_4qj5b2n5vfff6954h637q9xn0k",
+        "upstream_identifier": "gd1969-02-21.sbd.miller.111780.flac16",
+        "recording_type": "SBD",
+        "is_soundboard": true,
+        "avg_rating_weighted": 8.410402297973633,
+        "tracks": [
+          {
+            "track_id": "track_6m1n85src3jbf1gssekymdwb4m",
+            "title": "The Eleven ->",
+            "position": 5,
+            "duration_seconds": 1240,
+            "mp3_url": "https://archive.org/download/gd1969-02-21.sbd.miller.111780.flac16/gd69-02-21d1t05.mp3",
+            "song_ids": [
+              "song_gnhczat6"
+            ]
+          }
+        ],
+        "taper": "",
+        "transferrer": "Charlie Miller",
+        "review_count": 14
+      }
+    ],
+    "published_source_count": 2,
+    "playback_verified": false
+  },
+  "morning-performance-56bee8c71953a9ca50417e8c": {
+    "status": "matched",
+    "show_id": "show_5pph3f43tbdyz7hftay8yp9748",
+    "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+    "artist_venue_id": "artist_venue_qj9gr8p6",
+    "recording": {
+      "source_id": "source_3neynmf5b09kh51cd10b1d5b2x",
+      "upstream_identifier": "gd69-05-31.sbd.oleynick.76.sbeok.shnf",
+      "recording_type": "SBD",
+      "is_soundboard": true,
+      "avg_rating_weighted": 8.483405113220215,
+      "tracks": [
+        {
+          "track_id": "track_22805t56e57egdee6hc80at9b2",
+          "title": "He Was A Friend of Mine",
+          "position": 15,
+          "duration_seconds": 876,
+          "mp3_url": "https://archive.org/download/gd69-05-31.sbd.oleynick.76.sbeok.shnf/gd69-05-31d2t02.mp3",
+          "song_ids": [
+            "song_sn5n9me1"
+          ]
+        }
+      ],
+      "taper": "",
+      "transferrer": "John Oleynick",
+      "review_count": 35
+    },
+    "alternatives": [
+      {
+        "source_id": "source_604qdgbtmzyqvkx2408x8kkeg7",
+        "upstream_identifier": "gd1969-05-31.167820.sbd.anon.gems.flac16",
+        "recording_type": "SBD",
+        "is_soundboard": true,
+        "avg_rating_weighted": 8.13210678100586,
+        "tracks": [
+          {
+            "track_id": "track_39tnvf7pq3cx1xfpp3w5pvk95g",
+            "title": "He Was a Friend of Mine",
+            "position": 13,
+            "duration_seconds": 868,
+            "mp3_url": "https://archive.org/download/gd1969-05-31.167820.sbd.anon.gems.flac16/13 He Was a Friend of Mine.mp3",
+            "song_ids": [
+              "song_sn5n9me1"
+            ]
+          }
+        ],
+        "taper": "Recorded by Augustus Owsley Stanley III (aka Bear)",
+        "transferrer": "2024 DAT transfer and mastering by Jim Blackwood Speed/pitch adjusted by Jason Chastain Minor repairs, track, FLAC, and pack by Steve Gravel",
+        "review_count": 3
+      }
+    ],
+    "published_source_count": 2,
+    "playback_verified": false
+  },
+  "morning-performance-2d761f7de053ff2f1e35bf0b": {
+    "status": "matched",
+    "show_id": "show_4nssa8s2exm6e364cb7z3m1jvx",
+    "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+    "artist_venue_id": "artist_venue_fz3awpkd",
+    "recording": {
+      "source_id": "source_29qwktsbjjex6vaw95e406xt86",
+      "upstream_identifier": "gd1970-02-13.sbd.miller.97613.sbeok.flac16",
+      "recording_type": "SBD",
+      "is_soundboard": true,
+      "avg_rating_weighted": 6.333576202392578,
+      "taper": "",
+      "transferrer": "Charlie Miller",
+      "review_count": 12,
+      "tracks": [
+        {
+          "track_id": "track_35g8xe534p0z1a0kt6q2m1ny00",
+          "title": "Dark Star ->",
+          "position": 22,
+          "duration_seconds": 1768,
+          "mp3_url": "https://archive.org/download/gd1970-02-13.sbd.miller.97613.sbeok.flac16/gd70-02-13d3t01.mp3",
+          "song_ids": [
+            "song_q3g5jszw"
+          ],
+          "normalization_parts": [
+            {
+              "state": "matched",
+              "text": "Dark Star",
+              "song_id": "song_q3g5jszw",
+              "song_name": "Dark Star"
+            }
+          ]
+        },
+        {
+          "track_id": "track_6c4bp4cqsx0g2ddvf1cwd9tkz3",
+          "title": "That's It For The Other One ->",
+          "position": 23,
+          "duration_seconds": 1797,
+          "mp3_url": "https://archive.org/download/gd1970-02-13.sbd.miller.97613.sbeok.flac16/gd70-02-13d3t02.mp3",
+          "song_ids": [
+            "song_q6v647bm"
+          ],
+          "normalization_parts": [
+            {
+              "state": "matched",
+              "text": "That's It For The Other One",
+              "song_id": "song_q6v647bm",
+              "song_name": "That's It for the Other One"
+            }
+          ]
+        },
+        {
+          "track_id": "track_6xdt9ya8hm5zc3rfjd9acaphkv",
+          "title": "Turn On Your Lovelight",
+          "position": 24,
+          "duration_seconds": 1849,
+          "mp3_url": "https://archive.org/download/gd1970-02-13.sbd.miller.97613.sbeok.flac16/gd70-02-13d4t01.mp3",
+          "song_ids": [
+            "song_qrnm06et"
+          ],
+          "normalization_parts": [
+            {
+              "state": "matched",
+              "text": "Turn On Your Lovelight",
+              "song_id": "song_qrnm06et",
+              "song_name": "Turn On Your Lovelight"
+            }
+          ]
+        }
+      ]
+    },
+    "alternatives": [],
+    "published_source_count": 1,
+    "playback_verified": false
+  },
+  "morning-performance-ea598af012d7c14d0cfd858c": {
+    "status": "matched",
+    "show_id": "show_0g9jbeawcz6sqvebcdadr9s070",
+    "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+    "artist_venue_id": "artist_venue_7h8efxd9",
+    "recording": {
+      "source_id": "source_1v4zn5mn2gknb1fy7e5fsd31s3",
+      "upstream_identifier": "gd1977-05-08.111493.mtx.seamons.sbeok.flac16",
+      "recording_type": "Matrix",
+      "is_soundboard": false,
+      "avg_rating_weighted": 7.7092437744140625,
+      "tracks": [
+        {
+          "track_id": "track_1cny9ww7ndt48052mm313m072g",
+          "title": "Minglewood Blues",
+          "position": 1,
+          "duration_seconds": 396,
+          "mp3_url": "https://archive.org/download/gd1977-05-08.111493.mtx.seamons.sbeok.flac16/gd77-05-08d1t01.mp3",
+          "song_ids": [
+            "song_9d3x9kst"
+          ]
+        }
+      ],
+      "taper": "",
+      "transferrer": "Hunter Seamons",
+      "review_count": 36
+    },
+    "alternatives": [],
+    "published_source_count": 1,
+    "playback_verified": false
+  },
+  "morning-performance-626b16173f771572e47eaadc": {
+    "status": "matched",
+    "show_id": "show_6b053tdj2wsz3vnewkyjb9hew8",
+    "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+    "artist_venue_id": "artist_venue_244p39b0",
+    "recording": {
+      "source_id": "source_1z68v9rgcgev25c7gq8w39q9rp",
+      "upstream_identifier": "gd77-05-28.sbd.sacks.4983.sbefail.shnf",
+      "recording_type": "unknown",
+      "is_soundboard": true,
+      "avg_rating_weighted": 6.203428745269775,
+      "tracks": [
+        {
+          "track_id": "track_55p1hmkwj5q2ws0q45xbdvmtn2",
+          "title": "Jack Straw",
+          "position": 4,
+          "duration_seconds": 354,
+          "mp3_url": "https://archive.org/download/gd77-05-28.sbd.sacks.4983.sbefail.shnf/gd77-05-28d1t04.mp3",
+          "song_ids": [
+            "song_tx3zsx72"
+          ]
+        }
+      ],
+      "taper": "",
+      "transferrer": "",
+      "review_count": 34
+    },
+    "alternatives": [
+      {
+        "source_id": "source_3tjsnky8txkfga966v03qcz0pp",
+        "upstream_identifier": "gd77-05-28.sbd.obv.31952.sbeok.shnf",
+        "recording_type": "SBD",
+        "is_soundboard": true,
+        "avg_rating_weighted": 6.0439605712890625,
+        "tracks": [
+          {
+            "track_id": "track_6g72gnc1d472knez93n5a9dcgh",
+            "title": "Jack Straw",
+            "position": 5,
+            "duration_seconds": 336,
+            "mp3_url": "https://archive.org/download/gd77-05-28.sbd.obv.31952.sbeok.shnf/gd77-05-28sbdt05.mp3",
+            "song_ids": [
+              "song_tx3zsx72"
+            ]
+          }
+        ],
+        "taper": "",
+        "transferrer": "The Wizard",
+        "review_count": 11
+      },
+      {
+        "source_id": "source_4tn34dqst425sbayfc95gywafe",
+        "upstream_identifier": "gd1977-05-28.sbd.ashley-bertha.12827.sbeok.flac16",
+        "recording_type": "SBD",
+        "is_soundboard": true,
+        "avg_rating_weighted": 5.890774250030518,
+        "tracks": [
+          {
+            "track_id": "track_6mg5twjtz967qq2srgc6n637vb",
+            "title": "Jack Straw",
+            "position": 4,
+            "duration_seconds": 346,
+            "mp3_url": "https://archive.org/download/gd1977-05-28.sbd.ashley-bertha.12827.sbeok.flac16/gd77-05-28d1t04.mp3",
+            "song_ids": [
+              "song_tx3zsx72"
+            ]
+          }
+        ],
+        "taper": "",
+        "transferrer": "Jay Ashley",
+        "review_count": 8
+      },
+      {
+        "source_id": "source_70wzy4kq3n4zcanx7ht9fwad35",
+        "upstream_identifier": "gd77-05-28.moore.minches.18439.sbeok.shnf",
+        "recording_type": "AUD",
+        "is_soundboard": false,
+        "avg_rating_weighted": 5.847162246704102,
+        "tracks": [
+          {
+            "track_id": "track_119vd6mfjkrvwx4p6zwpmre9eg",
+            "title": "Jack Straw",
+            "position": 4,
+            "duration_seconds": 520,
+            "mp3_url": "https://archive.org/download/gd77-05-28.moore.minches.18439.sbeok.shnf/GD770528d1t004.mp3",
+            "song_ids": [
+              "song_tx3zsx72"
+            ]
+          }
+        ],
+        "taper": "Jerry Moore",
+        "transferrer": "David Minches and Matt Vernon",
+        "review_count": 6
+      },
+      {
+        "source_id": "source_2kp3njbfvxdzctgtxw5afr439f",
+        "upstream_identifier": "gd1977-05-28.141832.sony.ecm33p.moore.dalton.miller.clugston.flac1644",
+        "recording_type": "AUD",
+        "is_soundboard": false,
+        "avg_rating_weighted": 5.825379371643066,
+        "tracks": [
+          {
+            "track_id": "track_4nvatj7xvzmjkqedp7fjsxb7d9",
+            "title": "Jack Straw",
+            "position": 4,
+            "duration_seconds": 364,
+            "mp3_url": "https://archive.org/download/gd1977-05-28.141832.sony.ecm33p.moore.dalton.miller.clugston.flac1644/Gd77-05-28T04JackStraw.mp3",
+            "song_ids": [
+              "song_tx3zsx72"
+            ]
+          }
+        ],
+        "taper": "Jerry Moore and Tim Dalton",
+        "transferrer": "Scott Clugston and Charlie Miller",
+        "review_count": 3
+      },
+      {
+        "source_id": "source_7e99d5fcsqnpfxp66r48vypbt3",
+        "upstream_identifier": "gd1977-05-28.mtx.chappell.sb30b.97017.flac16",
+        "recording_type": "Matrix",
+        "is_soundboard": true,
+        "avg_rating_weighted": 5.799626350402832,
+        "tracks": [
+          {
+            "track_id": "track_7m0xsrh734wte8knx58ah9z0xy",
+            "title": "Jack Straw",
+            "position": 4,
+            "duration_seconds": 515,
+            "mp3_url": "https://archive.org/download/gd1977-05-28.mtx.chappell.sb30b.97017.flac16/gd77-05-28d1t04.mp3",
+            "song_ids": [
+              "song_tx3zsx72"
+            ]
+          }
+        ],
+        "taper": "",
+        "transferrer": "Chris Chappell",
+        "review_count": 5
+      }
+    ],
+    "published_source_count": 6,
+    "playback_verified": false
+  },
+  "morning-performance-da117754ccfbd340e3b930f3": {
+    "status": "matched",
+    "show_id": "show_6a708kwcnbzv70sjbcpknbp2yw",
+    "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+    "artist_venue_id": "artist_venue_7x65w4c4",
+    "recording": {
+      "source_id": "source_0g6d0c6rg398rcmrfk9jntn1bb",
+      "upstream_identifier": "gd1977-12-29.137198.sbd.miller.flac1648",
+      "recording_type": "SBD",
+      "is_soundboard": true,
+      "avg_rating_weighted": 8.661705017089844,
+      "taper": "",
+      "transferrer": "Charlie Miller",
+      "review_count": 5,
+      "tracks": [
+        {
+          "track_id": "track_1efsz3ww5t6hx3tq3gvbz25p94",
+          "title": "Playing In The Band >",
+          "position": 5,
+          "duration_seconds": 981,
+          "mp3_url": "https://archive.org/download/gd1977-12-29.137198.sbd.miller.flac1648/05PlayingInTheBand.mp3",
+          "song_ids": [
+            "song_6dec5kmn"
+          ],
+          "normalization_parts": [
+            {
+              "state": "matched",
+              "text": "Playing In The Band",
+              "song_id": "song_6dec5kmn",
+              "song_name": "Playing In The Band"
+            }
+          ]
+        },
+        {
+          "track_id": "track_3xsv4vh95j4fxnafc53adgm2rz",
+          "title": "China Cat Sunflower >",
+          "position": 6,
+          "duration_seconds": 338,
+          "mp3_url": "https://archive.org/download/gd1977-12-29.137198.sbd.miller.flac1648/06ChinaCatSunflower.mp3",
+          "song_ids": [
+            "song_80kpzqw9"
+          ],
+          "normalization_parts": [
+            {
+              "state": "matched",
+              "text": "China Cat Sunflower",
+              "song_id": "song_80kpzqw9",
+              "song_name": "China Cat Sunflower"
+            }
+          ]
+        },
+        {
+          "track_id": "track_0xamh3vc8qc45na2sbdggvzq5y",
+          "title": "I Know You Rider >",
+          "position": 7,
+          "duration_seconds": 333,
+          "mp3_url": "https://archive.org/download/gd1977-12-29.137198.sbd.miller.flac1648/07IKnowYouRider.mp3",
+          "song_ids": [
+            "song_61kwaepv"
+          ],
+          "normalization_parts": [
+            {
+              "state": "matched",
+              "text": "I Know You Rider",
+              "song_id": "song_61kwaepv",
+              "song_name": "I Know You Rider"
+            }
+          ]
+        },
+        {
+          "track_id": "track_46pwdyc49dj63drxw5wzmx3hmg",
+          "title": "China Doll >",
+          "position": 8,
+          "duration_seconds": 447,
+          "mp3_url": "https://archive.org/download/gd1977-12-29.137198.sbd.miller.flac1648/08ChinaDoll.mp3",
+          "song_ids": [
+            "song_c7f1s17e"
+          ],
+          "normalization_parts": [
+            {
+              "state": "matched",
+              "text": "China Doll",
+              "song_id": "song_c7f1s17e",
+              "song_name": "China Doll"
+            }
+          ]
+        },
+        {
+          "track_id": "track_7xnw5whgcdaz9jtp31dhc48mqa",
+          "title": "Playing Jam >",
+          "position": 9,
+          "duration_seconds": 96,
+          "mp3_url": "https://archive.org/download/gd1977-12-29.137198.sbd.miller.flac1648/09PlayingJam.mp3",
+          "song_ids": [
+            "song_6dec5kmn"
+          ],
+          "normalization_parts": [
+            {
+              "state": "matched",
+              "text": "Playing Jam",
+              "song_id": "song_6dec5kmn",
+              "song_name": "Playing In The Band"
+            }
+          ]
+        },
+        {
+          "track_id": "track_3nb51t0z8a3vyrgnhsw9b3p77j",
+          "title": "Drums >",
+          "position": 10,
+          "duration_seconds": 237,
+          "mp3_url": "https://archive.org/download/gd1977-12-29.137198.sbd.miller.flac1648/10Drums.mp3",
+          "song_ids": [
+            "song_pxnavq74"
+          ],
+          "normalization_parts": [
+            {
+              "state": "matched",
+              "text": "Drums",
+              "song_id": "song_pxnavq74",
+              "song_name": "Drums"
+            }
+          ]
+        },
+        {
+          "track_id": "track_1r2e3xjbsfyqkz0as87aaf5wzz",
+          "title": "Not Fade Away >",
+          "position": 11,
+          "duration_seconds": 533,
+          "mp3_url": "https://archive.org/download/gd1977-12-29.137198.sbd.miller.flac1648/11NotFadeAway.mp3",
+          "song_ids": [
+            "song_kx7pj625"
+          ],
+          "normalization_parts": [
+            {
+              "state": "matched",
+              "text": "Not Fade Away",
+              "song_id": "song_kx7pj625",
+              "song_name": "Not Fade Away"
+            }
+          ]
+        },
+        {
+          "track_id": "track_66bj92ft17a91ra5hkpmnt4pjb",
+          "title": "Playing In The Band",
+          "position": 12,
+          "duration_seconds": 269,
+          "mp3_url": "https://archive.org/download/gd1977-12-29.137198.sbd.miller.flac1648/12PlayingInTheBand.mp3",
+          "song_ids": [
+            "song_6dec5kmn"
+          ],
+          "normalization_parts": [
+            {
+              "state": "matched",
+              "text": "Playing In The Band",
+              "song_id": "song_6dec5kmn",
+              "song_name": "Playing In The Band"
+            }
+          ]
+        }
+      ]
+    },
+    "alternatives": [],
+    "published_source_count": 1,
+    "playback_verified": false
+  },
+  "gd-1979-01-11-jack-straw": {
+    "status": "matched",
+    "show_id": "show_6m8nm135kwbrb7zd6b94tn4k4q",
+    "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+    "artist_venue_id": "artist_venue_4s22keht",
+    "recording": {
+      "source_id": "source_55bg6k484rs81mgyaj514hfam2",
+      "upstream_identifier": "gd79-01-11.gatto.kempka.308.sbeok.shnf",
+      "recording_type": "AUD",
+      "is_soundboard": false,
+      "avg_rating_weighted": 5.947603702545166,
+      "taper": "Keith Gatto",
+      "transferrer": "Keith Gatto, Jim Wise",
+      "review_count": 35,
+      "tracks": [
+        {
+          "track_id": "track_4vpbnx9a87fr15qrydm8qsnw0d",
+          "title": "Jack Straw >",
+          "position": 10,
+          "duration_seconds": 385,
+          "mp3_url": "https://archive.org/download/gd79-01-11.gatto.kempka.308.sbeok.shnf/gd79-01-11d2t01.mp3",
+          "song_ids": [
+            "song_tx3zsx72"
+          ],
+          "normalization_parts": [
+            {
+              "state": "matched",
+              "text": "Jack Straw",
+              "song_id": "song_tx3zsx72",
+              "song_name": "Jack Straw"
+            }
+          ]
+        }
+      ]
+    },
+    "alternatives": [],
+    "published_source_count": 1,
+    "playback_verified": false
+  },
+  "morning-performance-20da266f38f4eec4d5178a2f": {
+    "status": "matched",
+    "show_id": "show_10nf9ef0qyyb1v0q14xr89nja5",
+    "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+    "artist_venue_id": "artist_venue_3tptcza8",
+    "recording": {
+      "source_id": "source_0t8rvqtqxtz7f4bdfe0ht7nhfj",
+      "upstream_identifier": "gd1979-12-30.154879.akg.se5.wiseman.miller.clugston.flac1648",
+      "recording_type": "AUD",
+      "is_soundboard": false,
+      "avg_rating_weighted": 3.144801139831543,
+      "tracks": [
+        {
+          "track_id": "track_1zd1hgf59ac9g8hdt1039613b7",
+          "title": "Wharf Rat >",
+          "position": 15,
+          "duration_seconds": 566,
+          "mp3_url": "https://archive.org/download/gd1979-12-30.154879.akg.se5.wiseman.miller.clugston.flac1648/gd79-12-30 s2t07 Wharf Rat.mp3",
+          "song_ids": [
+            "song_mrg8zc3c"
+          ]
+        }
+      ],
+      "taper": "Scott Wiseman",
+      "transferrer": "Scott Clugston and Charlie Miller",
+      "review_count": 0
+    },
+    "alternatives": [],
+    "published_source_count": 1,
+    "playback_verified": false
+  },
+  "morning-performance-cca2064c2357ce979e5f3f45": {
+    "status": "matched",
+    "show_id": "show_66ank173fryxjkkkrv34x2ytnx",
+    "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+    "artist_venue_id": "artist_venue_jv045r7p",
+    "recording": {
+      "source_id": "source_07vsf0bdz1rgpwjyg0mqf14z52",
+      "upstream_identifier": "gd1985-11-11.mtx.seamons.95966.sbeok.flac16",
+      "recording_type": "Matrix",
+      "is_soundboard": true,
+      "avg_rating_weighted": 4.032082557678223,
+      "taper": "",
+      "transferrer": "Hunter Seamons",
+      "review_count": 13,
+      "tracks": [
+        {
+          "track_id": "track_7z05hy4mnbe84qr243q5fpzd4p",
+          "title": "Walking The Dog ->",
+          "position": 2,
+          "duration_seconds": 304,
+          "mp3_url": "https://archive.org/download/gd1985-11-11.mtx.seamons.95966.sbeok.flac16/gd85-11-11d1t02.mp3",
+          "song_ids": [
+            "song_jy75fdqf"
+          ],
+          "normalization_parts": [
+            {
+              "state": "matched",
+              "text": "Walking The Dog",
+              "song_id": "song_jy75fdqf",
+              "song_name": "Walkin' The Dog"
+            }
+          ]
+        },
+        {
+          "track_id": "track_3965jj728zznxswhym6v61bfc8",
+          "title": "Deal",
+          "position": 3,
+          "duration_seconds": 404,
+          "mp3_url": "https://archive.org/download/gd1985-11-11.mtx.seamons.95966.sbeok.flac16/gd85-11-11d1t03.mp3",
+          "song_ids": [
+            "song_g6wbnnv3"
+          ],
+          "normalization_parts": [
+            {
+              "state": "matched",
+              "text": "Deal",
+              "song_id": "song_g6wbnnv3",
+              "song_name": "Deal"
+            }
+          ]
+        }
+      ]
+    },
+    "alternatives": [],
+    "published_source_count": 1,
+    "playback_verified": false
+  },
+  "morning-performance-ecd9d0cb54fafa070a285e0f": {
+    "status": "matched",
+    "show_id": "show_5znexm3pb3fte319gmvc33e8q5",
+    "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+    "artist_venue_id": "artist_venue_pf49mp8m",
+    "recording": {
+      "source_id": "source_2vqq3waqbzwyare8gyn1273ksn",
+      "upstream_identifier": "gd1989-09-30.166905.5-1.tobin.flac1648",
+      "recording_type": "Matrix",
+      "is_soundboard": true,
+      "avg_rating_weighted": 4.139347076416016,
+      "tracks": [
+        {
+          "track_id": "track_7p26860019tjrhvctcncnrrsxv",
+          "title": "Iko Iko",
+          "position": 7,
+          "duration_seconds": 625,
+          "mp3_url": "https://archive.org/download/gd1989-09-30.166905.5-1.tobin.flac1648/07 Iko Iko.mp3",
+          "song_ids": [
+            "song_sh7bwbz4"
+          ]
+        }
+      ],
+      "taper": "Dave Barfield",
+      "transferrer": "5.1 LPCM Surround Sound Mix (48k) by Kevin Tobin",
+      "review_count": 2
+    },
+    "alternatives": [
+      {
+        "source_id": "source_0y9dwtqdt41j7h6gbykfnxbc0c",
+        "upstream_identifier": "gd89-09-30.sbd.8964.sbeok.shnf",
+        "recording_type": "SBD",
+        "is_soundboard": true,
+        "avg_rating_weighted": 3.8895373344421387,
+        "tracks": [
+          {
+            "track_id": "track_20eq8tt6sdcz2qcwsaxkjf7cgt",
+            "title": "Iko Iko",
+            "position": 7,
+            "duration_seconds": 584,
+            "mp3_url": "https://archive.org/download/gd89-09-30.sbd.8964.sbeok.shnf/gd89-09-30d2t01.mp3",
+            "song_ids": [
+              "song_sh7bwbz4"
+            ]
+          }
+        ],
+        "taper": "",
+        "transferrer": "",
+        "review_count": 3
+      },
+      {
+        "source_id": "source_1wywqc9wch03tmzhb15tvvasfx",
+        "upstream_identifier": "gd1989-09-30.sbd.walker-scotton.miller.81719.sbeok.flac16",
+        "recording_type": "SBD",
+        "is_soundboard": true,
+        "avg_rating_weighted": 3.8562567234039307,
+        "tracks": [
+          {
+            "track_id": "track_17ftwd48jh3e5zz7nvb1gw5cfb",
+            "title": "Iko Iko",
+            "position": 8,
+            "duration_seconds": 602,
+            "mp3_url": "https://archive.org/download/gd1989-09-30.sbd.walker-scotton.miller.81719.sbeok.flac16/gd89-09-30d1t08.mp3",
+            "song_ids": [
+              "song_sh7bwbz4"
+            ]
+          }
+        ],
+        "taper": "",
+        "transferrer": "Charlie Miller",
+        "review_count": 2
+      },
+      {
+        "source_id": "source_5awd29he29zr4av31hmes5w1bx",
+        "upstream_identifier": "gd1989-09-30.166903.mtx.tobin.flac16",
+        "recording_type": "Matrix",
+        "is_soundboard": true,
+        "avg_rating_weighted": 3.1730217933654785,
+        "tracks": [
+          {
+            "track_id": "track_3pk5d8rv15hj39j75082fnkzce",
+            "title": "Iko Iko",
+            "position": 7,
+            "duration_seconds": 625,
+            "mp3_url": "https://archive.org/download/gd1989-09-30.166903.mtx.tobin.flac16/07 Iko Iko.mp3",
+            "song_ids": [
+              "song_sh7bwbz4"
+            ]
+          }
+        ],
+        "taper": "Dave Barfield",
+        "transferrer": "SBD + AUD Matrix 2 Source Mix (44/16) by Kevin Tobin",
+        "review_count": 0
+      },
+      {
+        "source_id": "source_5dvp5zh7n9j1hw0h9xzy5xhyp4",
+        "upstream_identifier": "gd1989-09-30.097332",
+        "recording_type": "unknown",
+        "is_soundboard": false,
+        "avg_rating_weighted": 3.1730217933654785,
+        "tracks": [
+          {
+            "track_id": "track_60hfsggr6630wxb3p5svwhntx1",
+            "title": "Aiko AIko",
+            "position": 7,
+            "duration_seconds": 596,
+            "mp3_url": "https://archive.org/download/gd1989-09-30.097332/gd1989-09-30s2.t1.mp3",
+            "song_ids": [
+              "song_sh7bwbz4"
+            ]
+          }
+        ],
+        "taper": "",
+        "transferrer": "",
+        "review_count": 0
+      },
+      {
+        "source_id": "source_60h43jrye13x6kpx825rvc51be",
+        "upstream_identifier": "gd1989-09-30.166902.PandP-aud.tobin.flac16",
+        "recording_type": "AUD",
+        "is_soundboard": false,
+        "avg_rating_weighted": 3.1730217933654785,
+        "tracks": [
+          {
+            "track_id": "track_2kv8njbp2sh8vxz37gwvm6jte8",
+            "title": "Iko Iko",
+            "position": 7,
+            "duration_seconds": 625,
+            "mp3_url": "https://archive.org/download/gd1989-09-30.166902.PandP-aud.tobin.flac16/07 Iko Iko.mp3",
+            "song_ids": [
+              "song_sh7bwbz4"
+            ]
+          }
+        ],
+        "taper": "Dave Barfield",
+        "transferrer": "--------------------------------------------------------- - Mixed by kevtobin@yahoo.com - FLAC conversion 11-FEB-2024 - Trader Little Helper - Tagged 11-FEB-2024 - Tag&Rename ---------------------------------------------------------",
+        "review_count": 0
+      },
+      {
+        "source_id": "source_6qvqhw025hdj0nb6tph9tnej7x",
+        "upstream_identifier": "gd1989-09-30.168517.set2.cm300.cp4.ont.flac1644",
+        "recording_type": "AUD",
+        "is_soundboard": false,
+        "avg_rating_weighted": 3.1730217933654785,
+        "tracks": [
+          {
+            "track_id": "track_2yx2ma6pqdssk073sfrajp587d",
+            "title": "Iko Iko (start set 2)",
+            "position": 1,
+            "duration_seconds": 625,
+            "mp3_url": "https://archive.org/download/gd1989-09-30.168517.set2.cm300.cp4.ont.flac1644/gd1989-09-30set2.d1t01.mp3",
+            "song_ids": [
+              "song_sh7bwbz4"
+            ]
+          }
+        ],
+        "taper": "OldNeumanntapr",
+        "transferrer": "OldNeumanntapr",
+        "review_count": 0
+      }
+    ],
+    "published_source_count": 7,
+    "playback_verified": false
   }
 }
