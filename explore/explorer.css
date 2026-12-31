@@ -409,15 +409,25 @@ body{padding-bottom:calc(clamp(.85rem,3vw,2rem) + var(--player-space))}
 .morning-day #crew-explore-collection{display:block;width:100%;margin:.65rem 0 .5rem;min-height:44px;font-size:.9rem;font-weight:650;color:var(--accent)}
 @media(max-width:23rem){.morning-day .crew-day-result .crew-row-main{column-gap:.25rem}.morning-day .crew-day-result .crew-row-main > .result-date{font-size:.7rem}}
 
-/* Morning Crew collection search: quiet back navigation, paired tools, full search row. */
+/* Morning Crew collection search: playlist return, Filters, Charts, then Search. */
+.morning-crew:not(.morning-day) .crew-day-actions{gap:.35rem;flex-wrap:nowrap}
+.morning-crew:not(.morning-day) #crew-search-all[aria-pressed=true]{flex:none;margin-right:auto;background:transparent;border-color:transparent;color:var(--accent);font-size:.82rem;padding:.25rem .2rem}
+.morning-crew:not(.morning-day) #crew-search-all:hover{border-color:var(--accent)}
+.morning-crew:not(.morning-day) .crew-day-actions :is(#crew-charts-toggle,#crew-filters-toggle){flex:none;font-size:.85rem;padding:.3rem .65rem}
+.morning-crew:not(.morning-day) #crew-filters-toggle{display:block;min-height:44px;font-weight:650;background:#1a2636}
+.morning-crew:not(.morning-day) #crew-filters-toggle[aria-expanded=true]{border-color:var(--accent);background:#254854}
+.morning-crew:not(.morning-day) #filters-toggle{display:none}
+.morning-crew:not(.morning-day) .facet-pickers:not(.is-open){display:none}
+.morning-crew:not(.morning-day) .search-entry{grid-column:1/-1}
 @media(max-width:54.999rem){
- .morning-crew:not(.morning-day) .crew-day-actions{gap:.35rem;flex-wrap:nowrap}
- .morning-crew:not(.morning-day) #crew-search-all[aria-pressed=true]{flex:none;margin-right:auto;background:transparent;border-color:transparent;color:var(--accent);font-size:.82rem;padding:.25rem .2rem}
- .morning-crew:not(.morning-day) #crew-search-all:hover{border-color:var(--accent)}
- .morning-crew:not(.morning-day) .crew-day-actions :is(#crew-charts-toggle,#crew-filters-toggle){flex:none;font-size:.85rem;padding:.3rem .65rem}
- .morning-crew:not(.morning-day) #filters-toggle{display:none}
  .morning-crew:not(.morning-day) .filters{grid-template-columns:minmax(0,1fr)}
- .morning-crew:not(.morning-day) .search-entry{grid-column:1/-1}
+}
+@media(min-width:55rem){
+ .morning-crew:not(.morning-day) .facet-pickers.is-open{display:grid;grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+}
+@media(max-width:23rem){
+ .morning-crew:not(.morning-day) .crew-day-actions{gap:.25rem}
+ .morning-crew:not(.morning-day) .crew-day-actions :is(#crew-filters-toggle,#crew-charts-toggle){padding:.3rem .38rem;font-size:.78rem}
 }
 
 /* Listening Party: the episode is the home view, collection exploration is secondary. */

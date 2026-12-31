@@ -1,7 +1,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const facets = ['song','year','venue','date','artist','broadcast_year','host','day','curator'];
-const defaultLabels = {song:'All songs',year:'All years',venue:'All venues',date:'All concerts',artist:'All artists',broadcast_year:'All broadcast years',host:'All hosts',day:'All recommendation days',curator:'All curators'};
+const defaultLabels = {song:'All songs',year:'All years',venue:'All venues',date:'All concerts',artist:'All artists',broadcast_year:'All broadcast years',host:'All hosts',day:'All days',curator:'All curators'};
 let sortNames = ['rank','date','newest','song','song_rank'];
 let model,collection,metadataGeneration=0;
 let crewRequestedPerformance='',crewRequestedConcert='',crewData=null,crewTimeline=null,crewFailed=false,crewView='performances',crewGeneration=0,crewConcertLimit=20;
@@ -104,14 +104,14 @@ function selectCollection(id){
   GDCollections.populate($('collection'),model,collection);
   $('collection-subtitle').textContent=morning()?'Morning Crew · '+catalog.length+' recommended performances':collection.ui?.explorer_subtitle||(chronological()?(collection.curator?.name||'')+' · '+catalog.length+' broadcast selections':'Grateful Dead · '+catalog.length+' selected performances');
  document.documentElement.classList.toggle('morning-crew',morning());
- $('recommendation-day-filter').hidden=!morning();$('curator-filter').hidden=!morning();crewNames=new Map();crewNamesById=new Map();
+ $('recommendation-day-filter').hidden=!morning();$('curator-filter').hidden=true;crewNames=new Map();crewNamesById=new Map();
  crewDefaultPending=morning();crewSearchActive=false;crewLastDay='';
  crewView='performances';crewRequestedPerformance='';crewRequestedConcert='';crewData=null;crewTimeline=null;crewFailed=false;crewConcertLimit=20;
  if($('crew-concert-sort'))$('crew-concert-sort').value='rank';
  loadCrewVotes();
  if(mayer())loadMayerCommentary();
  $('host-filter').hidden=!hostsEnabled();document.documentElement.classList.toggle('has-hosts',hostsEnabled());
- $('artist-filter').hidden=!chronological();$('broadcast-year-filter').hidden=!chronological();
+ $('artist-filter').hidden=!(chronological()||morning());$('broadcast-year-filter').hidden=!chronological();
  $('browse-tabs').hidden=!chronological();
  chartRowsCache=[];
  const n=morning()?'Recommendations':chronological()?'Selections':'Performances';$('artists-heading').textContent=n+' by artist';$('years-heading').textContent=n+' by '+(chronological()?'performance ':'')+'year';$('songs-heading').textContent=n+' by song';$('concerts-heading').textContent=n+(morning()?' by concert date':' by concert');$('venues-heading').textContent=n+' by venue';
@@ -146,7 +146,8 @@ function loadState() {
   if(mayer()&&!p.has('episode')&&!p.has('browse')&&!p.has('sort')&&!state.query&&!facets.some(k=>state[k]))defaultMayerEpisode();
   updateSortOptions();
   state.sort=sortNames.includes(p.get('sort'))?p.get('sort'):episodeBrowser()?'broadcast_newest':defaultSort();
-  if(!chronological()){state.artist='';state.broadcast_year=''}
+  if(!chronological()&&!morning())state.artist='';
+  if(!chronological())state.broadcast_year='';
   if(!hostsEnabled())state.host='';
   if(!morning()){state.day='';state.curator=''}
   if(morning()){
@@ -176,7 +177,7 @@ function syncURL() {
 function refreshOptions() {
   for (const k of facets) {
     if(['day','curator'].includes(k)&&!morning())continue;
-    if((!chronological()&&['artist','broadcast_year'].includes(k))||(k==='host'&&!hostsEnabled()))continue;
+    if((k==='artist'&&!chronological()&&!morning())||(k==='broadcast_year'&&!chronological())||(k==='host'&&!hostsEnabled()))continue;
     const control=$(k), eligible=facetSource(k).filter(r=>(!episodeDetail()||r.event_id===episodeId)&&matches(r,state,k));
     const playableFacet=!morning()&&(k==='song'||k==='artist');
     const optionRows=playableFacet?(metadataReady?eligible.filter(recordingFor):[]):k==='host'&&episodeBrowser()?[...new Map(eligible.map(r=>[r.event_id,r])).values()]:eligible;
@@ -270,10 +271,13 @@ function searchAllCrewDates(){
   explorationStack=[];reopeningEntry='';crewReturnToCountdown=null;closeCrewCalendar();
   if(state.day)crewLastDay=state.day;
   crewDefaultPending=false;crewView='performances';clearFacets();state.sort=defaultSort();updateSortOptions();
-  setSearchPanel(true);render();
+  $('facet-pickers').classList.remove('is-open');
+  for(const id of ['filters-toggle','crew-filters-toggle'])$(id).setAttribute('aria-expanded','false');
+  if(!chartsWide)chartOpenByView.set(chartScopeKey(),false);
+  setSearchPanel(true);render();window.scrollTo(0,0);
 }
 function toggleCrewSearch(){
-  if(crewSearchActive)openCrewDay(state.day||crewLastDay||crewReturnToCountdown?.day||latestCrewDay());
+  if(crewSearchActive){openCrewDay(state.day||crewLastDay||crewReturnToCountdown?.day||latestCrewDay());window.scrollTo(0,0);}
   else searchAllCrewDates();
 }
 function renderCrewDayNav(){

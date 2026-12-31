@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GD Explorer</title>
-<link rel="stylesheet" href="explorer.css?v=61e95ef6a9d5">
+<link rel="stylesheet" href="explorer.css?v=50bb7cc7a9df">
 <script defer src="../shared/collections.js?v=015576198edb"></script>
 <script defer src="collection-ui.js?v=9175a29cfd61"></script>
-<script defer src="explorer.js?v=dc34d83e26b2"></script>
+<script defer src="explorer.js?v=8cec83d960c9"></script>
 </head>
 <body>
 <header class="masthead"><div><h1>GD Explorer</h1><p id="collection-subtitle">Grateful Dead · Performance countdown</p></div><label class="collection-picker"><span class="sr-only">Collection</span><select id="collection" aria-label="Collection"></select></label></header>
@@ -40,8 +40,8 @@
   </section>
   <div class="crew-day-actions">
     <button id="crew-search-all" class="mode-toggle" type="button" aria-controls="filter-section" aria-pressed="false" title="Search and filter the full Morning Crew collection">Search &amp; filters</button>
-    <button id="crew-charts-toggle" type="button" class="chart-toggle mode-toggle" aria-controls="insights" aria-pressed="false" aria-expanded="false">Charts</button>
     <button id="crew-filters-toggle" class="mobile-toggle" type="button" aria-controls="facet-pickers" aria-expanded="false" hidden>Filters</button>
+    <button id="crew-charts-toggle" type="button" class="chart-toggle mode-toggle" aria-controls="insights" aria-pressed="false" aria-expanded="false">Charts</button>
     <button id="crew-show-day" type="button" hidden>All recommendations on this date</button>
   </div>
 </section>
@@ -64,7 +64,7 @@
 <button id="filters-toggle" class="mobile-toggle" type="button" aria-controls="facet-pickers" aria-expanded="false">Filters</button>
 <div id="mayer-browse-panel" class="mayer-browse-panel" hidden></div>
 <div id="facet-pickers" class="facet-pickers">
-<label id="recommendation-day-filter" hidden>Recommendation day<select id="day"><option value="">All recommendation days</option></select></label>
+<label id="recommendation-day-filter" hidden>Day<select id="day"><option value="">All days</option></select></label>
 <label id="curator-filter" hidden>Curator<select id="curator"><option value="">All curators</option></select></label>
 <label id="host-filter" hidden>Host<select id="host"><option value="">All hosts</option></select></label>
 <label id="artist-filter" hidden>Artist<select id="artist"><option value="">All artists</option></select></label>
