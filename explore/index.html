@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GD Explorer</title>
-<link rel="stylesheet" href="explorer.css?v=18bcff45c746">
+<link rel="stylesheet" href="explorer.css?v=f74bd84f6bf5">
 <script defer src="../shared/collections.js?v=015576198edb"></script>
 <script defer src="collection-ui.js?v=9175a29cfd61"></script>
-<script defer src="explorer.js?v=2ef7fd012616"></script>
+<script defer src="explorer.js?v=89a3633174c4"></script>
 </head>
 <body>
 <header class="masthead"><div><h1>GD Explorer</h1><p id="collection-subtitle">Grateful Dead · Performance countdown</p></div><label class="collection-picker"><span class="sr-only">Collection</span><select id="collection" aria-label="Collection"></select></label></header>
@@ -49,11 +49,11 @@
 <button type="button" data-mode="episodes" aria-pressed="true">Episodes</button><button type="button" data-mode="songs" aria-pressed="false">Songs</button><button type="button" data-mode="artists" aria-pressed="false">Artists</button>
 </nav>
 <div id="browse-picker" class="browse-picker" hidden><label id="browse-label" for="browse-value">Song</label><select id="browse-value"></select></div>
-<div id="episode-bar" class="episode-bar" hidden><nav class="episode-navigation" aria-label="Episode navigation"><button id="back-episodes" type="button">All episodes</button><div class="episode-stepper"><button id="previous-episode" type="button" aria-label="Previous episode">‹ Prev</button><select id="mayer-episode-picker" aria-label="Choose episode or replay" hidden></select><button id="next-episode" type="button" aria-label="Next episode">Next ›</button></div></nav><div class="episode-ident"><strong id="episode-title"></strong><span id="episode-meta"></span></div><span id="episode-play-slot"><button id="play-episode" type="button">▶ Play tracks</button></span></div>
+<div id="episode-bar" class="episode-bar" hidden><nav class="episode-navigation" aria-label="Episode navigation"><button id="back-episodes" type="button">All episodes</button><div class="episode-stepper"><button id="previous-episode" type="button" aria-label="Previous episode">‹ Prev</button><select id="episode-year-picker" aria-label="Choose broadcast year" hidden></select><select id="episode-picker" aria-label="Choose episode or replay" hidden></select><button id="next-episode" type="button" aria-label="Next episode">Next ›</button></div></nav><div class="episode-ident"><strong id="episode-title"></strong><span id="episode-meta"></span></div><span id="episode-play-slot"><button id="play-episode" type="button">▶ Play tracks</button></span></div>
 <div id="episode-notes-slot"><details id="mayer-opening-notes" class="mayer-opening-notes" hidden><summary>Opening commentary</summary><div id="mayer-opening-body"></div></details></div>
 <section id="filter-section" class="filter-section" aria-label="Performance filters">
 <div id="search-panel-heading" class="search-panel-heading">
-<button id="mayer-return-playlist" class="quiet" type="button" aria-label="Return to Episode Playlist" hidden>‹ Playlist</button>
+<button id="episode-return-playlist" class="quiet" type="button" aria-label="Return to Episode Playlist" hidden>‹ Playlist</button>
 <button id="search-toggle" class="mode-toggle" type="button" aria-controls="search-panel" aria-pressed="true" aria-expanded="true">Search &amp; filters</button>
 <button id="charts-toggle" class="chart-toggle" type="button" aria-controls="insights" aria-expanded="false">Charts</button>
 </div>
@@ -62,12 +62,12 @@
 <div class="search-entry"><label class="search"><span class="search-label">Search</span><input type="search" id="query" placeholder="Song, date or venue" enterkeyhint="search"></label><button id="search-submit" type="submit">Search</button></div>
 <button id="filters-toggle" class="mobile-toggle" type="button" aria-controls="facet-pickers" aria-expanded="false">Filters</button>
 <div id="facet-pickers" class="facet-pickers">
-<label id="mayer-episode-filter" hidden>Episode<select id="episode_filter"><option value="">All episodes</option></select></label>
+<label id="broadcast-year-filter" hidden>Broadcast year<select id="broadcast_year"><option value="">All broadcast years</option></select></label>
+<label id="episode-filter" hidden>Episode<select id="episode_filter"><option value="">All episodes</option></select></label>
 <label id="recommendation-day-filter" hidden>Day<select id="day"><option value="">All days</option></select></label>
 <label id="curator-filter" hidden>Curator<select id="curator"><option value="">All curators</option></select></label>
 <label id="host-filter" hidden>Host<select id="host"><option value="">All hosts</option></select></label>
 <label id="artist-filter" hidden>Artist<select id="artist"><option value="">All artists</option></select></label>
-<label id="broadcast-year-filter" hidden>Broadcast year<select id="broadcast_year"><option value="">All broadcast years</option></select></label>
 <label>Song<select id="song"><option value="">All songs</option></select></label>
 <label><span id="year-label">Year</span><select id="year"><option value="">All years</option></select></label>
 <label>Venue<select id="venue"><option value="">All venues</option></select></label>
@@ -97,7 +97,7 @@
 </section>
 <section class="results-panel" aria-label="Performance results">
 <div class="result-header"><div class="result-header-main"><h2 id="result-heading">Performances</h2><div id="status" role="status">Loading catalog…</div><button id="play-all-results" type="button" hidden disabled>▶ Play all</button></div><button id="crew-expand-all" type="button" aria-controls="results" aria-expanded="false" hidden>Expand all ›</button><label id="result-sort" class="sort-label"><span class="sort-caption">Sort by</span><select id="sort"><option value="rank">Rank</option><option value="date">Oldest first</option><option value="newest">Newest first</option><option value="song">Song A–Z</option><option value="song_rank">Version rank</option></select></label></div>
-<div id="mayer-play-slot" hidden></div>
+<div id="episode-playlist-play-slot" hidden></div>
 <div id="mayer-notes-slot" hidden></div>
 <button id="crew-play-date" type="button" hidden disabled>▶ Play tracks</button>
 <p id="result-hint" class="result-hint" hidden></p>
@@ -105,7 +105,7 @@
 <div id="more-results" class="more-results" hidden>
   <button id="show-more" type="button">Show 10 more</button>
 </div>
-<button id="mayer-explore-collection" type="button" hidden>Explore collection ›</button>
+<button id="episode-explore-collection" type="button" hidden>Explore collection ›</button>
 <button id="crew-explore-collection" type="button" hidden>Explore collection ›</button>
 <div class="countdown-note" id="collection-note">Most Popular Performances · HeadyVersion fan votes · Playback powered by Relisten.</div>
 </section>
