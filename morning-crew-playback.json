@@ -161371,5 +161371,1192 @@
     ],
     "published_source_count": 7,
     "playback_verified": false
+  },
+  "morning-performance-4dda653d6b67600ef3f835cf": {
+    "status": "matched",
+    "show_id": "show_2ynvtgfyhxzrh31sghnp6ahptp",
+    "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+    "artist_venue_id": "artist_venue_1nv5m9kh",
+    "recording": {
+      "source_id": "source_0afnrc4m259ca6r1j1vnz2zagb",
+      "upstream_identifier": "gd1969-02-27.132573.sbd.16track.healy-latvala-wise.flac16",
+      "recording_type": "SBD",
+      "is_soundboard": true,
+      "avg_rating_weighted": 6.371975898742676,
+      "taper": "Dan Healy",
+      "transferrer": "Dick Latvala and Jim Wise",
+      "review_count": 12,
+      "tracks": [
+        {
+          "track_id": "track_6ryyttk4v0vm0vtfzn3hzabpch",
+          "title": "Mountains Of The Moon",
+          "position": 5,
+          "duration_seconds": 288,
+          "mp3_url": "https://archive.org/download/gd1969-02-27.132573.sbd.16track.healy-latvala-wise.flac16/t05.mp3",
+          "song_ids": [
+            "song_dyrjnkeq"
+          ],
+          "normalization_parts": [
+            {
+              "state": "matched",
+              "text": "Mountains Of The Moon",
+              "song_id": "song_dyrjnkeq",
+              "song_name": "Mountains Of The Moon"
+            }
+          ]
+        },
+        {
+          "track_id": "track_4pkd9k6gv6xspabxpy74g58ge7",
+          "title": "Dark Star",
+          "position": 6,
+          "duration_seconds": 1376,
+          "mp3_url": "https://archive.org/download/gd1969-02-27.132573.sbd.16track.healy-latvala-wise.flac16/t06.mp3",
+          "song_ids": [
+            "song_q3g5jszw"
+          ],
+          "normalization_parts": [
+            {
+              "state": "matched",
+              "text": "Dark Star",
+              "song_id": "song_q3g5jszw",
+              "song_name": "Dark Star"
+            }
+          ]
+        },
+        {
+          "track_id": "track_09gsx8163e6g28r8x8gw8kwv5m",
+          "title": "Saint Stephen",
+          "position": 7,
+          "duration_seconds": 322,
+          "mp3_url": "https://archive.org/download/gd1969-02-27.132573.sbd.16track.healy-latvala-wise.flac16/t07.mp3",
+          "song_ids": [
+            "song_dh5drks4"
+          ],
+          "normalization_parts": [
+            {
+              "state": "matched",
+              "text": "Saint Stephen",
+              "song_id": "song_dh5drks4",
+              "song_name": "Saint Stephen"
+            }
+          ]
+        },
+        {
+          "track_id": "track_0ytemwev8g6scvarwdm2ktjgyq",
+          "title": "The Eleven",
+          "position": 8,
+          "duration_seconds": 929,
+          "mp3_url": "https://archive.org/download/gd1969-02-27.132573.sbd.16track.healy-latvala-wise.flac16/t08.mp3",
+          "song_ids": [
+            "song_gnhczat6"
+          ],
+          "normalization_parts": [
+            {
+              "state": "matched",
+              "text": "The Eleven",
+              "song_id": "song_gnhczat6",
+              "song_name": "The Eleven"
+            }
+          ]
+        }
+      ]
+    },
+    "alternatives": [],
+    "published_source_count": 1,
+    "playback_verified": false
+  },
+  "gd-1971-04-29-hard-to-handle": {
+    "status": "matched",
+    "show_id": "show_0z04g3q8kjw869wqk7r0cbcfr9",
+    "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+    "artist_venue_id": "artist_venue_fz3awpkd",
+    "recording": {
+      "source_id": "source_34zcvdbg3k4rwk0pv9tfdt0y02",
+      "upstream_identifier": "gd71-04-29.sbd.frisco.16782.sbeok.shnf",
+      "recording_type": "SBD",
+      "is_soundboard": true,
+      "avg_rating_weighted": 6.078616142272949,
+      "tracks": [
+        {
+          "track_id": "track_2nt5c3b0sdb3y6mc5qjns22ngy",
+          "title": "Hard to Handle",
+          "position": 11,
+          "duration_seconds": 618,
+          "mp3_url": "https://archive.org/download/gd71-04-29.sbd.frisco.16782.sbeok.shnf/gd71-04-29d2t01.mp3",
+          "song_ids": [
+            "song_bgw7cwfk"
+          ]
+        }
+      ],
+      "taper": "",
+      "transferrer": "Chris Frisco",
+      "review_count": 54
+    },
+    "alternatives": [
+      {
+        "source_id": "source_1pbt0hhmt6nvcwmhztehr74h43",
+        "upstream_identifier": "gd1971-04-29.sbd.multitracks.miller.114350.flac16",
+        "recording_type": "SBD",
+        "is_soundboard": true,
+        "avg_rating_weighted": 6.021938800811768,
+        "tracks": [
+          {
+            "track_id": "track_4tk40xev54jm76cqp544yhd305",
+            "title": "Hard To Handle",
+            "position": 10,
+            "duration_seconds": 542,
+            "mp3_url": "https://archive.org/download/gd1971-04-29.sbd.multitracks.miller.114350.flac16/gd71-04-29d1t10.mp3",
+            "song_ids": [
+              "song_bgw7cwfk"
+            ]
+          }
+        ],
+        "taper": "",
+        "transferrer": "Charlie Miller",
+        "review_count": 23
+      },
+      {
+        "source_id": "source_1n5jn5r9j7kb6bkkjgjnwbrv8j",
+        "upstream_identifier": "gd1971-04-29.mtx.hansokolow.97660.flac16",
+        "recording_type": "Matrix",
+        "is_soundboard": true,
+        "avg_rating_weighted": 5.780379772186279,
+        "tracks": [
+          {
+            "track_id": "track_1zma6aejc8yb7z9mjce0bx638n",
+            "title": "Hard To Handle",
+            "position": 10,
+            "duration_seconds": 616,
+            "mp3_url": "https://archive.org/download/gd1971-04-29.mtx.hansokolow.97660.flac16/gd71-04-29d2t01.mp3",
+            "song_ids": [
+              "song_bgw7cwfk"
+            ]
+          }
+        ],
+        "taper": "",
+        "transferrer": "hansokolow",
+        "review_count": 4
+      },
+      {
+        "source_id": "source_2gqqmj1g5btr5k0wy4m3jpdkab",
+        "upstream_identifier": "gd71-04-29.weinberg.warner.26568.sbeok.flacf",
+        "recording_type": "AUD",
+        "is_soundboard": false,
+        "avg_rating_weighted": 5.720934867858887,
+        "tracks": [
+          {
+            "track_id": "track_07hh2mqk3s0bn2y3esnbb7pnf5",
+            "title": "Hard To Handle",
+            "position": 6,
+            "duration_seconds": 519,
+            "mp3_url": "https://archive.org/download/gd71-04-29.weinberg.warner.26568.sbeok.flacf/gd71-04-29-audd1t06.mp3",
+            "song_ids": [
+              "song_bgw7cwfk"
+            ]
+          }
+        ],
+        "taper": "Marty Weinberg",
+        "transferrer": "Dr. Michael Parrish, Steven Martin and Jack Warner",
+        "review_count": 13
+      }
+    ],
+    "published_source_count": 4,
+    "playback_verified": false
+  },
+  "morning-performance-6366fc428880eff6f2b907a2": {
+    "status": "matched",
+    "show_id": "show_28pm9b4wfhjtb615njsygry0xa",
+    "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+    "artist_venue_id": "artist_venue_7x65w4c4",
+    "recording": {
+      "source_id": "source_3wh9vg31vjnrkrejs99sj84dba",
+      "upstream_identifier": "gd1971-12-31.142742.sbd.miller.flac1648",
+      "recording_type": "SBD",
+      "is_soundboard": true,
+      "avg_rating_weighted": 5.733395576477051,
+      "taper": "",
+      "transferrer": "Charlie Miller",
+      "review_count": 6,
+      "tracks": [
+        {
+          "track_id": "track_1pkg1srjtyc4qtkd5rty5dd768",
+          "title": "Chinatown Shuffle",
+          "position": 10,
+          "duration_seconds": 164,
+          "mp3_url": "https://archive.org/download/gd1971-12-31.142742.sbd.miller.flac1648/10ChinatownShuffle.mp3",
+          "song_ids": [
+            "song_8676fch8"
+          ],
+          "normalization_parts": [
+            {
+              "state": "matched",
+              "text": "Chinatown Shuffle",
+              "song_id": "song_8676fch8",
+              "song_name": "Chinatown Shuffle"
+            }
+          ]
+        },
+        {
+          "track_id": "track_60vpz231n6h28cydj7b3gb7mpy",
+          "title": "Tennessee Jed",
+          "position": 11,
+          "duration_seconds": 416,
+          "mp3_url": "https://archive.org/download/gd1971-12-31.142742.sbd.miller.flac1648/11TennesseeJed.mp3",
+          "song_ids": [
+            "song_95kyhyk3"
+          ],
+          "normalization_parts": [
+            {
+              "state": "matched",
+              "text": "Tennessee Jed",
+              "song_id": "song_95kyhyk3",
+              "song_name": "Tennessee Jed"
+            }
+          ]
+        }
+      ]
+    },
+    "alternatives": [],
+    "published_source_count": 1,
+    "playback_verified": false
+  },
+  "morning-performance-6a3463bc44b5333be79cef77": {
+    "status": "matched",
+    "show_id": "show_6jwyk6fn813ycwv0qjn9n6gcpf",
+    "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+    "artist_venue_id": "artist_venue_4g2d526b",
+    "recording": {
+      "source_id": "source_05jjfheb58hnhrjcbr4dxy3tfy",
+      "upstream_identifier": "gd1973-10-25.set2.sbd.cribbs.188.sbeok.shnf",
+      "recording_type": "SBD",
+      "is_soundboard": true,
+      "avg_rating_weighted": 7.630987644195557,
+      "taper": "",
+      "transferrer": "Greg Hamilton",
+      "review_count": 4,
+      "tracks": [
+        {
+          "track_id": "track_70x6n1g5zsjfsycmztfc686kp3",
+          "title": "Dark Star > Mind Left Body Jam > Dark Star >",
+          "position": 4,
+          "duration_seconds": 1392,
+          "mp3_url": "https://archive.org/download/gd1973-10-25.set2.sbd.cribbs.188.sbeok.shnf/gd73-10-25d1t04.mp3",
+          "song_ids": [
+            "song_q3g5jszw",
+            "song_8hd3c7yr",
+            "song_q3g5jszw"
+          ],
+          "normalization_parts": [
+            {
+              "state": "matched",
+              "text": "Dark Star",
+              "song_id": "song_q3g5jszw",
+              "song_name": "Dark Star"
+            },
+            {
+              "state": "matched",
+              "text": "Mind Left Body Jam",
+              "song_id": "song_8hd3c7yr",
+              "song_name": "Mind Left Body Jam"
+            },
+            {
+              "state": "matched",
+              "text": "Dark Star",
+              "song_id": "song_q3g5jszw",
+              "song_name": "Dark Star"
+            }
+          ]
+        }
+      ]
+    },
+    "alternatives": [],
+    "published_source_count": 1,
+    "playback_verified": false
+  },
+  "morning-performance-f569040da37eb0f2bce70039": {
+    "status": "matched",
+    "show_id": "show_2001nx8qppd6k5cwnjdr7bg08h",
+    "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+    "artist_venue_id": "artist_venue_zhm93yvc",
+    "recording": {
+      "source_id": "source_70c7dhccy5y8dn3g30x6m7hs5v",
+      "upstream_identifier": "gd74-06-28.moore.weiner.gdADT18.16038.sbeok.shnf",
+      "recording_type": "AUD",
+      "is_soundboard": false,
+      "avg_rating_weighted": 7.724445819854736,
+      "taper": "Jerry Moore",
+      "transferrer": "David Minches",
+      "review_count": 19,
+      "tracks": [
+        {
+          "track_id": "track_12tp40wyzb88vj81d04ccm1qz1",
+          "title": "Weather Report Suite Prelude",
+          "position": 25,
+          "duration_seconds": 78,
+          "mp3_url": "https://archive.org/download/gd74-06-28.moore.weiner.gdADT18.16038.sbeok.shnf/gd74-06-28d3t03.mp3",
+          "song_ids": [
+            "song_e89a2fsg"
+          ],
+          "normalization_parts": [
+            {
+              "state": "matched",
+              "text": "Weather Report Suite Prelude",
+              "song_id": "song_e89a2fsg",
+              "song_name": "Weather Report Suite"
+            }
+          ]
+        },
+        {
+          "track_id": "track_766356nqav7fa85rapw1g2b9z4",
+          "title": "Weather Report Suite Part One",
+          "position": 26,
+          "duration_seconds": 250,
+          "mp3_url": "https://archive.org/download/gd74-06-28.moore.weiner.gdADT18.16038.sbeok.shnf/gd74-06-28d3t04.mp3",
+          "song_ids": [
+            "song_e89a2fsg"
+          ],
+          "normalization_parts": [
+            {
+              "state": "matched",
+              "text": "Weather Report Suite Part One",
+              "song_id": "song_e89a2fsg",
+              "song_name": "Weather Report Suite"
+            }
+          ]
+        },
+        {
+          "track_id": "track_11494bt6mrga6pscy9y5kxm1bn",
+          "title": "Let It Grow",
+          "position": 27,
+          "duration_seconds": 625,
+          "mp3_url": "https://archive.org/download/gd74-06-28.moore.weiner.gdADT18.16038.sbeok.shnf/gd74-06-28d3t05.mp3",
+          "song_ids": [
+            "song_zywtc7g9"
+          ],
+          "normalization_parts": [
+            {
+              "state": "matched",
+              "text": "Let It Grow",
+              "song_id": "song_zywtc7g9",
+              "song_name": "Let It Grow"
+            }
+          ]
+        },
+        {
+          "track_id": "track_5rx35qddbqx81vx6xjdx6cpxvw",
+          "title": "Mind Left Body Jam",
+          "position": 28,
+          "duration_seconds": 1670,
+          "mp3_url": "https://archive.org/download/gd74-06-28.moore.weiner.gdADT18.16038.sbeok.shnf/gd74-06-28d3t06.mp3",
+          "song_ids": [
+            "song_8hd3c7yr"
+          ],
+          "normalization_parts": [
+            {
+              "state": "matched",
+              "text": "Mind Left Body Jam",
+              "song_id": "song_8hd3c7yr",
+              "song_name": "Mind Left Body Jam"
+            }
+          ]
+        },
+        {
+          "track_id": "track_2g6dnbk7dc8n4nbjymhrrzsze1",
+          "title": "US Blues",
+          "position": 29,
+          "duration_seconds": 301,
+          "mp3_url": "https://archive.org/download/gd74-06-28.moore.weiner.gdADT18.16038.sbeok.shnf/gd74-06-28d3t07.mp3",
+          "song_ids": [
+            "song_t279td2p"
+          ],
+          "normalization_parts": [
+            {
+              "state": "matched",
+              "text": "US Blues",
+              "song_id": "song_t279td2p",
+              "song_name": "U.S. Blues"
+            }
+          ]
+        }
+      ]
+    },
+    "alternatives": [],
+    "published_source_count": 1,
+    "playback_verified": false
+  },
+  "morning-performance-75ae355cdd157086b83e6c10": {
+    "status": "matched",
+    "show_id": "show_1bz337wx1g4f67a9gn2crjs9ch",
+    "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+    "artist_venue_id": "artist_venue_d24y77fx",
+    "recording": {
+      "source_id": "source_2fvwmm0xvt4wz091m47pk82zmb",
+      "upstream_identifier": "gd78-11-24.sbd.prefm.13948.sbefail.shnf",
+      "recording_type": "SBD",
+      "is_soundboard": true,
+      "avg_rating_weighted": 5.691628932952881,
+      "tracks": [
+        {
+          "track_id": "track_2hmqz1twt3dw3sh4ewh7rn67pp",
+          "title": "Sugar Magnolia",
+          "position": 20,
+          "duration_seconds": 551,
+          "mp3_url": "https://archive.org/download/gd78-11-24.sbd.prefm.13948.sbefail.shnf/GD-11-24-78-D3-T06.mp3",
+          "song_ids": [
+            "song_mg7maaeg"
+          ]
+        }
+      ],
+      "taper": "",
+      "transferrer": "Chris Warren",
+      "review_count": 38
+    },
+    "alternatives": [
+      {
+        "source_id": "source_63zwj12ss2kgpd4nvwr66b2h15",
+        "upstream_identifier": "gd78-11-24.fm.braverman.8364.sbeok.shnf",
+        "recording_type": "FM",
+        "is_soundboard": true,
+        "avg_rating_weighted": 5.457342147827148,
+        "tracks": [
+          {
+            "track_id": "track_6xrp3j9x465m2v2t1gm1dxr4z5",
+            "title": "Sugar Magnolia",
+            "position": 22,
+            "duration_seconds": 534,
+            "mp3_url": "https://archive.org/download/gd78-11-24.fm.braverman.8364.sbeok.shnf/gd78-11-24d3t07-fixed.mp3",
+            "song_ids": [
+              "song_mg7maaeg"
+            ]
+          }
+        ],
+        "taper": "",
+        "transferrer": "",
+        "review_count": 16
+      },
+      {
+        "source_id": "source_307rqszy8zhgvgsc4czfyaawyf",
+        "upstream_identifier": "gd1978-11-24.sbd.green_mtn_bros.77177.sbeok.flac16",
+        "recording_type": "SBD",
+        "is_soundboard": true,
+        "avg_rating_weighted": 5.3747029304504395,
+        "tracks": [
+          {
+            "track_id": "track_3x812zhpjnc3pt2z9ns5s84342",
+            "title": "Sugar Magnolia >",
+            "position": 22,
+            "duration_seconds": 342,
+            "mp3_url": "https://archive.org/download/gd1978-11-24.sbd.green_mtn_bros.77177.sbeok.flac16/gd1978-11-24d3t05.mp3",
+            "song_ids": [
+              "song_mg7maaeg"
+            ]
+          }
+        ],
+        "taper": "Source DAT provided by B.Koucky.",
+        "transferrer": "DAT > WAV Transfer and FLAC encoding by C.Ladner.",
+        "review_count": 5
+      },
+      {
+        "source_id": "source_073hvvxg1g17qmkgey9b2bsv8d",
+        "upstream_identifier": "gd1978-11-24.167730.S2.FM.Sublette.Noel.Goldey.t-flac2496",
+        "recording_type": "unknown",
+        "is_soundboard": false,
+        "avg_rating_weighted": 5.247149467468262,
+        "tracks": [
+          {
+            "track_id": "track_17pctkgj09jzsbw9721qn2dnfq",
+            "title": "Sugar Magnolia",
+            "position": 11,
+            "duration_seconds": 529,
+            "mp3_url": "https://archive.org/download/gd1978-11-24.167730.S2.FM.Sublette.Noel.Goldey.t-flac2496/gd78-11-24.s2t11.mp3",
+            "song_ids": [
+              "song_mg7maaeg"
+            ]
+          }
+        ],
+        "taper": "Master Audience Recording by Kathy Sublette",
+        "transferrer": "DSF Transfer by Mark Goldey Edited & Mastered by Joe Noel May 01, 2024",
+        "review_count": 2
+      }
+    ],
+    "published_source_count": 4,
+    "playback_verified": false
+  },
+  "morning-performance-51c38cecb7beadd3c5bdba9e": {
+    "status": "matched",
+    "show_id": "show_1fd8qaev9gy2ddsz5r1nr3d7fe",
+    "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+    "artist_venue_id": "artist_venue_7x65w4c4",
+    "recording": {
+      "source_id": "source_5vmt9pvrty74cx8szkznzbcgzs",
+      "upstream_identifier": "gd1978-12-31.151330.Betty.Board.Anon.Noel.t-flac16",
+      "recording_type": "SBD",
+      "is_soundboard": true,
+      "avg_rating_weighted": 5.188911437988281,
+      "taper": "Recording by Betty Cantor Jackson",
+      "transferrer": "PCM source & transfer by anonymous Edited & Mastered (Adobe Audition) by Joe Noel November 02, 2020",
+      "review_count": 1,
+      "tracks": [
+        {
+          "track_id": "track_0rcns0w1y4qs8pb3bjh9ckhbfz",
+          "title": "Midnight Countdown",
+          "position": 1,
+          "duration_seconds": 47,
+          "mp3_url": "https://archive.org/download/gd1978-12-31.151330.Betty.Board.Anon.Noel.t-flac16/gd78-12-31.s1t01.mp3",
+          "song_ids": [],
+          "normalization_parts": [
+            {
+              "state": "non_song",
+              "text": "Midnight Countdown",
+              "song_id": null,
+              "song_name": null
+            }
+          ]
+        },
+        {
+          "track_id": "track_54by4ntayjzqg8b6d8494z77vd",
+          "title": "Sugar Magnolia ->",
+          "position": 2,
+          "duration_seconds": 347,
+          "mp3_url": "https://archive.org/download/gd1978-12-31.151330.Betty.Board.Anon.Noel.t-flac16/gd78-12-31.s1t02.mp3",
+          "song_ids": [
+            "song_mg7maaeg"
+          ],
+          "normalization_parts": [
+            {
+              "state": "matched",
+              "text": "Sugar Magnolia",
+              "song_id": "song_mg7maaeg",
+              "song_name": "Sugar Magnolia"
+            }
+          ]
+        }
+      ]
+    },
+    "alternatives": [],
+    "published_source_count": 1,
+    "playback_verified": false
+  },
+  "morning-performance-c61a87d48e31c78621860e21": {
+    "status": "matched",
+    "show_id": "show_6n7nsmmq4h8vkxfb8fj5094f01",
+    "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+    "artist_venue_id": "artist_venue_3tptcza8",
+    "recording": {
+      "source_id": "source_04ck7x7ypq9qe07ytwzqs8x9hm",
+      "upstream_identifier": "gd82-12-31.sbd.bode.5958.sbeok.shnf",
+      "recording_type": "SBD",
+      "is_soundboard": true,
+      "avg_rating_weighted": 4.096512317657471,
+      "tracks": [
+        {
+          "track_id": "track_1v8r8hp972nb59smfwcfyg9x08",
+          "title": "Sugar Magnolia >",
+          "position": 9,
+          "duration_seconds": 348,
+          "mp3_url": "https://archive.org/download/gd82-12-31.sbd.bode.5958.sbeok.shnf/gd82-12-31d2t01.mp3",
+          "song_ids": [
+            "song_mg7maaeg"
+          ]
+        },
+        {
+          "track_id": "track_51s4bhfv9szy28h7f86k439x3q",
+          "title": "Sugaree >",
+          "position": 10,
+          "duration_seconds": 616,
+          "mp3_url": "https://archive.org/download/gd82-12-31.sbd.bode.5958.sbeok.shnf/gd82-12-31d2t02.mp3",
+          "song_ids": [
+            "song_d7hjfa4a"
+          ]
+        }
+      ],
+      "taper": "",
+      "transferrer": "Charlie Miller and Keith Bode",
+      "review_count": 19
+    },
+    "alternatives": [
+      {
+        "source_id": "source_2t5h8t425y9b99a875jbf5b27p",
+        "upstream_identifier": "gd1982-12-31.sbd.miller.77301.sbeok.flac16",
+        "recording_type": "SBD",
+        "is_soundboard": true,
+        "avg_rating_weighted": 4.00275182723999,
+        "tracks": [
+          {
+            "track_id": "track_3k33k050dd3aey0mkt4dxkjge5",
+            "title": "Sugar Magnolia ->",
+            "position": 10,
+            "duration_seconds": 354,
+            "mp3_url": "https://archive.org/download/gd1982-12-31.sbd.miller.77301.sbeok.flac16/gd82-12-31d2t02.mp3",
+            "song_ids": [
+              "song_mg7maaeg"
+            ]
+          },
+          {
+            "track_id": "track_32kf9b8sahje6770hdvndfv7f2",
+            "title": "Sugaree ->",
+            "position": 11,
+            "duration_seconds": 615,
+            "mp3_url": "https://archive.org/download/gd1982-12-31.sbd.miller.77301.sbeok.flac16/gd82-12-31d2t03.mp3",
+            "song_ids": [
+              "song_d7hjfa4a"
+            ]
+          }
+        ],
+        "taper": "Cassettes provided by Joani Walker and Paul Scotton",
+        "transferrer": "Charlie Miller",
+        "review_count": 12
+      },
+      {
+        "source_id": "source_4zxbe0jwqc0e7bwysxe96pycqf",
+        "upstream_identifier": "gd1982-12-31.FM.azjones.113090.flac16",
+        "recording_type": "FM",
+        "is_soundboard": true,
+        "avg_rating_weighted": 3.8235602378845215,
+        "tracks": [
+          {
+            "track_id": "track_6bf7z0fktdmt3tvaqpn5knz6s4",
+            "title": "Sugar Magnolia ->",
+            "position": 10,
+            "duration_seconds": 340,
+            "mp3_url": "https://archive.org/download/gd1982-12-31.FM.azjones.113090.flac16/d202.mp3",
+            "song_ids": [
+              "song_mg7maaeg"
+            ]
+          },
+          {
+            "track_id": "track_2gkry6kr4b7ydsgyyxtrk63bmh",
+            "title": "Sugaree ->",
+            "position": 11,
+            "duration_seconds": 620,
+            "mp3_url": "https://archive.org/download/gd1982-12-31.FM.azjones.113090.flac16/d203.mp3",
+            "song_ids": [
+              "song_d7hjfa4a"
+            ]
+          }
+        ],
+        "taper": "",
+        "transferrer": "",
+        "review_count": 5
+      },
+      {
+        "source_id": "source_1gd2pbc00yd45zgtq96zyz2ge9",
+        "upstream_identifier": "gd1982-12-31.148505.mat.tobin.flac16",
+        "recording_type": "Matrix",
+        "is_soundboard": true,
+        "avg_rating_weighted": 2.6991653442382812,
+        "tracks": [
+          {
+            "track_id": "track_51qm2vn8vg9r5nncc69a8j9nhh",
+            "title": "Sugar Magnolia >",
+            "position": 10,
+            "duration_seconds": 358,
+            "mp3_url": "https://archive.org/download/gd1982-12-31.148505.mat.tobin.flac16/10 Sugar Magnolia.mp3",
+            "song_ids": [
+              "song_mg7maaeg"
+            ]
+          },
+          {
+            "track_id": "track_7xfdae63p9tkqw2ws51fjrrqh0",
+            "title": "Sugaree",
+            "position": 11,
+            "duration_seconds": 622,
+            "mp3_url": "https://archive.org/download/gd1982-12-31.148505.mat.tobin.flac16/11 Sugaree.mp3",
+            "song_ids": [
+              "song_d7hjfa4a"
+            ]
+          }
+        ],
+        "taper": "",
+        "transferrer": "SBD + AUD Matrix 2 Source Mix (44/16) by Kevin Tobin",
+        "review_count": 0
+      },
+      {
+        "source_id": "source_5xsdzmbnf4vkk4fnqa2g9ks7e1",
+        "upstream_identifier": "gd1982-12-31.134486.aud.fulton.flac1644",
+        "recording_type": "AUD",
+        "is_soundboard": false,
+        "avg_rating_weighted": 2.6991653442382812,
+        "tracks": [
+          {
+            "track_id": "track_4qcqfnpzhy0gj20zedyfv0y76c",
+            "title": "Sugar Magnolia >",
+            "position": 10,
+            "duration_seconds": 359,
+            "mp3_url": "https://archive.org/download/gd1982-12-31.134486.aud.fulton.flac1644/gd1982-12-31s2t02.mp3",
+            "song_ids": [
+              "song_mg7maaeg"
+            ]
+          },
+          {
+            "track_id": "track_55n699xvwr5s28223sg53h46xx",
+            "title": "Sugaree",
+            "position": 11,
+            "duration_seconds": 624,
+            "mp3_url": "https://archive.org/download/gd1982-12-31.134486.aud.fulton.flac1644/gd1982-12-31s2t03.mp3",
+            "song_ids": [
+              "song_d7hjfa4a"
+            ]
+          }
+        ],
+        "taper": "Mark Fulton",
+        "transferrer": "Andrew F.",
+        "review_count": 0
+      },
+      {
+        "source_id": "source_66gakyxky4f0r2wvye130zdv12",
+        "upstream_identifier": "gd1982-12-31.148498.PandP-aud.tobin.flac16",
+        "recording_type": "AUD",
+        "is_soundboard": false,
+        "avg_rating_weighted": 2.6991653442382812,
+        "tracks": [
+          {
+            "track_id": "track_5mdf9ketddmg6dg8394whyfmgs",
+            "title": "Sugar Magnolia >",
+            "position": 10,
+            "duration_seconds": 358,
+            "mp3_url": "https://archive.org/download/gd1982-12-31.148498.PandP-aud.tobin.flac16/10 Sugar Magnolia.mp3",
+            "song_ids": [
+              "song_mg7maaeg"
+            ]
+          },
+          {
+            "track_id": "track_1w35pkmc1hja3ngx0zj3y3r0g6",
+            "title": "Sugaree",
+            "position": 11,
+            "duration_seconds": 622,
+            "mp3_url": "https://archive.org/download/gd1982-12-31.148498.PandP-aud.tobin.flac16/11 Sugaree.mp3",
+            "song_ids": [
+              "song_d7hjfa4a"
+            ]
+          }
+        ],
+        "taper": "",
+        "transferrer": "Patched and pitch corrected audience (44/16) by Kevin Tobin",
+        "review_count": 0
+      },
+      {
+        "source_id": "source_6yj37s2h068g0y2bfa1ns9gfr2",
+        "upstream_identifier": "gd1982-12-31.148507.5-1.tobin.flac1648",
+        "recording_type": "Matrix",
+        "is_soundboard": true,
+        "avg_rating_weighted": 2.6991653442382812,
+        "tracks": [
+          {
+            "track_id": "track_1k838426y2kpmhc35vc3rz3xw9",
+            "title": "Sugar Magnolia >",
+            "position": 10,
+            "duration_seconds": 358,
+            "mp3_url": "https://archive.org/download/gd1982-12-31.148507.5-1.tobin.flac1648/10 Sugar Magnolia.mp3",
+            "song_ids": [
+              "song_mg7maaeg"
+            ]
+          },
+          {
+            "track_id": "track_2bs1j9bbfzeqv4mm788kr9b2fp",
+            "title": "Sugaree",
+            "position": 11,
+            "duration_seconds": 622,
+            "mp3_url": "https://archive.org/download/gd1982-12-31.148507.5-1.tobin.flac1648/11 Sugaree.mp3",
+            "song_ids": [
+              "song_d7hjfa4a"
+            ]
+          }
+        ],
+        "taper": "",
+        "transferrer": "5.1 LPCM Surround Sound Mix (48k) by Kevin Tobin",
+        "review_count": 0
+      }
+    ],
+    "published_source_count": 7,
+    "playback_verified": false
+  },
+  "morning-performance-aa757e98d34fd653f6fc7c20": {
+    "status": "matched",
+    "show_id": "show_68017ecegwy3e9tcy905jkxtfz",
+    "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+    "artist_venue_id": "artist_venue_9n318s75",
+    "recording": {
+      "source_id": "source_1szgva6n7gmp8vdb4503vj2n59",
+      "upstream_identifier": "gd89-07-15.sbd.11266.sbeok.shnf",
+      "recording_type": "SBD",
+      "is_soundboard": true,
+      "avg_rating_weighted": 4.616489410400391,
+      "tracks": [
+        {
+          "track_id": "track_3q0y5z1f8fbtm4fzsvxnwy9y71",
+          "title": "Truckin'",
+          "position": 13,
+          "duration_seconds": 476,
+          "mp3_url": "https://archive.org/download/gd89-07-15.sbd.11266.sbeok.shnf/gd1989-07-15d2t04.mp3",
+          "song_ids": [
+            "song_m6kq8a1d"
+          ]
+        },
+        {
+          "track_id": "track_0q36f2kh9fnnb0hpgd2e0g2cgj",
+          "title": "Smokestack Lightning",
+          "position": 14,
+          "duration_seconds": 457,
+          "mp3_url": "https://archive.org/download/gd89-07-15.sbd.11266.sbeok.shnf/gd1989-07-15d2t05.mp3",
+          "song_ids": [
+            "song_r8hvgm86"
+          ]
+        }
+      ],
+      "taper": "",
+      "transferrer": "",
+      "review_count": 19
+    },
+    "alternatives": [
+      {
+        "source_id": "source_7mxzfrpxzemzz56jr3spsk961s",
+        "upstream_identifier": "gd1989-07-15.aud.cousinit.97691.flac16",
+        "recording_type": "AUD",
+        "is_soundboard": false,
+        "avg_rating_weighted": 4.344003677368164,
+        "tracks": [
+          {
+            "track_id": "track_68sdpwy3qr2a1f712cptftqjvn",
+            "title": "Truckin' >",
+            "position": 14,
+            "duration_seconds": 475,
+            "mp3_url": "https://archive.org/download/gd1989-07-15.aud.cousinit.97691.flac16/gd89-07-15d2t04.mp3",
+            "song_ids": [
+              "song_m6kq8a1d"
+            ]
+          },
+          {
+            "track_id": "track_4fbjz41g74crpqv3j9328nncjf",
+            "title": "Smokestack Lightnin' >",
+            "position": 15,
+            "duration_seconds": 457,
+            "mp3_url": "https://archive.org/download/gd1989-07-15.aud.cousinit.97691.flac16/gd89-07-15d2t05.mp3",
+            "song_ids": [
+              "song_r8hvgm86"
+            ]
+          }
+        ],
+        "taper": "cousinit",
+        "transferrer": "cousinit",
+        "review_count": 6
+      },
+      {
+        "source_id": "source_5asepdmj8svtct5km61471612h",
+        "upstream_identifier": "gd1989-07-15.139107.UltraMatrixSBD.miller.flac1644",
+        "recording_type": "Matrix",
+        "is_soundboard": true,
+        "avg_rating_weighted": 4.101222991943359,
+        "tracks": [
+          {
+            "track_id": "track_307ad6jyd3hy62vcx40mcjsh66",
+            "title": "Truckin' >",
+            "position": 13,
+            "duration_seconds": 489,
+            "mp3_url": "https://archive.org/download/gd1989-07-15.139107.UltraMatrixSBD.miller.flac1644/13Truckin.mp3",
+            "song_ids": [
+              "song_m6kq8a1d"
+            ]
+          },
+          {
+            "track_id": "track_5k1snrpaty7avc4dr3kh2v7pbc",
+            "title": "Smokestack Lightning",
+            "position": 14,
+            "duration_seconds": 629,
+            "mp3_url": "https://archive.org/download/gd1989-07-15.139107.UltraMatrixSBD.miller.flac1644/14SmokestackLightning.mp3",
+            "song_ids": [
+              "song_r8hvgm86"
+            ]
+          }
+        ],
+        "taper": "",
+        "transferrer": "Charlie Miller",
+        "review_count": 4
+      },
+      {
+        "source_id": "source_7j273ycvjwywcv7gffdb3edqtv",
+        "upstream_identifier": "gd1989-07-15.139106.sbd.miller.flac2496",
+        "recording_type": "Matrix",
+        "is_soundboard": true,
+        "avg_rating_weighted": 4.096388816833496,
+        "tracks": [
+          {
+            "track_id": "track_0088jgz0263xkqy64av6tc0ny4",
+            "title": "Truckin' >",
+            "position": 13,
+            "duration_seconds": 489,
+            "mp3_url": "https://archive.org/download/gd1989-07-15.139106.sbd.miller.flac2496/13Truckin.mp3",
+            "song_ids": [
+              "song_m6kq8a1d"
+            ]
+          },
+          {
+            "track_id": "track_6htk9pmparbxymxm3p4psba32q",
+            "title": "Smokestack Lightning",
+            "position": 14,
+            "duration_seconds": 629,
+            "mp3_url": "https://archive.org/download/gd1989-07-15.139106.sbd.miller.flac2496/14SmokestackLightning.mp3",
+            "song_ids": [
+              "song_r8hvgm86"
+            ]
+          }
+        ],
+        "taper": "",
+        "transferrer": "Charlie Miller",
+        "review_count": 3
+      },
+      {
+        "source_id": "source_6nhw867vtc8z8xrqpr7q3gh6hy",
+        "upstream_identifier": "gd1989-07-15.118804.aud-mtx.dak5245-pzm.flac16",
+        "recording_type": "AUD",
+        "is_soundboard": false,
+        "avg_rating_weighted": 4.09454345703125,
+        "tracks": [
+          {
+            "track_id": "track_7xbx0vm4587ws8ycjdfywcq46v",
+            "title": "Truckin' ->",
+            "position": 11,
+            "duration_seconds": 483,
+            "mp3_url": "https://archive.org/download/gd1989-07-15.118804.aud-mtx.dak5245-pzm.flac16/11.mp3",
+            "song_ids": [
+              "song_m6kq8a1d"
+            ]
+          },
+          {
+            "track_id": "track_516qw57me3en531jp8arzq9ej9",
+            "title": "Smokestack Lightnin' ->",
+            "position": 12,
+            "duration_seconds": 508,
+            "mp3_url": "https://archive.org/download/gd1989-07-15.118804.aud-mtx.dak5245-pzm.flac16/12.mp3",
+            "song_ids": [
+              "song_r8hvgm86"
+            ]
+          }
+        ],
+        "taper": "Robert Mullen",
+        "transferrer": "Robert Mullen",
+        "review_count": 2
+      },
+      {
+        "source_id": "source_3pm7kpr0818fj37bgt6egtrka6",
+        "upstream_identifier": "gd1989-07-15.sbd.miller.97307.sbeok.flac16",
+        "recording_type": "SBD",
+        "is_soundboard": true,
+        "avg_rating_weighted": 3.891038417816162,
+        "tracks": [
+          {
+            "track_id": "track_7tfj0m1ycyvr5rj0pwqxtmg9e1",
+            "title": "Truckin' ->",
+            "position": 13,
+            "duration_seconds": 485,
+            "mp3_url": "https://archive.org/download/gd1989-07-15.sbd.miller.97307.sbeok.flac16/gd89-07-15d2t04.mp3",
+            "song_ids": [
+              "song_m6kq8a1d"
+            ]
+          },
+          {
+            "track_id": "track_2rahmd0b8war6fkpx643d5rwrr",
+            "title": "Smokestack Lightnin' ->",
+            "position": 14,
+            "duration_seconds": 627,
+            "mp3_url": "https://archive.org/download/gd1989-07-15.sbd.miller.97307.sbeok.flac16/gd89-07-15d2t05.mp3",
+            "song_ids": [
+              "song_r8hvgm86"
+            ]
+          }
+        ],
+        "taper": "",
+        "transferrer": "Charlie Miller",
+        "review_count": 3
+      }
+    ],
+    "published_source_count": 6,
+    "playback_verified": false
+  },
+  "morning-performance-97f23d005dc5811af058676b": {
+    "status": "matched",
+    "show_id": "show_48adepr5s7vtqb6k1115xj0srd",
+    "artist_id": "artist_3qmp7zjbg1rpebhtyfy43096vj",
+    "artist_venue_id": "artist_venue_dnewayfh",
+    "recording": {
+      "source_id": "source_370cm1tsmnkcbdcxaefcqgc0ga",
+      "upstream_identifier": "gd91-06-17.sbd.gardner.3591.sbeok.shnf",
+      "recording_type": "SBD",
+      "is_soundboard": true,
+      "avg_rating_weighted": 5.793681621551514,
+      "tracks": [
+        {
+          "track_id": "track_6j322gxfdztsfwp4wav7a5sw1n",
+          "title": "Walkin' Blues",
+          "position": 2,
+          "duration_seconds": 396,
+          "mp3_url": "https://archive.org/download/gd91-06-17.sbd.gardner.3591.sbeok.shnf/gd1991-06-17d1t02.mp3",
+          "song_ids": [
+            "song_mz78j61r"
+          ]
+        }
+      ],
+      "taper": "",
+      "transferrer": "",
+      "review_count": 60
+    },
+    "alternatives": [
+      {
+        "source_id": "source_7n7vmddh3yff158ay0schxnryp",
+        "upstream_identifier": "gd91-06-17.sbd.miller.25608.sbeok.shnf",
+        "recording_type": "SBD",
+        "is_soundboard": true,
+        "avg_rating_weighted": 5.5857977867126465,
+        "tracks": [
+          {
+            "track_id": "track_73fvysdy15hzm2539k566w45yb",
+            "title": "Walkin' Blues",
+            "position": 3,
+            "duration_seconds": 421,
+            "mp3_url": "https://archive.org/download/gd91-06-17.sbd.miller.25608.sbeok.shnf/gd91-06-17d1t03.mp3",
+            "song_ids": [
+              "song_mz78j61r"
+            ]
+          }
+        ],
+        "taper": "",
+        "transferrer": "Charlie Miller",
+        "review_count": 16
+      },
+      {
+        "source_id": "source_64s8m9y6zfgy5g28fyy6489k9c",
+        "upstream_identifier": "gd1991-06-17.mtx.dan.31606.sbeok.flac16",
+        "recording_type": "Matrix",
+        "is_soundboard": true,
+        "avg_rating_weighted": 5.574708938598633,
+        "tracks": [
+          {
+            "track_id": "track_3k2awrnnevep1xe2zd9yb5tp6h",
+            "title": "Walkin' Blues",
+            "position": 3,
+            "duration_seconds": 420,
+            "mp3_url": "https://archive.org/download/gd1991-06-17.mtx.dan.31606.sbeok.flac16/gd1991-06-17-mtx-d1t03.mp3",
+            "song_ids": [
+              "song_mz78j61r"
+            ]
+          }
+        ],
+        "taper": "Curtis Claymont",
+        "transferrer": "Dan Haugh",
+        "review_count": 10
+      },
+      {
+        "source_id": "source_0a4wn6psk1pqh3357wd7f696mj",
+        "upstream_identifier": "gd1991-06-17.fob.brennecke-young.GEMS.95644.flac16",
+        "recording_type": "AUD",
+        "is_soundboard": false,
+        "avg_rating_weighted": 5.4644389152526855,
+        "tracks": [
+          {
+            "track_id": "track_15tx6damhyv0v386qyswcnex3w",
+            "title": "Walkin' Blues",
+            "position": 3,
+            "duration_seconds": 421,
+            "mp3_url": "https://archive.org/download/gd1991-06-17.fob.brennecke-young.GEMS.95644.flac16/gd91-06-17.GEMS.d1t03.mp3",
+            "song_ids": [
+              "song_mz78j61r"
+            ]
+          }
+        ],
+        "taper": "James Young and Clay Brennecke",
+        "transferrer": "Todd Evans and Jamie Waddell",
+        "review_count": 7
+      },
+      {
+        "source_id": "source_54nbe3p88kptbz3qzm7jkdbq55",
+        "upstream_identifier": "gd1991-06-17.128692.mtx.dusborne.flac16",
+        "recording_type": "Matrix",
+        "is_soundboard": true,
+        "avg_rating_weighted": 5.432994365692139,
+        "tracks": [
+          {
+            "track_id": "track_1mxqfqf02mwatew0yyh7qvtfsj",
+            "title": "Walkin' Blues",
+            "position": 3,
+            "duration_seconds": 421,
+            "mp3_url": "https://archive.org/download/gd1991-06-17.128692.mtx.dusborne.flac16/gd91-06-17s1t03.mp3",
+            "song_ids": [
+              "song_mz78j61r"
+            ]
+          }
+        ],
+        "taper": "",
+        "transferrer": "Matrix by Dave Usborne",
+        "review_count": 6
+      },
+      {
+        "source_id": "source_2rkrj073e8ytpkge8e8tx99tdn",
+        "upstream_identifier": "gd1991-06-17.aud.andrewf.86660.sbeok.flac16",
+        "recording_type": "AUD",
+        "is_soundboard": false,
+        "avg_rating_weighted": 5.291478157043457,
+        "tracks": [
+          {
+            "track_id": "track_3wzhq36sv1y55765r41n6wkqq4",
+            "title": "Walkin' Blues",
+            "position": 3,
+            "duration_seconds": 422,
+            "mp3_url": "https://archive.org/download/gd1991-06-17.aud.andrewf.86660.sbeok.flac16/gd1991-06-17d1t03.mp3",
+            "song_ids": [
+              "song_mz78j61r"
+            ]
+          }
+        ],
+        "taper": "Andrew F",
+        "transferrer": "Andrew F",
+        "review_count": 3
+      },
+      {
+        "source_id": "source_27sckwvaf3nknafzt0t0f6aq98",
+        "upstream_identifier": "gd1991-06-17.135941.5-1.tobin.flac1648",
+        "recording_type": "unknown",
+        "is_soundboard": true,
+        "avg_rating_weighted": 5.270317554473877,
+        "tracks": [
+          {
+            "track_id": "track_3rq3ckxfr6tkyc1q345jdggec1",
+            "title": "Walkin' Blues",
+            "position": 3,
+            "duration_seconds": 421,
+            "mp3_url": "https://archive.org/download/gd1991-06-17.135941.5-1.tobin.flac1648/gd1991-06-17s1t03.mp3",
+            "song_ids": [
+              "song_mz78j61r"
+            ]
+          }
+        ],
+        "taper": "",
+        "transferrer": "5.1 Surround Sound Mix by Kevin Tobin",
+        "review_count": 1
+      },
+      {
+        "source_id": "source_44ckkzmj0xj4hx9x4vbap3vem2",
+        "upstream_identifier": "gd1991-06-17.dts.dan.33670.sbeok.flac16",
+        "recording_type": "unknown",
+        "is_soundboard": false,
+        "avg_rating_weighted": 5.21058464050293,
+        "tracks": [
+          {
+            "track_id": "track_05zr019k8sxpea3krv4a4cpeh0",
+            "title": "Walkin' Blues",
+            "position": 3,
+            "duration_seconds": 420,
+            "mp3_url": "https://archive.org/download/gd1991-06-17.dts.dan.33670.sbeok.flac16/gd1991-06-17-dts-d1t03.mp3",
+            "song_ids": [
+              "song_mz78j61r"
+            ]
+          }
+        ],
+        "taper": "",
+        "transferrer": "Dan Haugh",
+        "review_count": 1
+      }
+    ],
+    "published_source_count": 8,
+    "playback_verified": false
   }
 }
