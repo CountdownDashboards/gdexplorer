@@ -3,12 +3,23 @@ const $=id=>document.getElementById(id);
 const colors=['#326d81','#695c9d','#3f806c','#8c6947','#566d97','#8d5f76','#527981','#7e7751','#5a6983','#5e8c78'];
 let model,collection;
 let catalog=[],frame=1,filter=null,timer=null,episodes=[],episodeStarts=new Map(),episodeSizes=new Map(),metadataGeneration=0;
-let crewTimeline=null,crewActive='',crewLoadGeneration=0,crewLoadFailed=false;
+let crewTimeline=null,crewActive='',crewDayActive='',crewLoadGeneration=0,crewLoadFailed=false;
+const crewExpandedCharts=new Set();
 const totalFrames=()=>morning()?(crewTimeline?.days.length||1):catalog.length;
 let scope='cumulative',episodeQueue=null,metadataReady=false,metadataFailed=false;
+const scopeModes=['episode','year','cumulative'];
+function syncScopeControls(){
+ for(const mode of scopeModes)$('scope-'+mode).setAttribute('aria-pressed',String(scope===mode));
+}
+
 const morning=()=>GDCollections.morningCrew?.(collection)===true;
 const chronological=()=>collection?.kind==='chronological';
-const defaultScope=()=>chronological()&&['year','episode'].includes(collection?.ui?.default_chart_scope)?collection.ui.default_chart_scope:'cumulative';
+function defaultScope(){
+ if(!chronological())return 'cumulative';
+ const configured=collection?.ui?.default_chart_scope;
+ if(scopeModes.includes(configured))return configured;
+ return collection.id==='gdhour-2020-2026'?'episode':'cumulative';
+}
 const episodeLabel=()=>collection?.ui?.episode_label||'Broadcast';
 let pilot={},currentPlaybackId=null,recording=null,recordingChoices=[],trackIndex=0,playerGeneration=0,playerOpen=false;
 const fmt=n=>Number(n).toLocaleString();
@@ -27,28 +38,55 @@ function rowsForScope(rows,r){
 }
 const availabilityColors={'Playback matched':'#367667','Not matched':'#966044','Non-concert recording':'#626ba1'};
 function barColor(key){let hash=0;for(const letter of key)hash=(hash*31+letter.charCodeAt(0))>>>0;return colors[hash%colors.length]}
-function setFilter(key,value){if(cumulativeEpisodeCharts()){stopReplay();if(episodeQueue){stopEpisode();closePlayer()}scope='cumulative';$('chart-scope').value=scope;}filter=filter&&filter.key===key&&filter.value===value?null:{key,value};render()}
+function setCrewFilter(next,selectedEntry=''){
+ stopReplay();if(episodeQueue){stopEpisode();closePlayer()}
+ if(!filter&&next)crewDayActive=crewActive;
+ crewActive=next?selectedEntry:crewDayActive;filter=next;
+ if(!next)crewDayActive='';
+ render();$('recent').closest('.table-scroll').scrollTop=0;if(selectedEntry&&crewActive===selectedEntry)scrollPlaylistRow(selectedEntry);
+}
+function setFilter(key,value){if(morning()){setCrewFilter(filter?.key===key&&filter.value===value?null:{key,value});return}if(cumulativeEpisodeCharts()){stopReplay();if(episodeQueue){stopEpisode();closePlayer()}scope='cumulative';syncScopeControls();}filter=filter&&filter.key===key&&filter.value===value?null:{key,value};render()}
+// Charts can be below the fold; show the freshly filtered results, not the slider.
+function selectChartBar(key,value){
+ setFilter(key,value);
+ const heading=$('recent-title'),panel=heading.closest('.recent');
+ $('recent').closest('.table-scroll').scrollTop=0;
+ heading.focus({preventScroll:true});
+ const rect=panel.getBoundingClientRect();
+ if(rect.top<0||rect.bottom>window.innerHeight)panel.scrollIntoView({block:'start',inline:'nearest'});
+}
 function bars(id,key,rows){
- const data=aggregate(rows,key).slice(0,10),host=$(id),max=Math.max(1,...data.map(d=>d.count));host.replaceChildren();
+ const all=aggregate(morning()?rows.filter(r=>r[key]!=null&&r[key]!==''):rows,key);
+ const eligible=morning()?all.filter(d=>d.count>=2):all;
+ const expanded=morning()&&crewExpandedCharts.has(id);
+ const data=expanded?eligible:eligible.slice(0,10),host=$(id),max=Math.max(1,...data.map(d=>d.count));host.replaceChildren();
+ const more=$(id+'-more');
+ if(more){
+  more.hidden=!morning()||eligible.length<=10;
+  more.textContent=expanded?'See less':'See more ('+fmt(eligible.length-10)+')';
+  more.setAttribute('aria-expanded',String(expanded));
+  more.onclick=()=>{if(expanded)crewExpandedCharts.delete(id);else crewExpandedCharts.add(id);bars(id,key,rows);if(expanded)host.scrollTop=0};
+ }
+ if(morning()&&!data.length)host.append(node('p','chart-note','No entries with 2 or more recommendations.'));
  for(const item of data){
-  const label=key==='date'?item.key+' · '+item.row.venue:item.key;
+  const label=key==='date'?[item.key,item.row.venue].filter(Boolean).join(' · '):item.key;
   const b=node('button','bar');b.type='button';b.title=label+' ('+item.count+')';b.setAttribute('aria-label',b.title);
   b.setAttribute('aria-pressed',String(filter?.key===key&&filter.value===item.key));
   const fill=node('span','bar-fill');fill.style.setProperty('--width',100*item.count/max+'%');fill.style.setProperty('--color',key==='availability'?availabilityColors[item.key]||barColor(item.key):barColor(item.key));
-  b.append(fill,node('span','bar-label',label),node('span','bar-count',fmt(item.count)+(key==='availability'?' · '+(100*item.count/rows.length).toFixed(1)+'%':'')));b.onclick=()=>setFilter(key,item.key);host.append(b);
+  b.append(fill,node('span','bar-label',label),node('span','bar-count',fmt(item.count)+(key==='availability'?' · '+(100*item.count/rows.length).toFixed(1)+'%':'')));b.onclick=()=>selectChartBar(key,item.key);host.append(b);
  }
 }
 function yearChart(rows){
  const counts=new Map(aggregate(rows.filter(r=>Number.isInteger(r.year)),'year').map(d=>[Number(d.key),d.count]));const max=Math.max(1,...counts.values());const host=$('years');host.replaceChildren();
- const knownYears=catalog.map(r=>r.year).filter(Number.isInteger);
+ const knownYears=(morning()?(crewTimeline?.posts||catalog):catalog).map(r=>r.year).filter(Number.isInteger);
  if(!knownYears.length)return;
  const first=Math.min(...knownYears),last=Math.max(...knownYears);host.style.setProperty('--year-count',last-first+1);
  for(let year=first;year<=last;year++){
-  const count=counts.get(year)||0, b=node('button','year-bar');b.type='button';b.title=year+': '+count+(chronological()?' selections':' performances');b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',String(filter?.key==='year'&&filter.value===String(year)));
+  const count=counts.get(year)||0, b=node('button','year-bar');b.type='button';b.title=year+': '+count+(morning()?' recommendations':chronological()?' selections':' performances');b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',String(filter?.key==='year'&&filter.value===String(year)));
   const area=node('div','year-area');area.style.setProperty('--height',100*count/max+'%');area.style.setProperty('--min-height',count?'2px':'0px');
   const fill=node('span','year-fill');area.append(fill);if(count&&(!chronological()||count===max))area.append(node('span','year-value',String(count)));
   b.append(area,node('span','year-label',(chronological()?year%10===0:year%5===0)||year===first||year===last?String(year):'·'));
-  b.onclick=()=>setFilter('year',String(year));host.append(b);
+  b.onclick=()=>selectChartBar('year',String(year));host.append(b);
  }
 }
 const hasVotes=()=>catalog.some(r=>r.votes!==null);
@@ -108,8 +146,7 @@ function recent(rows){
  const episodeRows=isEpisode?catalog.filter(x=>x.event_id===active.event_id):[];
  const playable=episodeRows.filter(x=>playableRecording(pilot[x.id])).length;
  $('play-episode').hidden=!isEpisode;
- $('play-episode').disabled=!episodeQueue&&(!metadataReady||!playable);
- $('play-episode').textContent=episodeQueue?'■ Stop':'▶ Play tracks';
+ updateBroadcastPlayButton(playable);
  $('episode-note').hidden=!isEpisode;
  $('episode-note').textContent=(metadataReady?playable+' of '+episodeRows.length+' matched':metadataFailed?'Recording metadata unavailable':'Loading recording metadata…')+' · Relisten recordings, not broadcast audio';
  if(!displayed.length){const tr=node('tr'),td=node('td','empty','No selections for this filter.');td.colSpan=hasVotes()?3:2;tr.append(td);body.append(tr);return}
@@ -204,23 +241,56 @@ function updatePlayback(row){
  if(entry&&!recording)playerStatus(GDCollections.recordingNote(row,entry.status));
  else if(chronological()&&!entry)playerStatus(metadataFailed?'Recording metadata unavailable.':'Loading recording metadata…');
 }
+function crewResultRows(){
+ if(!crewTimeline)return [];
+ if(filter)return matching(crewTimeline.posts,filter);
+ return crewTimeline.byDay.get(crewTimeline.days[frame-1])||[];
+}
+function playableCrewRows(){
+ return crewResultRows().filter(r=>r.playback_available!==false&&r.identity_status!=='unresolved'&&playableRecording(pilot[r.id]));
+}
+function updateCrewPlayButton(){
+ const b=$('play-episode'),n=metadataReady?playableCrewRows().length:0,playing=!!episodeQueue?.crew;
+ b.hidden=!crewTimeline;
+ b.disabled=!playing&&(!metadataReady||!n);
+ b.textContent=playing?'■ Stop':metadataReady?'▶ Play '+fmt(n)+(n===1?' track':' tracks'):'▶ Play tracks';
+ b.title=playing?'Stop '+(episodeQueue.filtered?'results':'date')+' playback':metadataReady?'Play '+n+' playable recommendations in posting order':'Recording metadata loading';
+}
+function updateBroadcastPlayButton(n){
+ const b=$('play-episode'),playing=!!episodeQueue;
+ if(n===undefined)n=metadataReady&&catalog.length?catalog.filter(r=>r.event_id===catalog[frame-1]?.event_id&&playableRecording(pilot[r.id])).length:0;
+ b.disabled=!playing&&(!metadataReady||!n);
+ b.textContent=playing?'■ Stop':metadataReady?'▶ Play '+fmt(n)+(n===1?' track':' tracks'):'▶ Play tracks';
+ b.title=playing?'Stop episode playback':metadataReady?'Play '+fmt(n)+' matched selections in broadcast order, starting at the first match':metadataFailed?'Recording metadata unavailable':'Recording metadata loading';
+}
 function stopEpisode(){
  episodeQueue=null;
- $('play-episode').textContent='▶ Play tracks';
+ if(morning())updateCrewPlayButton();else if(chronological())updateBroadcastPlayButton();else $('play-episode').textContent='▶ Play tracks';
 }
 function finishEpisode(message){
  stopEpisode();closePlayer();render();playerStatus(message);
 }
 function advanceEpisode(){
  if(!episodeQueue)return;
+ if(episodeQueue.crew){
+  const next=episodeQueue.entries.shift();
+  if(!next){finishEpisode(episodeQueue.filtered?'Results playback complete.':'Date playback complete.');return}
+  crewActive=next.entry_id;render();scrollPlaylistRow(crewActive);playTrack(0);return;
+ }
  const next=episodeQueue.positions.shift();
  if(next===undefined){finishEpisode('Episode playback complete.');return}
  if(isMayer())mayerOpenEntry=catalog[next-1]?.entry_id||null;
  jumpTo(next,true);if(isMayer())scrollPlaylistRow(mayerOpenEntry);playTrack(0);
 }
 function playEpisode(){
- if(episodeQueue){finishEpisode('Episode playback stopped.');return}
- stopReplay();closePlayer();filter=null;
+ if(episodeQueue){finishEpisode(morning()?(episodeQueue.filtered?'Results playback stopped.':'Date playback stopped.'):'Episode playback stopped.');return}
+ stopReplay();closePlayer();
+ if(morning()){
+  const entries=playableCrewRows();
+  if(!entries.length)return;
+  currentPlaybackId=null;episodeQueue={crew:true,filtered:!!filter,entries};advanceEpisode();return;
+ }
+ filter=null;
  const current=catalog[frame-1];
  const positions=catalog.map((r,i)=>({r,i})).filter(({r})=>r.event_id===current.event_id&&playableRecording(pilot[r.id])).map(({i})=>i+1);
  if(!positions.length)return;
@@ -284,7 +354,7 @@ function setupEpisodes(){
   group.append(new Option(['#'+event.program_number,event.date,event.host,episodeSizes.get(event.id)+' selections'].filter(Boolean).join(' · '),event.id));
  }
 }
-function jumpEpisode(id){stopReplay();filter=null;const n=episodeStarts.get(id);if(n)jumpTo(n)}
+function jumpEpisode(id){const n=episodeStarts.get(id);if(!n)return;stopReplay();filter=null;scope='episode';syncScopeControls();jumpTo(n)}
 function updateEpisode(r){
  if(!chronological())return;
  $('episode').value=r.event_id;const index=episodes.findIndex(e=>e.id===r.event_id);
@@ -370,8 +440,16 @@ async function loadConcertMetadata(){
   if(morning()){if(crewTimeline)renderMorning()}else if(catalog.length)updatePoster(catalog[frame-1]);
  }catch(_err){/* Optional artwork: leave the reserved placeholder. */}
 }
+function renderCardFilters(r){
+ const inPlace=morning()||isMayer(),song=$('card-song-filter'),show=$('card-show-filter');
+ $('song-link').hidden=inPlace||!r?.song;$('show-link').hidden=inPlace||!r?.date;
+ song.hidden=!inPlace||!r?.song;show.hidden=!inPlace||!r?.date;
+ const apply=(key,value)=>{if(morning())setCrewFilter({key,value},r.entry_id);else if(isMayer()&&(filter?.key!==key||filter.value!==value))setFilter(key,value)};
+ song.onclick=inPlace&&r?.song?()=>apply('song',r.song):null;
+ show.onclick=inPlace&&r?.date?()=>apply('date',r.date):null;
+}
 function renderMorning(deferPoster=false){
- const timeline=crewTimeline,day=timeline?.days[frame-1],all=day?timeline.byDay.get(day)||[]:[],list=matching(all,filter);
+ const timeline=crewTimeline,day=timeline?.days[frame-1],all=day?timeline.byDay.get(day)||[]:[],list=crewResultRows();
  const r=list.find(x=>x.entry_id===crewActive)||list[0];crewActive=r?.entry_id||'';
  $('frame').value=String(frame);$('frame').max=totalFrames();$('frame').disabled=!timeline;
  $('position').textContent=day?GDCollections.crewDayLabel(day):'—';
@@ -380,45 +458,45 @@ function renderMorning(deferPoster=false){
  for(const id of ['next','finish'])$(id).disabled=!timeline||frame===totalFrames();
  $('replay').disabled=!timeline;$('current-heading').textContent='Selected performance';
  $('current-rank').hidden=true;$('current-artist').hidden=true;$('source-context').hidden=true;$('version-metric').hidden=true;
- $('current-song').textContent=r?r.song:day?'No recommendations':crewLoadFailed?'Recommendations unavailable':'Loading…';
+ $('current-song').textContent=r?r.song:day?(filter?'No matching recommendations':'No recommendations'):crewLoadFailed?'Recommendations unavailable':'Loading…';
  $('current-song').classList.toggle('long-title',Boolean(r&&r.song.length>40));
- $('current-date').textContent=r?GDCollections.displayDate(r):'';$('current-venue').textContent=r?GDCollections.displayVenue(r):'';
+ $('current-date').textContent=r?GDCollections.displayDate(r):'';$('current-venue').textContent=r?(r.identity_status==='unresolved'?'Playback unavailable · performance not verified':r.playback_available===false?[GDCollections.displayVenue(r),'Playback unavailable'].join(' · '):GDCollections.displayVenue(r)):'';
  $('selection-info').textContent=r?[GDCollections.crewTime(r.post_ms)+' ET',...(r.curator_names||[])].join(' · '):'';$('selection-info').hidden=!r;
- $('metrics').hidden=!r;$('votes-metric').hidden=!r;$('current-votes').textContent=r?fmt(r.votes):'';$('votes-label').textContent='curator votes';
- $('song-link').hidden=!r;$('show-link').hidden=!r||!r.date;
+ $('metrics').hidden=!r||r.identity_status==='unresolved';$('votes-metric').hidden=!r||r.identity_status==='unresolved';$('current-votes').textContent=r&&r.identity_status!=='unresolved'?fmt(r.votes):'';$('votes-label').textContent='curator votes';
+ renderCardFilters(r);
  const params={collection:collection.id};const url=(extra)=>'../explore/?'+new URLSearchParams({...params,...extra});
- const origin=day?{from_day:day,from_post:r?.entry_id||''}:{};
- $('song-link').href=url({song:r?.song||'',...origin});$('show-link').href=url({date:r?.date||'',...origin});
- $('explore-link').href=url(day?{day}:{});$('explore-link').textContent='Explore recommendations ›';
- if(r){updatePlayback(r);updatePoster(r,deferPoster)}else{if(currentPlaybackId){closePlayer();currentPlaybackId=null}recording=null;$('playback').hidden=true;updatePoster({id:null},deferPoster)}
+ const origin=day?{from_day:day,from_post:(filter?crewDayActive:r?.entry_id)||''}:{};
+ $('explore-link').href=url(filter?{scope:'all',[filter.key]:filter.value,...origin}:day?{day}:{});$('explore-link').textContent='Explore recommendations ›';
+ if(r&&r.playback_available!==false&&r.identity_status!=='unresolved'){updatePlayback(r);updatePoster(r,deferPoster)}else{if(currentPlaybackId){closePlayer();currentPlaybackId=null}recording=null;$('playback').hidden=true;updatePoster({id:null},deferPoster)}
  $('scope-note').hidden=true;$('song-chart-panel').hidden=false;
  document.documentElement.classList.remove('episode-layout');
  $('order-heading').textContent='Performance';$('track-heading').textContent='Concert date';$('votes-heading').hidden=true;
  $('recent').closest('table').classList.add('no-votes');
- $('recent-title').textContent=day?'Recommendations on '+GDCollections.crewDayLabel(day):'Daily recommendations';
- $('clear-filter').hidden=!filter;$('play-episode').hidden=true;
- $('episode-note').hidden=!day;$('episode-note').textContent=(timeline?.coverageNote||'Recommended performances by the Morning Crew')+(filter?' · '+list.length+' of '+all.length+' · '+filter.value:'');
+ $('recent-title').textContent=filter?filter.value+' · '+fmt(list.length)+' recommendations':day?'Recommendations on '+GDCollections.crewDayLabel(day):'Daily recommendations';
+ $('clear-filter').hidden=!filter;updateCrewPlayButton();
+ $('episode-note').hidden=!day;$('episode-note').textContent=(timeline?.coverageNote||'Recommended performances by the Morning Crew')+(filter?' · All dates · Posting order':'');
  const host=$('recent');host.replaceChildren();
- if(!list.length){const tr=node('tr'),td=node('td','empty',day?'No matching recommendations this day.':crewLoadFailed?'Vote data unavailable.':'Loading…');td.colSpan=2;tr.append(td);host.append(tr)}
+ if(!list.length){const tr=node('tr'),td=node('td','empty',day?(filter?'No matching recommendations.':'No recommendations this day.'):crewLoadFailed?'Vote data unavailable.':'Loading…');td.colSpan=2;tr.append(td);host.append(tr)}
  for(const p of list){
-   const tr=node('tr'),title=node('td'),date=node('td','',GDCollections.displayDate(p)),button=node('button','jump',p.song);
+   const tr=node('tr'),title=node('td'),date=node('td','',GDCollections.displayDate(p)),button=node('button','jump',p.song);tr.dataset.entryId=p.entry_id;
    const tooltip=GDCollections.crewTime(p.post_ms)+' ET';
    tr.title=tooltip;button.type='button';button.title=tooltip;button.setAttribute('aria-label',p.song+' · '+GDCollections.displayDate(p)+' · '+tooltip);
    if(p.entry_id===crewActive){tr.className='episode-current';button.setAttribute('aria-current','true')}
-   button.onclick=()=>{stopReplay();crewActive=p.entry_id;render()};
-   title.append(button);tr.append(title,date);host.append(tr);
+   button.onclick=()=>{stopReplay();if(episodeQueue){stopEpisode();closePlayer()}crewActive=p.entry_id;render()};
+   title.append(button);if(filter)title.append(node('div','row-date','Shared '+GDCollections.crewDayLabel(p.recommendation_day)));if(p.playback_available===false)title.append(node('div','row-date','Playback unavailable'));tr.append(title,date);host.append(tr);
  }
- const chartRows=day?timeline.through(day):[];
+ const chartRows=filter?(timeline?.posts||[]):day?timeline.through(day):[];
  bars('songs','song',chartRows);bars('concerts','date',chartRows);bars('venues','venue',chartRows);yearChart(chartRows);
- $('years-note').textContent=fmt(chartRows.length)+' distinct performances through selected day';
- if(day){const query=new URLSearchParams({...params,day});if(crewActive)query.set('post',crewActive);history.replaceState(null,'',location.pathname+'?'+query)}
+ $('years-note').textContent=fmt(chartRows.length)+(filter?' recommendations · All dates':' recommendations through selected day');
+ if(day){const query=new URLSearchParams({...params,day});const dayPost=filter?crewDayActive:crewActive;if(dayPost)query.set('post',dayPost);history.replaceState(null,'',location.pathname+'?'+query)}
 }
 async function loadMorning(requested,legacyRank){
  const generation=++crewLoadGeneration,chosen=collection;
  try{
   const [data,names]=await Promise.all([GDCollections.morningVotes(chosen),GDCollections.morningCurators()]);
   if(generation!==crewLoadGeneration||collection!==chosen)return;
-  crewTimeline=GDCollections.morningTimeline(catalog,data,names);
+  crewTimeline=GDCollections.morningTimeline(catalog,data,names,name=>GDCollections.canonicalSong(model,name));
+  $('subtitle').textContent='Morning Crew · '+fmt(crewTimeline.recommendationCount)+' track & sequence recommendations · Playback via Relisten';
   let day=requested?.day,post=requested?.post;
   if(!day&&legacyRank){const r=catalog.find(r=>r.rank===legacyRank),p=r&&crewTimeline.byPerformance.get(r.id)?.at(-1);if(p){day=p.recommendation_day;post=p.entry_id}}
   const i=crewTimeline.days.indexOf(day);
@@ -434,7 +512,7 @@ function render(deferPoster=false){
  if(!catalog.length)return;
  const rows=revealedRows(catalog,frame),r=rows[rows.length-1];
  $('frame').value=String(frame);$('position').textContent=label(r);$('revealed').textContent=rows.length+' of '+catalog.length+(chronological()?'':' revealed');
- $('current-rank').hidden=false;$('song-link').hidden=false;$('explore-link').textContent='Explore performances ›';
+ $('current-rank').hidden=false;renderCardFilters(r);$('explore-link').textContent='Explore performances ›';
  $('current-rank').textContent=label(r);$('current-song').textContent=r.song;$('current-date').textContent=GDCollections.displayDate(r);$('current-venue').textContent=GDCollections.displayVenue(r);
  $('current-artist').textContent=r.artist;$('current-artist').hidden=!chronological();
  const source=chronological()?GDCollections.sourceInfo(r):null;
@@ -448,7 +526,7 @@ function render(deferPoster=false){
  const selection=morning()?(r.last_recommended?'Last recommended '+r.last_recommended:''):[r.selection_date?'Broadcast '+r.selection_date:null,r.event_title,r.host].filter(Boolean).join(' · ');
  $('selection-info').textContent=selection;$('selection-info').hidden=!selection;
  const params=collection.id===model.defaultId?{}:{collection:collection.id};
- $('song-link').href='../explore/?'+new URLSearchParams({...params,song:r.song});$('show-link').href='../explore/?'+new URLSearchParams({...params,date:r.date||''});$('show-link').hidden=!r.date;
+ $('song-link').href='../explore/?'+new URLSearchParams({...params,song:r.song});$('show-link').href='../explore/?'+new URLSearchParams({...params,date:r.date||''});
  $('explore-link').href='../explore/'+(collection.id===model.defaultId?'':'?'+new URLSearchParams(params));
  updatePlayback(r);updatePoster(r,deferPoster);
  $('prev').disabled=frame===1;$('next').disabled=frame===catalog.length;
@@ -461,32 +539,33 @@ function render(deferPoster=false){
  $('scope-note').hidden=!chronological();
  $('scope-note').textContent=(scope==='year'?'Broadcast year '+r.broadcast_year+' to date':scope==='episode'?'Full '+episodeLabel().toLowerCase()+' #'+r.program_number:'Through current selection')+' · '+fmt(scoped.length)+' selections'+(cumulativeEpisodeCharts()?' · Cumulative charts through selection '+fmt(chartRows.length):'');
  recent(scoped);updateEpisode(r);
- if(chronological()){bars('songs','artist',chartRows);if(!episodeLayout)bars('concerts','song',chartRows);bars('venues','availability',chartRows);$('years-note').textContent=fmt(chartRows.filter(x=>!Number.isInteger(x.year)).length)+' without known performance year · Hover for counts'}
+ if(chronological()){bars('songs','artist',chartRows);if(!episodeLayout)bars('concerts',isMayer()?'date':'song',isMayer()?chartRows.filter(x=>x.date):chartRows);bars('venues',isMayer()?'song':'availability',chartRows);$('years-note').textContent=fmt(chartRows.filter(x=>!Number.isInteger(x.year)).length)+' without known performance year · Hover for counts'}
  else{bars('songs','song',rows);bars('concerts','date',rows);bars('venues','venue',rows);$('years-note').textContent='Selected performances only'}
  yearChart(chartRows);
  const query=new URLSearchParams(params);query.set(collection.kind==='ranked'?'rank':'position',GDCollections.number(r,collection));if(chronological()){query.set('entry',r.entry_id);if(scope!==defaultScope())query.set('scope',scope);}
  history.replaceState(null,'',location.pathname+'?'+query);
 }
-function jumpTo(n,fromQueue=false,deferPoster=false){if(n===null||!Number.isFinite(n))return;if(!fromQueue&&episodeQueue){stopEpisode();closePlayer()}if(morning()){crewActive='';filter=null}const next=Math.max(1,Math.min(totalFrames(),n));if(isMayer()&&!fromQueue&&catalog[next-1]?.event_id!==catalog[frame-1]?.event_id)mayerOpenEntry=null;frame=next;render(deferPoster)}
+function jumpTo(n,fromQueue=false,deferPoster=false){if(n===null||!Number.isFinite(n))return;if(!fromQueue&&episodeQueue){stopEpisode();closePlayer()}if(morning()){crewActive='';crewDayActive='';filter=null}const next=Math.max(1,Math.min(totalFrames(),n));if(isMayer()&&!fromQueue&&catalog[next-1]?.event_id!==catalog[frame-1]?.event_id)mayerOpenEntry=null;frame=next;render(deferPoster)}
 function stopReplay(){if(timer!==null)clearInterval(timer);timer=null;$('replay').textContent='Replay';}
 function replay(){if(timer!==null){stopReplay();return}stopEpisode();closePlayer();if(frame===totalFrames())jumpTo(1);$('replay').textContent='Pause replay';timer=setInterval(()=>{if(frame>=totalFrames()){stopReplay();return}jumpTo(frame+(chronological()?Number($('replay-speed').value):1));if(frame===totalFrames())stopReplay()},220)}
 function activateCollection(id,requested,requestedScope,requestedDay){
  stopReplay();stopEpisode();closePlayer();filter=null;mayerOpenEntry=null;currentPlaybackId=null;pilot={};metadataReady=false;metadataFailed=false;
- crewLoadGeneration++;crewTimeline=null;crewActive='';crewLoadFailed=false;
+ crewLoadGeneration++;crewTimeline=null;crewActive='';crewDayActive='';crewLoadFailed=false;crewExpandedCharts.clear();
  collection=GDCollections.select(model,id);
  document.documentElement.classList.toggle('morning-crew',morning());
+ document.documentElement.classList.toggle('mayer-countdown',isMayer());
  catalog=GDCollections.rows(model,collection);
- scope=chronological()&&['cumulative','year','episode'].includes(requestedScope)?requestedScope:defaultScope();$('chart-scope').value=scope;
+ scope=chronological()&&['cumulative','year','episode'].includes(requestedScope)?requestedScope:defaultScope();syncScopeControls();
  document.documentElement.classList.toggle('chronological',chronological());
  if(collection.reveal_direction==='reverse')catalog.reverse();
  GDCollections.populate($('collection'),model,collection);
  const ranked=collection.kind==='ranked';
  setupEpisodes();
  $('current-heading').textContent=chronological()?'Current selection':'Current performance';
- $('songs-heading').textContent=chronological()?'Selections by artist':'Performances by song';
- $('years-heading').textContent=chronological()?'Selections by performance year':'Performances by year';
- $('concerts-heading').textContent=chronological()?'Selections by song':'Performances by concert';
- $('venues-heading').textContent=chronological()?'Recording availability':'Performances by venue';
+ $('songs-heading').textContent=morning()?'Recommendations by song':chronological()?'Selections by artist':'Performances by song';
+ $('years-heading').textContent=morning()?'Recommendations by year':chronological()?'Selections by performance year':'Performances by year';
+ $('concerts-heading').textContent=morning()?'Recommendations by concert date':isMayer()?'Selections by concert date':chronological()?'Selections by song':'Performances by concert';
+ $('venues-heading').textContent=morning()?'Recommendations by venue':isMayer()?'Selections by song':chronological()?'Recording availability':'Performances by venue';
  $('track-heading').textContent=chronological()?'Song / Broadcast':'Song / Concert';
  $('replay-speed').value='1';
  $('heading').textContent='GD Explorer';
@@ -501,7 +580,6 @@ function activateCollection(id,requested,requestedScope,requestedDay){
  $('finish').title='Jump to the last performance';
  const index=catalog.findIndex(r=>GDCollections.number(r,collection)===requested);
  frame=index>=0?index+1:ranked?catalog.length:1;
- if($('crew-concert-link'))$('crew-concert-link').hidden=!morning();
  $('frame').disabled=morning();$('replay').disabled=morning();$('frame').setAttribute('aria-label',morning()?'Recommendation day':'Countdown progress');
  $('prev').setAttribute('aria-label',morning()?'Previous recommendation day':'Previous reveal');$('next').setAttribute('aria-label',morning()?'Next recommendation day':'Next reveal');
  if(!morning())$('reset').title='Jump to the first performance';
@@ -525,12 +603,12 @@ async function init(){
  activateCollection(chosen.id,requestedPosition(chosen,p),p.get('scope'),{day:p.get('day'),post:p.get('post')});
  $('collection').onchange=e=>activateCollection(e.target.value);
  $('episode').onchange=e=>jumpEpisode(e.target.value);
- $('chart-scope').onchange=e=>{stopReplay();if(episodeQueue){stopEpisode();closePlayer()}scope=e.target.value;filter=null;render()};
+ for(const mode of scopeModes)$('scope-'+mode).onclick=()=>{if(scope===mode)return;stopReplay();if(episodeQueue){stopEpisode();closePlayer()}scope=mode;syncScopeControls();filter=null;render()};
  $('previous-episode').onclick=()=>{const i=episodes.findIndex(e=>e.id===$('episode').value);if(i>0)jumpEpisode(episodes[i-1].id)};
  $('next-episode').onclick=()=>{const i=episodes.findIndex(e=>e.id===$('episode').value);if(i<episodes.length-1)jumpEpisode(episodes[i+1].id)};
  $('frame').oninput=e=>{stopReplay();jumpTo(Number(e.target.value),false,true)};$('frame').onchange=flushPosterRequest;$('prev').onclick=()=>{stopReplay();jumpTo(frame-1)};$('next').onclick=()=>{stopReplay();jumpTo(frame+1)};
  $('reset').onclick=()=>{stopReplay();jumpTo(1)};$('finish').onclick=()=>{stopReplay();jumpTo(totalFrames())};
- $('replay').onclick=replay;$('clear-filter').onclick=()=>{filter=null;render()};
+ $('replay').onclick=replay;$('clear-filter').onclick=()=>{if(morning())setCrewFilter(null);else{filter=null;render()}};
  document.addEventListener('keydown',e=>{if(e.target.closest('input,button,a,select,textarea')||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();stopReplay();jumpTo(frame+(e.key==='ArrowRight'?1:-1))}});
  setupPlayback();render();loadConcertMetadata();
  }catch(err){$('error').hidden=false;$('error').textContent='Could not load the countdown. Serve the project directory over HTTP. '+err.message}

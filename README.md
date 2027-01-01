@@ -1,4 +1,4 @@
-# GD Explorer — three curated collections
+# GD Explorer: four curated collections
 
 An independent fan project for exploring curated collections of Grateful Dead and related music.
 
@@ -16,8 +16,8 @@ total number of times a song was played or a venue visited.
 
 ## Grateful Dead Hour — 2007–2026
 
-A chronological collection of 6,840 music selections from 1,043 broadcasts of
-David Gans’s Grateful Dead Hour, January 1, 2007 through December 21, 2026.
+A chronological collection of 6,847 music selections from 1,044 broadcasts of
+David Gans’s Grateful Dead Hour, January 1, 2007 through December 28, 2026.
 Source: [published program logs](https://gdhour-app.azurewebsites.net/).
 Repeated selections are retained so the collection reflects broadcast order,
 not popularity or concert chronology.
@@ -25,11 +25,11 @@ not popularity or concert chronology.
 - Desktop timeline: move through broadcasts, replay the visual reveal, or select
   an episode. Charts can show all revealed selections, the current broadcast year
   to date, or the entire current episode.
-- Explorer: browse episodes, songs and artists; filter by broadcast year,
-  performance year, venue or concert. Play matched recordings in episode or
-  filtered-result order, with optional autoplay in the Explorer.
-- 5,041 of 6,840 selections (73.7%) have matched Relisten recording metadata;
-  1,648 have no match and 151 are classified as non-concert recordings. Unmatched
+- Explorer: opens on an episode playlist with linked Broadcast year and
+  Episode pickers. Explore collection opens search, filters and charts;
+  playlists and filtered results support playback of matched recordings.
+- 5,194 of 6,847 selections (75.9%) have matched Relisten recording metadata;
+  1,501 have no match and 152 are classified as non-concert recordings. Unmatched
   selections remain visible. Performance dates can differ from broadcast dates.
   When a performance date is unknown, the original program-log release or other
   recording credit is displayed instead of empty concert fields. This preserves
@@ -44,11 +44,54 @@ metadata-based and have not all been individually verified by listening.
 This independent experiment is not affiliated with the Grateful Dead Hour,
 David Gans, HeadyVersion or Relisten.
 
+## Morning Crew
+
+An observed collection of Grateful Dead recommendations shared by selected
+public Bluesky accounts. Morning Crew is the project's informal description,
+not an official group or an endorsement by participants.
+
+- Explorer opens on the Daily Playlist, ordered by recommendation time in
+  Eastern Time. Choose another day, play matched tracks, or Explore collection
+  to search the full collection by song, performance year, concert, venue,
+  artist or recommendation day.
+- The dashboard slider navigates recommendation days; charts drill into
+  matching recommendations. Whole-concert recommendations have a separate view.
+- One vote per distinct account identity per performance/sequence or concert.
+  Repeated shares retain provenance without inflating votes. Unmatched
+  recommendations remain browsable without claiming playable recordings.
+
+The 2026 observation window is closed through December 31 in Eastern Time.
+The collection reflects the observed subset of the selected public feeds;
+closed-window traversal does not guarantee that every post was discoverable.
+
 ## Explore and listen
 
 - `/` — choose Countdown or Explorer (no automatic device redirects).
-- `/countdown/` — interactive countdown from #587 to #1, or choose the chronological Grateful Dead Hour timeline.
-- `/explore/` — mobile-friendly search, filtering, sorting and recording selection.
+- `/countdown/` — interactive countdowns, chronological broadcast timelines and Morning Crew recommendation days.
+- `/explore/` — mobile-friendly playlists, search, filters, charts and recording selection.
+
+### Shared responsive UI (December 31, 2026)
+
+Fan Favorites opens on ranked search results with Filters and Charts closed.
+GD Hour and John Mayer Listening Party open on episode playlists; Morning Crew
+opens on its Daily Playlist. Use Explore collection from a playlist for
+collection-wide search; return to the playlist without having to search for
+the episode or day again.
+
+- In collection exploration, Search remains visible beneath the Filters and
+  Charts controls. Filter and chart panels are independent; closing a panel
+  does not clear active filters. Filter chips and Clear remain available.
+- At viewport widths of 55rem (normally 880 CSS pixels) or more, the header
+  and results share a compact 48rem width when both tools are closed. Opening
+  either expands the workspace into two columns: tools on the left, results
+  on the right. If both are open, Filters are above Charts on the left.
+  The collection picker aligns to the right edge of the active workspace.
+- On narrower screens, filters, charts and results stack vertically using
+  touch-friendly controls. The two-column breakpoint is unchanged.
+- Dashboard Replay and replay speed are hidden on widths up to 899px and
+  short touch viewports (up to 639px high). Desktop replay remains available.
+  Selecting a bar in any dashboard chart, including the year chart, focuses
+  the refreshed results and scrolls them into view when necessary.
 
 561 Fan Favorites entries have matched recording metadata from the Relisten v4 catalog. Choose
 from available recording sources, including soundboards, audience recordings and
@@ -68,22 +111,27 @@ Open http://localhost:8000/.
 
 ## GitHub Pages
 
-Publish the static files from the main branch root. No custom workflow or build
-step is necessary. In the repository, choose Settings → Pages → Deploy from a
-branch → main → / (root).
+The GitHub Actions Pages workflow assembles both committed branches on a push
+to either one: [production (main)](https://countdowndashboards.github.io/gdexplorer/)
+and [staging](https://countdowndashboards.github.io/gdexplorer/staging/).
+Staging is for integration and acceptance; merge into main only after approval.
+The staging deployment inserts a STAGING banner and noindex/nofollow metadata
+into the generated pages. Staging remains publicly accessible.
 
-The release archive excludes the raw API cache, acquisition scripts, historical
-ZIPs and the Cornell experiment. The shared collection model supports both ranked and chronological collections.
+Only static runtime files are published. Raw API caches, acquisition scripts,
+review inputs and historical snapshots remain local. The user handles commits,
+pushes, merges and deployments.
 
 
 ## John Mayer Listening Party
 
-29 reconstructed original episodes, 330 candidate selections, 288 matched
-recordings (87.3%). Based on supplied episode lists and community playlist metadata, not official
-broadcast logs. Reruns excluded; host and guest-host credits are provisional,
+29 reconstructed original episodes, 331 selections, 294 matched
+recordings (88.8% as of December 31, 2026). Based on supplied episode lists and community playlist metadata, not official
+broadcast logs. Replay airings in navigation do not duplicate the original episode selections;
+host and guest-host credits are provisional,
 not an assertion of who curated each selection. Concert recordings are not the
-original radio broadcast audio. Five conflicting dates are withheld from
-playback and performance-year charts; all 330 selections remain visible.
+original radio broadcast audio. Conflicting or unknown performance dates are withheld from
+playback or performance-year charts where appropriate; all selections remain visible.
 Unassigned Spotify evidence is not promoted to the collection.
 
 Open the current local app from the relisten project root:
@@ -100,41 +148,36 @@ autoplay when the Episode scope is selected (the Listening Party default).
 Episode scope expands the playlist across both middle-column panels, hides the
 redundant song-frequency chart, and shows only recording exceptions. In the
 Listening Party, the remaining charts count selections cumulatively through the
-current position; selecting a chart opens the cumulative matching view. Explorer has the usual Songs and
-Artists views, and the Episodes view has a Host picker (counts are episodes).
-The additional Host filter in Songs and Artists counts selections. Credits are
-visible in episode cards and details. The Fan Favorites and GD Hour collections
-remain available in the collection selector.
+current position; selecting a chart opens the cumulative matching view.
+Explorer starts with the episode playlist and an Episode picker, including
+replay airings where documented. Explore collection provides search, an Episode
+filter, Host and Artist filters, performance-year, song, venue and concert
+filters. Credits and optional commentary appear with the relevant playlist
+or expanded selection.
 
-To regenerate **preview data** after changes to the reconciled candidate:
-```sh
-python3 tools/mayer/reconcile.py
-python3 scripts/build_mayer_preview.py
-```
-
-Local UI regression tests (macOS JavaScriptCore; mock DOM/audio, no network):
-```sh
-JSC=/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Helpers/jsc
-"$JSC" tests/mayer-preview.test.js
-"$JSC" tests/mayer-explore.test.js
-```
-
-The earlier preview directories are historical snapshots; the current site is
-the gdexplorer checkout. Do not deploy automatically.
+The earlier preview directories and reconciliation outputs are historical
+evidence, not the current site. Local data preparation, targeted UI regression
+tests and acceptance procedures are documented in the relisten workspace's
+`tools/docs/operations.md`. The current UI is always the `gdexplorer/` checkout.
+Do not deploy automatically.
 
 ### Episode navigation in Explorer
 
-Inside an episode, use **Prev** and **Next** to move through original episodes in
-chronological order. **All episodes** returns to the episode list, restoring its
-previous filters. Moving between episodes does not start or interrupt playback;
-use **Play tracks** to listen to the selected episode.
+Inside an episode, use **Prev**, **Next** or the Episode picker to navigate.
+GD Hour also provides a linked broadcast-year picker; the Listening Party
+uses the episode picker without a separate broadcast-year picker. Use
+**Explore collection** to search across episodes, then **‹ Playlist** to return
+to the selected episode. Use **Play tracks** to play matched selections in
+playlist order.
 
 ### Selection numbering
 
-Explorer song and artist results and the player use episode.selection or
-broadcast.selection labels (e.g. `7.8` and `1633.1`). Within an episode, the
-track number alone is shown. Internal IDs and sequence values are unchanged.
-Fan Favorites retains its popularity ranks.
+GD Hour and Listening Party Explorer results and the player use compact
+episode/track labels such as `E1633·T1` and `E7·T8`. Hovering over a result
+label shows the full description (for example, Episode 1633, Track 1).
+Within an episode playlist, only the track number is shown. Internal IDs
+and sequence values are unchanged. Fan Favorites retains popularity ranks;
+Morning Crew uses recommendation times and curator votes where appropriate.
 
 Weekly GD Hour builds preserve the other published collections and their playback data.
 
@@ -143,7 +186,7 @@ Weekly GD Hour builds preserve the other published collections and their playbac
 A shared song catalog groups reviewed title spellings, abbreviations and guest
 annotations across collections for search, charts and discovery. Original
 broadcast titles, individual performances and recording identities are
-retained. GD Hour now has 377 playable song choices and 5,041 matched selections.
+retained. GD Hour now has 5,194 matched selections.
 
 Explorer's song and artist pickers list playable choices; unmatched historical
 selections remain browsable. The player supports Float/Dock, drag, resize and
@@ -151,8 +194,7 @@ optional autoplay. Expanded selection details show the broadcast and Explore
 actions alongside a concert poster when available, with small attribution
 and a source link below the image. Guest credit is visible in the collapsed card.
 
-Concert artwork is optional: 184 approved concert references are available
-across the three collections, linked to DeadLists. Countdown avoids image
+Concert artwork is optional and shared across all four collections, linked to DeadLists. Countdown avoids image
 requests for intermediate rapid slider positions and keeps the poster slot
 fixed. Explorer loads artwork only when expanded and uses full-width details
 when no usable poster exists.

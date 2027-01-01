@@ -64,6 +64,8 @@ td:last-child{color:var(--gold)}
 @media(max-width:1100px){.year-value{display:none}.panel{padding:.55rem}}
 @media(max-width:899px){.dashboard{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:320px}.controls{flex-wrap:wrap}.progress{min-width:6rem}.current .rank{font-size:2.75rem}}
 @media(max-width:580px){.dashboard{grid-template-columns:1fr;grid-auto-rows:320px}header{align-items:flex-start}header a{white-space:nowrap;font-size:.75rem}.controls{gap:.3rem}#reset,#finish{display:none}.progress{min-width:5.8rem}.panel{padding:.75rem}}
+/* Replay is useful only when the charts and slider share the screen. */
+@media(max-width:899px), (max-height:639px) and (pointer:coarse){#replay,#replay-speed,.speed-label{display:none}}
 @media(prefers-reduced-motion:no-preference){.bar-fill,.year-fill{transition:width .12s ease-out,height .12s ease-out}}
 
 /* Optional playback pilot */
@@ -166,6 +168,11 @@ td:last-child{color:var(--gold)}
 .episode-controls{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.35rem .65rem;font-size:.78rem;color:var(--muted)}
 .episode-controls select{font:inherit;background:#142030;border:1px solid #45607a;color:inherit;border-radius:5px;padding:.25rem .4rem;min-height:29px}
 .episode-controls button{font-size:.75rem;min-height:30px}
+.scope-switch{display:inline-flex;align-items:stretch;gap:2px;padding:2px;border:1px solid #45607a;border-radius:7px;background:#142030;max-width:100%}
+.scope-switch button{border-color:transparent;min-height:30px;padding:.2rem .55rem;flex:1}
+.scope-switch button[aria-pressed="true"]{background:var(--accent);color:#142030;font-weight:700;border-color:var(--accent)}
+@media(max-width:580px){.scope-switch{flex:1 1 100%}.scope-switch button{min-height:37px;padding-inline:.25rem}}
+
 #episode{max-width:24rem;min-width:10rem}
 #episode-position{flex:1;min-width:9rem}
 .artist{font-size:.8rem;font-weight:650;color:var(--gold)}
@@ -176,6 +183,11 @@ td:last-child{color:var(--gold)}
 .scope-note{font-size:.74rem;color:var(--muted);margin:-.3rem .25rem 0}
 .recent-actions{display:flex;gap:.25rem;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 #play-episode{background:#254854;font-weight:650}
+.chronological .recent .panel-heading{flex-wrap:wrap;gap:.2rem .5rem}
+.chronological .recent-actions{margin-left:auto}
+.chronological #play-episode{font-size:.8rem;min-height:32px;padding:.3rem .65rem}
+.chronological #play-episode:not(:disabled){background:var(--accent);border-color:var(--accent);color:#142030}
+.chronological #play-episode:hover:not(:disabled){background:#b1e3e7}
 #episode-note{padding:0 0 .4rem;margin:0;line-height:1.2}
 .episode-current{background:#25404d}
 .episode-current .jump{color:var(--accent)}
@@ -243,8 +255,6 @@ td:last-child{color:var(--gold)}
 .chronological .performance-meta .performance-title{flex-direction:row;flex-wrap:wrap;gap:.2rem .45rem}
 .chronological .performance-title h3{text-align:center}
 
-/* Morning Crew whole-concert vote rankings have their own Explorer view. */
-#crew-concert-link{white-space:nowrap}
 .morning-crew #position{font-size:1rem;white-space:nowrap}
 .morning-crew .progress{min-width:9rem}
 /* One compact chronological row per recommendation; provenance on hover. */
@@ -282,3 +292,22 @@ td:last-child{color:var(--gold)}
 .playlist-track-remarks{text-align:left;white-space:normal;overflow-wrap:anywhere;color:#edf2f8;margin:.5rem 0 .35rem;padding:.1rem 0 .1rem .55rem;border-left:2px solid var(--accent);line-height:1.5;font-size:.77rem}
 .playlist-track-remarks h3{font-size:inherit;color:var(--accent);margin:0 0 .35rem;font-weight:650}
 .playlist-track-remarks p+p{margin-top:.5rem}
+
+/* Keep expansion controls visible while the ranked bars scroll independently. */
+.morning-crew .crew-chart-more{align-self:flex-end;flex:none;margin-top:.35rem;min-height:26px;font-size:.7rem;color:var(--accent);background:transparent}
+.morning-crew .recent .panel-heading{flex-wrap:wrap;gap:.2rem .5rem}
+.morning-crew .recent .recent-actions{margin-left:auto}
+.morning-crew .recent #play-episode{background:#254854}
+.morning-crew .recent td:nth-child(2){white-space:normal;overflow-wrap:anywhere}
+
+/* Selected Morning Crew recommendation actions stay on the dashboard. */
+.morning-crew .current-links .card-filter,.mayer-countdown .current-links .card-filter{color:var(--accent);background:none;border:0;padding:0;min-height:0;font-size:.72rem;line-height:1.3;text-decoration:underline;text-underline-offset:3px;white-space:normal}
+
+/* Broadcast collections: reserve the audio controls in their own row; only metadata may scroll. */
+.chronological .current-body,.chronological .current-body:has(#playback:not([hidden])){display:grid;grid-template-rows:minmax(0,1fr) auto;justify-content:stretch;align-items:stretch;overflow:hidden;gap:.2rem;padding:.1rem}
+.chronological .current-body:not(:has(#playback:not([hidden]))){grid-template-rows:minmax(0,1fr)}
+.chronological .current-body .performance-summary{height:100%;min-height:0;align-items:stretch;grid-template-columns:minmax(0,1fr) min(43%,220px);gap:.4rem}
+.chronological .performance-meta{min-height:0;max-height:100%;align-self:stretch;justify-content:safe center;overflow:auto;gap:.15rem}
+.chronological .current-body .concert-poster{height:100%;min-height:0;max-height:100%}
+.chronological .current-body .playback{justify-self:center;align-self:end;min-height:0;margin:0}
+.chronological .current h3{overflow-wrap:anywhere;line-height:1.15}

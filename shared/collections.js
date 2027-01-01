@@ -125,7 +125,7 @@
   function safePostURL(value){
     try{const url=new URL(value);return url.origin==='https://bsky.app'&&/^\/profile\/[^/]+\/post\/[^/]+$/.test(url.pathname)?url.href:null}catch{return null}
   }
-  function morningTimeline(rows,data,names=new Map()){
+  function morningTimeline(rows,data,names=new Map(),canonical=name=>name){
     const byId=new Map(rows.map(r=>[r.id,r])),rawPosts=[],seen=new Set(),first=new Map(),last=new Map();
     for(const item of data.performances){
       const r=byId.get(item.performance_id);if(!r)throw Error('Morning Crew catalog and votes are not synchronized');
@@ -134,7 +134,7 @@
         if(!p.candidate_id||seen.has(p.candidate_id)||!Number.isFinite(ms))throw Error('Invalid or duplicate Morning Crew recommendation');
         seen.add(p.candidate_id);
         const day=crewDay(ms),post={...p,handle:p.handle||c.handle,did:p.did||c.did},curator=names.get(post.did);
-        rawPosts.push({...r,performance_entry_id:r.entry_id,entry_id:p.candidate_id,post,post_ms:ms,recommendation_day:day,curator_handles:[post.handle],curator_ids:curator?[curator.id]:[],curator_names:curator?[curator.label||curator.name]:[],recommendation_days:[day]});
+        rawPosts.push({...r,performance_entry_id:r.entry_id,entry_id:p.candidate_id,post,post_ms:ms,recommendation_day:day,curator_handles:[post.handle],curator_ids:curator?[curator.id]:[],curator_names:curator?[curator.label||curator.name]:[],recommendation_days:[day],playback_available:p.playback_available!==false,identity_status:"verified"});
         if(!first.has(r.id)||ms<first.get(r.id))first.set(r.id,ms);
         if(!last.has(r.id)||ms>last.get(r.id))last.set(r.id,ms);
       }
@@ -149,16 +149,46 @@
       const key=JSON.stringify([p.id,identity||p.entry_id,Math.floor(p.post_ms/1000)]);
       let group=bursts.get(key);
       if(!group){group={...p,original_posts:[]};bursts.set(key,group);posts.push(group)}
-      group.original_posts.push(p.post);byCandidate.set(p.entry_id,group);
+      group.original_posts.push(p.post);if(p.playback_available)group.playback_available=true;byCandidate.set(p.entry_id,group);
     }
     const byDay=new Map(),byPerformance=new Map();
     for(const p of posts){if(!byDay.has(p.recommendation_day))byDay.set(p.recommendation_day,[]);byDay.get(p.recommendation_day).push(p);if(!byPerformance.has(p.id))byPerformance.set(p.id,[]);byPerformance.get(p.id).push(p)}
+    // First-class recommendation records without a verified performance ID.
+    // Never manufacture a performance identity from a claimed date/title.
+    const unresolved=data.unresolved_recommendations||[];
+    if(!Array.isArray(unresolved)||data.recommendation_schema_version!==1&&unresolved.length)throw Error('Invalid unresolved recommendations');
+    const curatorById=new Map([...names.values()].map(c=>[c.id,c.label||c.name]));
+    const occupied=new Set([...seen,...data.concerts.flatMap(t=>(t.curators||[]).flatMap(c=>(c.recommendations||[]).map(p=>p.candidate_id)))]);
+    const extras=unresolved.map(p=>{
+      const ms=Date.parse(p.created_at),day=p.recommendation_date,date=p.claimed_performance_date||null,w=data.window;
+      if(typeof p.candidate_id!=='string'||!/^bsky_[a-f0-9]+$/.test(p.candidate_id)||occupied.has(p.candidate_id)||
+        typeof p.label!=='string'||!p.label.trim()||!Number.isFinite(ms)||crewDay(ms)!==day||
+        !w||day<w.since_inclusive||day>=w.until_exclusive||p.playback_available!==false||p.identity_status!=='unresolved'||p.performance_id!==null||
+        (date!==null&&(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))))||
+        !/^curator-[a-f0-9]{12}$/.test(p.curator_id))throw Error('Invalid unresolved recommendation');
+      occupied.add(p.candidate_id);
+      const name=curatorById.get(p.curator_id);
+      return {id:'recommendation:'+p.candidate_id,entry_id:p.candidate_id,song:canonical(p.label),song_as_listed:p.label,date,
+        artist:'Grateful Dead',year:date?Number(date.slice(0,4)):null,venue:null,identity_status:'unresolved',playback_available:false,
+        votes:null,song_rank:null,post_ms:ms,first_post_ms:ms,last_post_ms:ms,recommendation_day:day,recommendation_days:[day],
+        first_recommended:day,last_recommended:day,recommendation_count:1,
+        curator_ids:[p.curator_id],curator_names:name?[name]:[],component_songs:p.label.split(/\s*→\s*/).filter(Boolean).map(canonical)};
+    });
+    for(const p of extras){
+      posts.push(p);rawPosts.push(p);byCandidate.set(p.entry_id,p);
+      if(!byDay.has(p.recommendation_day))byDay.set(p.recommendation_day,[]);
+      byDay.get(p.recommendation_day).push(p);
+    }
+    const order=(a,b)=>a.post_ms-b.post_ms||a.entry_id.localeCompare(b.entry_id);
+    posts.sort(order);rawPosts.sort(order);for(const day of byDay.values())day.sort(order);
     const start=[data.window?.since_inclusive,posts[0]?.recommendation_day].filter(Boolean).sort()[0];
     const end=[data.window?.until_exclusive?new Date(Date.parse(data.window.until_exclusive+'T00:00:00Z')-86400000).toISOString().slice(0,10):null,posts.at(-1)?.recommendation_day].filter(Boolean).sort().at(-1);
     if(!start||!end||start>end)throw Error('Invalid Morning Crew observation window');
     const days=[];for(let t=Date.parse(start+'T00:00:00Z');t<=Date.parse(end+'T00:00:00Z');t+=86400000)days.push(new Date(t).toISOString().slice(0,10));
     const performances=rows.map(r=>({...r,curator_ids:[...new Set((byPerformance.get(r.id)||[]).flatMap(p=>p.curator_ids))],curator_names:[...new Set((byPerformance.get(r.id)||[]).flatMap(p=>p.curator_names))],recommendation_days:[...new Set((byPerformance.get(r.id)||[]).map(p=>p.recommendation_day))],first_post_ms:first.get(r.id),last_post_ms:last.get(r.id)}));
-    return {coverageNote:crewCoverageNote(data),days,posts,rawPosts,byCandidate,byDay,byPerformance,performances,through:day=>performances.filter(r=>r.recommendation_days[0]<=day)};
+    return {coverageNote:crewCoverageNote(data),days,posts,rawPosts,byCandidate,byDay,byPerformance,performances,
+      searchRows:[...performances,...extras],unresolvedCount:extras.length,
+      recommendationCount:rawPosts.length,through:day=>posts.filter(r=>r.recommendation_day<=day)};
   }
   function recommendationDetails(doc,item){
     const box=doc.createElement('div');box.className='crew-provenance';
@@ -178,9 +208,9 @@
     }
     return box;
   }
-  const displayDate=r=>r.date||'Performance date unknown';
+  const displayDate=r=>r.identity_status==='unresolved'?(r.date?r.date+' · as shared':'Performance date unknown'):(r.date||'Performance date unknown');
   const displayVenue=r=>r.venue||'Venue unknown';
-  const statusLabel=s=>({date_conflict:'Conflicting concert dates — playback withheld.',ambiguous:'Recording match needs review.',unmatched:'Track not matched.',not_found:'Concert not found in Relisten.',date_unresolved:'Performance date unresolved.',artist_unmapped:'Artist not mapped to Relisten.',nonconcert:'Non-concert recording.',not_eligible:'No confirmed recording.'})[s]||'No confirmed recording.';
+  const statusLabel=s=>({identity_only:'Playback unavailable',date_conflict:'Conflicting concert dates — playback withheld.',ambiguous:'Recording match needs review.',unmatched:'Track not matched.',not_found:'Concert not found in Relisten.',date_unresolved:'Performance date unresolved.',artist_unmapped:'Artist not mapped to Relisten.',nonconcert:'Non-concert recording.',not_eligible:'No confirmed recording.'})[s]||'No confirmed recording.';
   // Preserve the program-log credit without inferring a concert or a studio date.
   function sourceInfo(r){
     if(r.date||!r.source_context||!r.metadata_status)return null;
